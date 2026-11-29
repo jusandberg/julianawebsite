@@ -121,32 +121,50 @@ img{display:block;max-width:100%;}
 .stat:nth-child(5) .n{color:var(--yellow);}
 .stat .l{font-size:.85rem;color:var(--grey);font-weight:500;}
 .focus{padding:4.5rem 1.5rem 5rem;border-top:1px solid var(--line);background:#fff;text-align:center}
-.focus h2{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:.6rem 0 2.2rem}
-.focus-svg{display:block;width:100%;max-width:580px;height:auto;margin:0 auto;overflow:visible}
-.focus-svg .fc{transform-box:view-box;transform-origin:170px 132px;transform:scale(.35);opacity:0;transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .8s ease}
-.focus-svg .fc circle{fill-opacity:.1;stroke-width:1.4;transition:fill-opacity .3s}
-.focus-svg .fc:hover circle{fill-opacity:.2}
-.focus-svg .fl{opacity:0;transform:translateY(6px);transition:opacity .6s ease,transform .6s ease;font-size:11.5px;font-weight:600;fill:var(--ink);text-anchor:middle;pointer-events:none}
-.focus-svg .fm{transform-box:fill-box;transform-origin:center;transform:scale(.6);opacity:0;transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .5s ease}
-.focus-svg .fm text{fill:#fff;font-size:11px;font-weight:700;text-anchor:middle}
-.focus-svg .fpulse{fill:none;stroke:#14A39B;stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:center}
+.focus h2{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:.6rem 0 2rem}
+.focus-svg{display:block;width:100%;max-width:600px;height:auto;margin:0 auto;overflow:visible}
+.focus-svg .fc{cursor:pointer;outline:none;transform-box:view-box;transform-origin:170px 132px;transform:scale(.3);opacity:0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity .8s ease}
+.focus-svg .fc .fill{fill-opacity:0;transition:fill-opacity .9s ease,opacity .35s}
+.focus-svg .fc .edge{fill:none;stroke-width:1.6;stroke-dasharray:516;stroke-dashoffset:516;transition:stroke-dashoffset 1.6s cubic-bezier(.6,0,.2,1),stroke-width .3s,opacity .35s}
+.focus-svg .fl{opacity:0;transform:translateY(6px);transition:opacity .6s ease,transform .6s ease,fill .3s;font-size:11.5px;font-weight:600;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.focus-svg .fm{cursor:pointer;outline:none;transform-box:fill-box;transform-origin:center;transform:scale(.6);opacity:0;transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .5s ease}
+.focus-svg .fm text{fill:#fff;font-size:11px;font-weight:700;text-anchor:middle;pointer-events:none}
+.focus-svg .fpulse{fill:none;stroke:#14A39B;stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:center;pointer-events:none}
+.focus-svg .forbit{opacity:0;transition:opacity .6s 2.6s}
 .focus.in .fc{transform:none;opacity:1}
-.focus.in .fc2{transition-delay:.12s}.focus.in .fc3{transition-delay:.24s}.focus.in .fc4{transition-delay:.36s}
+.focus.in .fc .fill{fill-opacity:.09}
+.focus.in .fc .edge{stroke-dashoffset:0}
+.focus.in .fc2,.focus.in .fc2 .edge,.focus.in .fc2 .fill{transition-delay:.15s}
+.focus.in .fc3,.focus.in .fc3 .edge,.focus.in .fc3 .fill{transition-delay:.3s}
+.focus.in .fc4,.focus.in .fc4 .edge,.focus.in .fc4 .fill{transition-delay:.45s}
 .focus.in .fl{opacity:1;transform:none}
-.focus.in .fl1{transition-delay:.9s}.focus.in .fl2{transition-delay:1.05s}.focus.in .fl3{transition-delay:1.2s}.focus.in .fl4{transition-delay:1.35s}
-.focus.in .fm{transform:none;opacity:1;transition-delay:1.6s}
-.focus.in .fpulse{animation:focusPulse 3.2s ease-out 2.4s infinite}
-.focus.in .fc1 circle{animation:focusDrift1 9s ease-in-out 1.4s infinite}
-.focus.in .fc2 circle{animation:focusDrift2 10s ease-in-out 1.4s infinite}
-.focus.in .fc3 circle{animation:focusDrift3 11s ease-in-out 1.4s infinite}
-.focus.in .fc4 circle{animation:focusDrift4 9.5s ease-in-out 1.4s infinite}
+.focus.in .fl1{transition-delay:1.1s}.focus.in .fl2{transition-delay:1.25s}.focus.in .fl3{transition-delay:1.4s}.focus.in .fl4{transition-delay:1.55s}
+.focus.in .fm{transform:none;opacity:1;transition-delay:1.9s}
+.focus.in .fpulse{animation:focusPulse 3.4s ease-out 2.6s infinite}
+.focus.in .forbit{opacity:1}
+.focus.ready .fc,.focus.ready .fc .fill,.focus.ready .fc .edge,.focus.ready .fl{transition-delay:0s}
+.focus.ready .fc1 .drift{animation:focusDrift1 9s ease-in-out infinite}
+.focus.ready .fc2 .drift{animation:focusDrift2 10s ease-in-out infinite}
+.focus.ready .fc3 .drift{animation:focusDrift3 11s ease-in-out infinite}
+.focus.ready .fc4 .drift{animation:focusDrift4 9.5s ease-in-out infinite}
+.focus.ready .fc:hover .fill,.focus.ready .fc.on .fill{fill-opacity:.2}
+.focus.ready .fc.on .edge,.focus.ready .fc:focus-visible .edge{stroke-width:2.6}
+.focus.picked .fc:not(.on) .fill,.focus.picked .fc:not(.on) .edge{opacity:.35}
+.focus.picked .fl:not(.on){fill:#9A9AA0}
+.focus.picked .fm:not(.on){opacity:.55}
+.focus-svg .fm:focus-visible rect,.focus-svg .fm.on rect{stroke:#102544;stroke-width:1.5}
 @keyframes focusDrift1{50%{transform:translate(-3px,-3px)}}
 @keyframes focusDrift2{50%{transform:translate(3px,-3px)}}
 @keyframes focusDrift3{50%{transform:translate(-3px,3px)}}
 @keyframes focusDrift4{50%{transform:translate(3px,3px)}}
 @keyframes focusPulse{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+.focus-note{max-width:34rem;min-height:3.4em;margin:1.8rem auto 0;opacity:0;transition:opacity .6s ease 2.3s}
+.focus.in .focus-note{opacity:1}
+.focus-note strong{display:block;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:#102544;margin-bottom:.35rem}
+.focus-note p{font-size:1rem;color:var(--grey);line-height:1.6;transition:opacity .25s}
+.focus-note.swap p,.focus-note.swap strong{opacity:0}
 @media(max-width:640px){.focus{padding:3.5rem 1.25rem 4rem}.focus-svg .fl{font-size:12.5px}}
-@media(prefers-reduced-motion:reduce){.focus-svg .fc,.focus-svg .fl,.focus-svg .fm{transform:none;opacity:1;transition:none}.focus.in .fc circle,.focus.in .fpulse{animation:none}}
+@media(prefers-reduced-motion:reduce){.focus-svg .fc,.focus-svg .fl,.focus-svg .fm,.focus-note{transform:none;opacity:1;transition:none}.focus-svg .fc .edge{stroke-dashoffset:0;transition:none}.focus-svg .fc .fill{fill-opacity:.09}.focus.ready .drift,.focus.in .fpulse{animation:none}.focus-svg .forbit{display:none}}
 
 /* SECTION */
 .section{max-width:1100px;margin:0 auto;padding:6rem 1.5rem;position:relative;}
@@ -945,19 +963,21 @@ footer{background:transparent}
   <section class="focus" id="focusAreas" aria-labelledby="focusTitle">
     <div class="eyebrow c">Focus areas</div>
     <h2 id="focusTitle">Where my work <span class="grad">comes together</span></h2>
-    <svg class="focus-svg" viewBox="0 0 340 265" role="img" aria-label="Four overlapping areas: leadership development, instructional design, coaching and behaviour change, and AI fluency and enablement. They meet in the middle at organizational effectiveness." font-family="Inter,-apple-system,sans-serif">
+    <svg class="focus-svg" viewBox="0 0 340 265" font-family="Inter,-apple-system,sans-serif">
       <defs><linearGradient id="focusGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#102544"/><stop offset=".55" stop-color="#2C6E9E"/><stop offset="1" stop-color="#14A39B"/></linearGradient></defs>
-      <g class="fc fc1"><circle cx="115" cy="89" r="82" fill="#102544" stroke="#102544"/></g>
-      <g class="fc fc2"><circle cx="225" cy="89" r="82" fill="#2C6E9E" stroke="#2C6E9E"/></g>
-      <g class="fc fc3"><circle cx="115" cy="176" r="82" fill="#14A39B" stroke="#14A39B"/></g>
-      <g class="fc fc4"><circle cx="225" cy="176" r="82" fill="#6A9CC4" stroke="#6A9CC4"/></g>
-      <text class="fl fl1" x="94" y="54">Leadership<tspan x="94" dy="15">development</tspan></text>
-      <text class="fl fl2" x="246" y="54">Instructional<tspan x="246" dy="15">design</tspan></text>
-      <text class="fl fl3" x="94" y="199">Coaching &amp;<tspan x="94" dy="15">behaviour change</tspan></text>
-      <text class="fl fl4" x="246" y="199">AI fluency &amp;<tspan x="246" dy="15">enablement</tspan></text>
+      <g class="fc fc1" data-k="1" tabindex="0" role="button" aria-label="Leadership development"><g class="drift"><circle class="fill" cx="115" cy="89" r="82" fill="#102544"/><circle class="edge" cx="115" cy="89" r="82" stroke="#102544" transform="rotate(-90 115 89)"/></g></g>
+      <g class="fc fc2" data-k="2" tabindex="0" role="button" aria-label="Instructional design"><g class="drift"><circle class="fill" cx="225" cy="89" r="82" fill="#2C6E9E"/><circle class="edge" cx="225" cy="89" r="82" stroke="#2C6E9E" transform="rotate(-90 225 89)"/></g></g>
+      <g class="fc fc3" data-k="3" tabindex="0" role="button" aria-label="Coaching and behaviour change"><g class="drift"><circle class="fill" cx="115" cy="176" r="82" fill="#14A39B"/><circle class="edge" cx="115" cy="176" r="82" stroke="#14A39B" transform="rotate(-90 115 176)"/></g></g>
+      <g class="fc fc4" data-k="4" tabindex="0" role="button" aria-label="AI fluency and enablement"><g class="drift"><circle class="fill" cx="225" cy="176" r="82" fill="#5E93BF"/><circle class="edge" cx="225" cy="176" r="82" stroke="#5E93BF" transform="rotate(-90 225 176)"/></g></g>
+      <text class="fl fl1" data-k="1" x="94" y="54">Leadership<tspan x="94" dy="15">development</tspan></text>
+      <text class="fl fl2" data-k="2" x="246" y="54">Instructional<tspan x="246" dy="15">design</tspan></text>
+      <text class="fl fl3" data-k="3" x="94" y="199">Coaching &amp;<tspan x="94" dy="15">behaviour change</tspan></text>
+      <text class="fl fl4" data-k="4" x="246" y="199">AI fluency &amp;<tspan x="246" dy="15">enablement</tspan></text>
       <rect class="fpulse" x="110" y="109" width="120" height="46" rx="12"/>
-      <g class="fm"><rect x="110" y="109" width="120" height="46" rx="12" fill="url(#focusGrad)"/><text x="170" y="128">Organizational</text><text x="170" y="142">effectiveness</text></g>
+      <g class="forbit" aria-hidden="true"><circle r="3" fill="#14A39B"><animateMotion dur="7s" repeatCount="indefinite" path="M170 101 h48 a18 18 0 0 1 18 18 v26 a18 18 0 0 1 -18 18 h-96 a18 18 0 0 1 -18 -18 v-26 a18 18 0 0 1 18 -18 z"/></circle></g>
+      <g class="fm" data-k="0" tabindex="0" role="button" aria-label="Organizational effectiveness"><rect x="110" y="109" width="120" height="46" rx="12" fill="url(#focusGrad)"/><text x="170" y="128">Organizational</text><text x="170" y="142">effectiveness</text></g>
     </svg>
+    <div class="focus-note" aria-live="polite"><strong id="focusNoteT">Organizational effectiveness</strong><p id="focusNoteP">All four areas work toward the same goal: teams that work well together and show results the business can measure.</p></div>
   </section>
   <nav class="page-next" aria-label="Keep exploring">
     <div class="pn-inner"><div class="eyebrow c">Keep exploring</div><h2>Where to <span class="grad">next?</span></h2><div class="pn-row"><button type="button" class="pn-tile" style="--c:#14A39B" onclick="showPage('about')"><span class="pn-k">Next</span><span class="pn-t">About me</span><span class="pn-d">My story, approach and reading list</span><span class="pn-a" aria-hidden="true">&rarr;</span></button><button type="button" class="pn-tile" style="--c:#102544" onclick="showPage('work')"><span class="pn-k">Or</span><span class="pn-t">My work</span><span class="pn-d">Programs, outcomes and how I design them</span><span class="pn-a" aria-hidden="true">&rarr;</span></button></div></div>
@@ -1930,8 +1950,22 @@ document.addEventListener('keydown',e=>{
 </script>
 <script>
 (function(){var f=document.getElementById('focusAreas');if(!f)return;
-if(!('IntersectionObserver' in window)){f.classList.add('in');return;}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){f.classList.add('in');io.disconnect();}});},{threshold:.35});
+var notes={0:['Organizational effectiveness','All four areas work toward the same goal: teams that work well together and show results the business can measure.'],
+1:['Leadership development','I design programs for new and experienced managers, from their first weeks in the role to multi-month leadership cohorts.'],
+2:['Instructional design','I build courses, microlearning, job aids and videos that people can use in their day-to-day work.'],
+3:['Coaching & behaviour change','I coach people one on one and design programs around how habits change, with practice and reflection built in.'],
+4:['AI fluency & enablement','I help teams learn to use AI tools well and build AI-enabled learning experiences and apps.']};
+var t=document.getElementById('focusNoteT'),p=document.getElementById('focusNoteP'),box=f.querySelector('.focus-note'),cur=0;
+function pick(k){if(k===cur)k=0;cur=k;box.classList.add('swap');
+setTimeout(function(){t.textContent=notes[k][0];p.textContent=notes[k][1];box.classList.remove('swap');},180);
+f.classList.toggle('picked',k!==0);
+f.querySelectorAll('[data-k]').forEach(function(el){el.classList.toggle('on',+el.dataset.k===k);});}
+f.querySelectorAll('.fc,.fm').forEach(function(el){
+el.addEventListener('click',function(){pick(+el.dataset.k);});
+el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(+el.dataset.k);}});});
+function start(){f.classList.add('in');setTimeout(function(){f.classList.add('ready');},2600);}
+if(!('IntersectionObserver' in window)){start();return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){start();io.disconnect();}});},{threshold:.35});
 io.observe(f);})();
 </script>
 </body>
