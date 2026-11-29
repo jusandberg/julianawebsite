@@ -120,7 +120,38 @@ img{display:block;max-width:100%;}
 .stat:nth-child(3) .n{color:var(--green);}
 .stat:nth-child(5) .n{color:var(--yellow);}
 .stat .l{font-size:.85rem;color:var(--grey);font-weight:500;}
-
+.focus{padding:4.5rem 1.5rem 5rem;border-top:1px solid var(--line);background:#fff;text-align:center}
+.focus h2{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:.6rem 0 1.6rem}
+.orb{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;overflow:visible;font-family:Inter,-apple-system,sans-serif}
+.orb .halo{fill:none;stroke:#E4EAF1;stroke-width:1;transform-box:view-box;transform-origin:230px 160px;transform:scale(.7);opacity:0;transition:transform 1.4s cubic-bezier(.2,.8,.2,1),opacity 1s}
+.orb .track{fill:none;stroke:#DCE4ED;stroke-width:1;stroke-dasharray:704;stroke-dashoffset:704;transform-box:view-box;transform-origin:230px 160px;transform:rotate(-90deg);transition:stroke-dashoffset 1.8s cubic-bezier(.65,0,.25,1) .3s}
+.orb .sweep{fill:none;stroke:url(#orbSweep);stroke-width:2;stroke-linecap:round;stroke-dasharray:70 634;opacity:0;transform-box:view-box;transform-origin:230px 160px;transition:opacity 1s 2.4s}
+.orb .core{transform-box:fill-box;transform-origin:center;transform:scale(.55);opacity:0;transition:transform 1.2s cubic-bezier(.3,1.35,.5,1),opacity .7s}
+.orb .core text{fill:#fff;font-size:11.5px;font-weight:700;text-anchor:middle;letter-spacing:-.01em}
+.orb .breathe{fill:none;stroke:#14A39B;stroke-width:1;opacity:0;transform-box:fill-box;transform-origin:center}
+.orb .spoke{stroke-width:1.2;stroke-linecap:round;stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset .9s ease,opacity .3s}
+.orb .node{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.4);transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .5s}
+.orb .node .ring{fill:#fff;stroke-width:1.5;transition:r .3s}
+.orb .node .glow{opacity:0;transition:opacity .3s}
+.orb .lab{opacity:0;transform:translateY(4px);transition:opacity .7s ease,transform .7s ease,fill .3s;font-size:12.5px;font-weight:600;fill:var(--ink);pointer-events:none}
+.orb .hit{fill:transparent}
+.focus.in .halo{transform:none;opacity:1}
+.focus.in .halo2{transition-delay:.15s}
+.focus.in .track{stroke-dashoffset:0}
+.focus.in .core{transform:none;opacity:1;transition-delay:.2s}
+.focus.in .node{transform:none;opacity:1}
+.focus.in .n1{transition-delay:1s}.focus.in .n2{transition-delay:1.15s}.focus.in .n4{transition-delay:1.3s}.focus.in .n3{transition-delay:1.45s}
+.focus.in .spoke{stroke-dashoffset:0;transition-delay:1.6s}
+.focus.in .lab{opacity:1;transform:none}
+.focus.in .l1{transition-delay:1.5s}.focus.in .l2{transition-delay:1.65s}.focus.in .l4{transition-delay:1.8s}.focus.in .l3{transition-delay:1.95s}
+.focus.in .sweep{opacity:1;animation:orbSpin 16s linear 2.4s infinite}
+.focus.in .breathe{animation:orbBreathe 4.5s ease-out 2.6s infinite}
+.focus.ready .node,.focus.ready .lab,.focus.ready .spoke{transition-delay:0s}
+.focus.ready .node:hover .glow{opacity:1}
+@keyframes orbSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes orbBreathe{0%{opacity:.45;transform:scale(1)}100%{opacity:0;transform:scale(1.32)}}
+.focus.in @media(max-width:640px){.focus{padding:3.5rem 1rem 4rem}.orb .lab{font-size:15px}.orb .core text{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){.orb *{transition:none!important;animation:none!important}.orb .halo,.orb .core,.orb .node,.orb .lab,.orb .sweep{opacity:1;transform:none}.orb .track,.orb .spoke{stroke-dashoffset:0}.orb .pulse{display:none}}
 /* SECTION */
 .section{max-width:1100px;margin:0 auto;padding:6rem 1.5rem;position:relative;}
 .section-center{text-align:center;}
@@ -914,6 +945,41 @@ footer{background:transparent}
       <div class="l">Employees impacted</div>
     </div>
   </div>
+
+  <section class="focus" id="focusAreas" aria-labelledby="focusTitle">
+    <div class="eyebrow c">Focus areas</div>
+    <h2 id="focusTitle">Where my work <span class="grad">comes together</span></h2>
+    <svg class="orb" viewBox="0 0 460 320" role="img" aria-label="Four focus areas around one goal: leadership development, instructional design, coaching and behaviour change, and AI fluency and enablement, all connected to organizational effectiveness in the centre.">
+      <defs>
+        <linearGradient id="orbCore" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#102544"/><stop offset=".55" stop-color="#2C6E9E"/><stop offset="1" stop-color="#14A39B"/></linearGradient>
+        <radialGradient id="orbShine" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="orbSweep" gradientUnits="userSpaceOnUse" x1="342" y1="160" x2="330" y2="225"><stop offset="0" stop-color="#14A39B" stop-opacity="0"/><stop offset="1" stop-color="#14A39B"/></linearGradient>
+        <filter id="orbShadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#102544" flood-opacity=".16"/></filter>
+      </defs>
+      <circle class="halo halo2" cx="230" cy="160" r="146"/>
+      <circle class="halo" cx="230" cy="160" r="80"/>
+      <circle class="track" cx="230" cy="160" r="112"/>
+      <circle class="sweep" cx="230" cy="160" r="112"/>
+      <line class="spoke s1" data-k="1" x1="183.3" y1="113.3" x2="160.7" y2="90.7" stroke="#102544" stroke-opacity=".45"/>
+      <circle class="pulse" r="2" fill="#102544" opacity="0"><animateMotion dur="3.2s" begin="3.4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.45;1" calcMode="linear" path="M160.7 90.7 L183.3 113.3"/><animate attributeName="opacity" dur="3.2s" begin="3.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.08;.38;.45;1"/></circle>
+      <line class="spoke s2" data-k="2" x1="276.7" y1="113.3" x2="299.3" y2="90.7" stroke="#2C6E9E" stroke-opacity=".45"/>
+      <circle class="pulse" r="2" fill="#2C6E9E" opacity="0"><animateMotion dur="3.2s" begin="4.2s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.45;1" calcMode="linear" path="M299.3 90.7 L276.7 113.3"/><animate attributeName="opacity" dur="3.2s" begin="4.2s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.08;.38;.45;1"/></circle>
+      <line class="spoke s3" data-k="3" x1="183.3" y1="206.7" x2="160.7" y2="229.3" stroke="#14A39B" stroke-opacity=".45"/>
+      <circle class="pulse" r="2" fill="#14A39B" opacity="0"><animateMotion dur="3.2s" begin="5.0s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.45;1" calcMode="linear" path="M160.7 229.3 L183.3 206.7"/><animate attributeName="opacity" dur="3.2s" begin="5.0s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.08;.38;.45;1"/></circle>
+      <line class="spoke s4" data-k="4" x1="276.7" y1="206.7" x2="299.3" y2="229.3" stroke="#5E93BF" stroke-opacity=".45"/>
+      <circle class="pulse" r="2" fill="#5E93BF" opacity="0"><animateMotion dur="3.2s" begin="5.8s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.45;1" calcMode="linear" path="M299.3 229.3 L276.7 206.7"/><animate attributeName="opacity" dur="3.2s" begin="5.8s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.08;.38;.45;1"/></circle>
+      <g class="node n1" data-k="1"><circle class="hit" cx="150.8" cy="80.8" r="22"/><circle class="glow" cx="150.8" cy="80.8" r="18" fill="#102544" fill-opacity=".12"/><circle class="ring" cx="150.8" cy="80.8" r="10" stroke="#102544"/><circle cx="150.8" cy="80.8" r="4.5" fill="#102544"/></g>
+      <text class="lab l1" data-k="1" x="130.8" y="76.8" text-anchor="end">Leadership<tspan x="130.8" dy="16">development</tspan></text>
+      <g class="node n2" data-k="2"><circle class="hit" cx="309.2" cy="80.8" r="22"/><circle class="glow" cx="309.2" cy="80.8" r="18" fill="#2C6E9E" fill-opacity=".12"/><circle class="ring" cx="309.2" cy="80.8" r="10" stroke="#2C6E9E"/><circle cx="309.2" cy="80.8" r="4.5" fill="#2C6E9E"/></g>
+      <text class="lab l2" data-k="2" x="329.2" y="76.8" text-anchor="start">Instructional<tspan x="329.2" dy="16">design</tspan></text>
+      <g class="node n3" data-k="3"><circle class="hit" cx="150.8" cy="239.2" r="22"/><circle class="glow" cx="150.8" cy="239.2" r="18" fill="#14A39B" fill-opacity=".12"/><circle class="ring" cx="150.8" cy="239.2" r="10" stroke="#14A39B"/><circle cx="150.8" cy="239.2" r="4.5" fill="#14A39B"/></g>
+      <text class="lab l3" data-k="3" x="130.8" y="235.2" text-anchor="end">Coaching &amp;<tspan x="130.8" dy="16">behaviour change</tspan></text>
+      <g class="node n4" data-k="4"><circle class="hit" cx="309.2" cy="239.2" r="22"/><circle class="glow" cx="309.2" cy="239.2" r="18" fill="#5E93BF" fill-opacity=".12"/><circle class="ring" cx="309.2" cy="239.2" r="10" stroke="#5E93BF"/><circle cx="309.2" cy="239.2" r="4.5" fill="#5E93BF"/></g>
+      <text class="lab l4" data-k="4" x="329.2" y="235.2" text-anchor="start">AI fluency &amp;<tspan x="329.2" dy="16">enablement</tspan></text>
+      <circle class="breathe" cx="230" cy="160" r="58"/>
+      <g class="core" data-k="0"><circle cx="230" cy="160" r="58" fill="url(#orbCore)" filter="url(#orbShadow)"/><circle cx="230" cy="160" r="58" fill="url(#orbShine)"/><text x="230" y="157">Organizational</text><text x="230" y="172">effectiveness</text></g>
+    </svg>
+  </section>
   <nav class="page-next" aria-label="Keep exploring">
     <div class="pn-inner"><div class="eyebrow c">Keep exploring</div><h2>Where to <span class="grad">next?</span></h2><div class="pn-row"><button type="button" class="pn-tile" style="--c:#14A39B" onclick="showPage('about')"><span class="pn-k">Next</span><span class="pn-t">About me</span><span class="pn-d">My story, approach and reading list</span><span class="pn-a" aria-hidden="true">&rarr;</span></button><button type="button" class="pn-tile" style="--c:#102544" onclick="showPage('work')"><span class="pn-k">Or</span><span class="pn-t">My work</span><span class="pn-d">Programs, outcomes and how I design them</span><span class="pn-a" aria-hidden="true">&rarr;</span></button></div></div>
   </nav>
@@ -1882,6 +1948,13 @@ document.addEventListener('keydown',e=>{
   window.showPage=function(){const r=_show.apply(this,arguments);requestAnimationFrame(()=>{window.__fwLay&&window.__fwLay();window.__aiPipe&&window.__aiPipe();window.__tlUpdate&&window.__tlUpdate();});return r;};
  }
 })();
+</script>
+<script>
+(function(){var f=document.getElementById('focusAreas');if(!f)return;
+function start(){f.classList.add('in');setTimeout(function(){f.classList.add('ready');},2600);}
+if(!('IntersectionObserver' in window)){start();return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){start();io.disconnect();}});},{threshold:.35});
+io.observe(f);})();
 </script>
 </body>
 </html>
