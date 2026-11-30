@@ -204,52 +204,13 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
 .note{margin:22px 0 48px;font-size:14px;color:var(--muted)}
 
 
-/* ---------- White panels (no dark backgrounds) ---------- */
-.stage{background:#fff;color:var(--ink);border:1.5px solid var(--rule)}
-.stage::before,.start::before{display:none}
-.ghostbtn{background:#fff;border:1.5px solid var(--rule);color:var(--ink)}
-.ghostbtn:hover{background:#fff;border-color:var(--ink)}
-.legend{color:var(--muted)}
-.legend span:first-child i{background:var(--navy)!important}
-.legend span:last-child i{background:var(--teal)!important}
-.seg.lead{stroke:var(--navy)}
-.seg.craft{stroke:var(--teal)}
-.seg.hire{stroke:rgba(16,37,68,.55)}
-.seg.sw{stroke:rgba(16,37,68,.22)}
-.track{stroke:rgba(16,37,68,.06)}
-.stn circle.d{fill:#fff}
-.stn.lead circle.d{stroke:var(--navy)} .stn.craft circle.d{stroke:var(--teal)} .stn.ink circle.d{stroke:var(--ink)}
-.stn.on circle.d,.stn.lead.on circle.d{fill:var(--navy)} .stn.craft.on circle.d{fill:var(--teal)} .stn.ink.on circle.d{fill:var(--ink)}
-.stn circle.halo{stroke:var(--teal)}
-.stn text{fill:var(--ink)}
-.stn .ln{fill:var(--muted)}
-.card{background:var(--tint);border:1px solid var(--rule)}
-.card .tag{color:var(--muted)}
-.card .tag i[style*="#fff"]{background:var(--navy)!important}
-.card .tag i[style*="teal-l"]{background:var(--teal)!important}
-.card .len{color:#0B7A76}
-.card .what{color:#333}
-.card .with,.ch,.next .lbl{color:var(--muted)}
-.wchips button{background:#fff;border-color:var(--rule);color:var(--ink)}
-.wchips button small{color:var(--muted)}
-.wchips button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-.wchips button[aria-pressed="true"] small{color:var(--teal-l)}
-.wout,.pout{color:#333}
-.parts button{background:#fff;border-color:var(--rule);color:var(--ink)}
-.parts button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
-.next{border-top-color:var(--rule)}
-.go{background:var(--navy);color:#fff}
-.go .pip{background:#fff}
-.go.craft .pip{background:var(--teal-l)}
-.go.alt{background:#fff;color:var(--ink);border:1.5px solid var(--rule)}
-.go.alt .pip{background:var(--ink)}
+/* Light "Where I start" panel */
+.start::before{display:none}
 .start{background:var(--tint);color:var(--ink);border:1.5px solid var(--rule)}
 .meter i{background:rgba(16,37,68,.1)}
 .meter i.y{background:var(--teal)} .meter i.n{background:var(--navy)}
 .start li{color:#333}
 .start .empty{color:var(--muted)}
-.btn.solid{background:var(--navy);color:#fff}
-.btn.line{border:1.5px solid var(--rule);color:var(--ink)}
 
 @media (max-width:980px){
   .card{grid-template-columns:1fr 1fr}
@@ -281,24 +242,73 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
   .q{flex-direction:column;align-items:flex-start;gap:8px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* ---------- Cinematic look, matched to the Systems Thinking course ---------- */
+.cover{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 120% at 85% 60%,#1E4F7A 0%,#0B1B33 45%,#050C17 100%)}
+.cover::before,.stage::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(169,200,224,.16) 1px,transparent 1.2px);background-size:22px 22px;-webkit-mask-image:radial-gradient(75% 65% at 70% 45%,#000 20%,transparent 100%);mask-image:radial-gradient(75% 65% at 70% 45%,#000 20%,transparent 100%);pointer-events:none}
+.cover>.wrap{position:relative}
+.cover .brand{color:#fff}
+.cover .brand .mark{background:#fff;border-radius:50%}
+.cover .back{background:#fff;color:#102544;border-color:#fff;transition:transform .2s}
+.cover .back:hover{border-color:#fff;transform:translateY(-1px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(76vh,680px);padding:clamp(20px,4vw,48px) 0 clamp(48px,7vw,88px)}
+.eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#A9C8E0}
+.hero h1{margin-top:14px;font-size:clamp(44px,6.2vw,86px);line-height:.98;font-weight:800;letter-spacing:-.045em;color:#fff}
+.hero h1 span{color:#A9C8E0}
+.hero .lede{margin-top:22px;font-size:clamp(18px,1.5vw,20px);line-height:1.5;color:#E3EBF2;max-width:44ch}
+.hero .chips2{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 28px}
+.hero .chips2 span{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);border-radius:999px;padding:9px 15px;font-size:14.5px;font-weight:600}
+.hero .cta{display:inline-flex;align-items:center;gap:10px;background:#2C6E9E;color:#fff;text-decoration:none;font-weight:700;font-size:15.5px;padding:14px 24px;border-radius:999px;box-shadow:0 18px 40px -16px rgba(44,110,158,.9);transition:transform .2s}
+.hero .cta:hover{transform:translateY(-2px)}
+.hero .art{width:100%;max-width:520px;justify-self:center}
+.hero .art svg{width:100%;height:auto;display:block;overflow:visible}
+.art .node{animation:nodePulse 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.art .n2{animation-delay:1s}.art .n3{animation-delay:2s}
+.art .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s cubic-bezier(.6,0,.2,1) .3s forwards}
+.art .d2{animation-delay:.8s}.art .d3{animation-delay:1.3s}
+.art .glow{filter:drop-shadow(0 0 16px rgba(63,208,200,.45))}
+@keyframes nodePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+main>.stage:first-child,main>.pyrsec:first-child{margin-top:clamp(40px,6vw,72px)}
+.stage{background:radial-gradient(120% 90% at 75% -10%,#235A82 0%,#102544 42%,#07111F 100%);color:#fff;border:0;border-radius:34px;box-shadow:0 40px 80px -30px rgba(7,17,31,.75),0 0 0 1px rgba(169,200,224,.08) inset}
+.stage::before{display:none}
+.stage .eyebrow{margin-bottom:10px}
+.stage h2 span{color:#A9C8E0}
+.s h2{font-size:clamp(36px,4.6vw,60px);line-height:1}
+@media (max-width:900px){.hero{grid-template-columns:1fr;min-height:0;gap:8px}.hero .art{max-width:360px;justify-self:start;margin-top:28px}}
+@media (max-width:640px){.hero h1{font-size:clamp(40px,11vw,56px)}.stage{border-radius:24px}}
+@media (prefers-reduced-motion:reduce){.art .draw{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
+<div class="cover">
 <div class="wrap">
   <header class="top">
     <a class="brand" href="index.html#home" aria-label="Juliana Dos Santos portfolio home"><svg class="mark" viewBox="0 0 78 78" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#102544"/><stop offset=".5" stop-color="#2C6E9E"/><stop offset="1" stop-color="#14A39B"/></linearGradient></defs><circle cx="39" cy="39" r="29" fill="none" stroke="url(#bg1)" stroke-width="5" stroke-linecap="round" stroke-dasharray="150 34" transform="rotate(-42 39 39)"/><text x="39" y="50" fill="#1A1A1C" font-family="Inter,Arial,sans-serif" font-size="31" font-weight="800" text-anchor="middle">J</text><circle cx="66" cy="13" r="4.5" fill="#14A39B"/></svg><span>Juliana Dos Santos</span></a>
     <a class="back" href="index.html#work">Back to my work</a>
   </header>
-
-  <main>
-  <div class="intro">
-    <h1>How I build leadership development for a whole company</h1>
-    <div><span class="rule" aria-hidden="true"></span><p>Two career tracks, a program for every manager level, and a 90-day start for managers hired from outside. All tied to job levels, reviews, internal moves and succession.</p></div>
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Case study · Juliana Dos Santos</span>
+      <h1>How I build leadership development <span>for a whole company</span></h1>
+      <p class="lede">Two career tracks, a program for every manager level, and a 90-day start for managers hired from outside. All tied to job levels, reviews, internal moves and succession.</p>
+      <div class="chips2"><span>Leadership development</span><span>8 min read</span></div>
+      <a class="cta" href="#journey">Walk the career journey <span aria-hidden="true">&darr;</span></a>
+    </div>
+    <div class="art"><svg viewBox="0 0 460 300" aria-hidden="true"><g transform="translate(0,30)">
+<path pathLength="1" class="draw glow" d="M40,120 C90,120 90,70 140,70 L410,70" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path pathLength="1" class="draw d2 glow" d="M40,120 C90,120 90,170 140,170 L390,170" stroke="#3FD0C8" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path pathLength="1" class="draw d3" d="M260,8 L260,70" stroke="#A9C8E0" stroke-width="3" fill="none"/>
+<g stroke-width="4.5"><circle class="node" cx="40" cy="120" r="12" fill="#fff" stroke="#fff"/><circle class="node n2" cx="170" cy="70" r="9" fill="#0B1B33" stroke="#fff"/><circle class="node n3" cx="260" cy="70" r="13" fill="#2C6E9E" stroke="#fff"/><circle class="node" cx="360" cy="70" r="9" fill="#0B1B33" stroke="#fff"/><circle class="node n2" cx="170" cy="170" r="9" fill="#0B1B33" stroke="#3FD0C8"/><circle class="node n3" cx="300" cy="170" r="9" fill="#0B1B33" stroke="#3FD0C8"/><circle class="node" cx="260" cy="10" r="8" fill="#0B1B33" stroke="#A9C8E0"/></g></g></svg></div>
   </div>
+</div>
+</div>
 
+<div class="wrap">
+  <main>
   <div class="stage" id="journey">
     <div class="shead-row">
-      <h2>Walk the career journey</h2>
+      <div><span class="eyebrow">Interactive map</span><h2>Walk the <span>career journey</span></h2></div>
       <div class="tools"><button type="button" class="ghostbtn" id="restart">Start over</button><button type="button" class="ghostbtn" id="showall">Show the whole map</button></div>
     </div>
     <div class="legend" aria-hidden="true"><span><i style="background:#fff"></i>Leadership track</span><span><i style="background:var(--teal-l)"></i>Craft track</span></div>
@@ -350,7 +360,7 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
 
   <section class="close">
     <div class="stage">
-      <h2>Want to talk about leadership development at your company?</h2>
+      <h2>Want to talk about leadership development <span>at your company?</span></h2>
       <div class="btns">
         <a class="btn solid" href="index.html#contact">Get in touch</a>
         <a class="btn line" href="Juliana-Dos-Santos-Resume-July-2026.pdf">View my resume</a>
