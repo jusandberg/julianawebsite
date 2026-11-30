@@ -1430,17 +1430,32 @@ const R = {
   size(); const ro=new ResizeObserver(size); ro.observe(pd);
   function list(){ const k=S.seq; $('#pm').innerHTML = k ? SEQ.slice(Math.max(0,k-2),k).map((q,j,a)=>`<div class="${j===a.length-1?'on cur':'on'}"><b>${Math.max(0,k-2)+j+1}</b><span><strong>${q[0]}</strong> ${q[1]}</span></div>`).join('') : '';
     $('#sd').innerHTML=SEQ.map((q,j)=>`<i class="${j<k?'on':''}" title="${q[0]}"></i>`).join(''); $('#atw').disabled=k>=5; $('#tp').style.opacity=k?0:1; }
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, SPD=reduce?60:95, LIFE=7.5;
+  let drops=[];
+  // displacement of the water surface at a point, from every travelling wave
+  function disp(x,y,now){ let d=0; for(const r of rings){ const age=(now-r.t)/1000; if(age<0) continue; const rad=age*SPD+r.r0, k=Math.hypot(x-r.x,y-r.y)-rad, op=Math.max(0,1-age/LIFE); if(k>-60&&k<20) d+=Math.sin(k/6)*7*op*Math.exp(-(k*k)/700); } return d; }
   function frame(now){ const g=ctx.createLinearGradient(0,0,0,PH); g.addColorStop(0,'#1E4F7A'); g.addColorStop(1,'#07111F'); ctx.fillStyle=g; ctx.fillRect(0,0,PW,PH);
-    const t=(now-t0)/1000; ctx.globalAlpha=.08; ctx.strokeStyle='#A9C8E0'; ctx.lineWidth=1;
-    for(let y=18;y<PH;y+=22){ ctx.beginPath(); for(let x=0;x<=PW;x+=12){ const yy=y+Math.sin(x/40+t*1.2+y/30)*2.2; x?ctx.lineTo(x,yy):ctx.moveTo(x,yy);} ctx.stroke(); }
-    ctx.globalAlpha=1; rings=rings.filter(r=>now-r.t<5200);
-    rings.forEach(r=>{ const age=(now-r.t)/1000, rad=age*80, op=Math.max(0,1-age/4.6);
-      ctx.beginPath(); ctx.arc(r.x,r.y,rad,0,Math.PI*2); ctx.strokeStyle=`rgba(169,200,224,${op})`; ctx.lineWidth=2.5; ctx.stroke();
-      if(rad>16&&op>.15){ ctx.fillStyle=`rgba(255,255,255,${op})`; ctx.font='700 12px Inter, "Source Sans 3", sans-serif'; ctx.textAlign='center'; ctx.fillText(String(r.n),r.x,r.y-rad-6); }
-      ctx.beginPath(); ctx.arc(r.x,r.y,5,0,Math.PI*2); ctx.fillStyle=`rgba(255,255,255,${Math.max(0,1-age/2)})`; ctx.fill(); });
+    const t=(now-t0)/1000; rings=rings.filter(r=>now-r.t<LIFE*1000); drops=drops.filter(d=>now-d.t<900);
+    // water lines, bent by the ripples as they pass
+    ctx.strokeStyle='#A9C8E0'; ctx.lineWidth=1.2;
+    for(let y=14;y<PH;y+=18){ ctx.globalAlpha=.10; ctx.beginPath(); for(let x=0;x<=PW;x+=8){ const yy=y+Math.sin(x/40+t*1.2+y/30)*2.2+disp(x,y,now); x?ctx.lineTo(x,yy):ctx.moveTo(x,yy);} ctx.stroke(); }
+    ctx.globalAlpha=1;
+    // each wave: a soft dark trough behind a bright crest
+    rings.forEach(r=>{ const age=(now-r.t)/1000; if(age<0) return; const rad=age*SPD+r.r0, op=Math.max(0,1-age/LIFE)*r.a;
+      ctx.beginPath(); ctx.arc(r.x,r.y,Math.max(0,rad-5),0,Math.PI*2); ctx.strokeStyle=`rgba(3,10,20,${op*.55})`; ctx.lineWidth=6; ctx.stroke();
+      ctx.beginPath(); ctx.arc(r.x,r.y,rad,0,Math.PI*2); ctx.strokeStyle=`rgba(190,220,240,${op})`; ctx.lineWidth=r.lead?3:2; ctx.shadowColor='rgba(169,200,224,.6)'; ctx.shadowBlur=r.lead?10:4; ctx.stroke(); ctx.shadowBlur=0;
+      if(r.lead&&rad>18&&op>.12){ ctx.fillStyle=`rgba(255,255,255,${Math.min(1,op*1.3)})`; ctx.font='700 13px Inter, sans-serif'; ctx.textAlign='center'; ctx.fillText(String(r.n),r.x,r.y-rad-8); } });
+    // splash where the stone lands
+    drops.forEach(d=>{ const a=(now-d.t)/900; ctx.beginPath(); ctx.arc(d.x+d.vx*a*34,d.y+d.vy*a*34+a*a*26,2.4*(1-a)+.6,0,Math.PI*2); ctx.fillStyle=`rgba(225,240,250,${1-a})`; ctx.fill(); });
+    if(rings.length){ const r=rings[rings.length-1], age=(now-r.t)/1000; ctx.beginPath(); ctx.arc(r.x,r.y,4+Math.max(0,6-age*8),0,Math.PI*2); ctx.fillStyle=`rgba(255,255,255,${Math.max(.25,1-age/1.5)})`; ctx.fill(); }
     raf=requestAnimationFrame(frame); }
   raf=requestAnimationFrame(frame);
-  function step(){ if(S.seq>=5) return; S.seq++; save(); if(ox==null){ox=PW*.5;oy=PH*.38;} rings.push({x:ox,y:oy,t:performance.now(),n:S.seq}); list(); }
+  function step(){ if(S.seq>=5) return; S.seq++; save(); if(ox==null){ox=PW*.5;oy=PH*.38;} const now=performance.now();
+    // one stone, a few waves behind it; later orders start a little further out, so the effect keeps spreading
+    const r0=(S.seq-1)*6;
+    for(let j=0;j<3;j++) rings.push({x:ox,y:oy,t:now+j*260,n:S.seq,lead:j===0,a:1-j*.25,r0});
+    for(let j=0;j<10;j++){ const ang=-Math.PI/2+(Math.random()-.5)*2.4; drops.push({x:ox,y:oy,vx:Math.cos(ang)*(.4+Math.random()),vy:Math.sin(ang)*(.6+Math.random()),t:now}); }
+    list(); }
   pd.onclick=e=>{ if(S.seq===0){ const r=pd.getBoundingClientRect(); ox=e.clientX-r.left; oy=Math.min(e.clientY-r.top,PH*.55);} step(); };
   pd.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();step();} };
   $('#atw').onclick=step; $('#sr').onclick=()=>{ S.seq=0; save(); ox=null; rings=[]; list(); };
