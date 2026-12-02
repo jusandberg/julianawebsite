@@ -1930,7 +1930,7 @@ document.addEventListener('keydown',e=>{
  if(unit && window.FRAMEWORK_ITEMS!==undefined || (unit && typeof FRAMEWORK_ITEMS!=='undefined')){
   const COL={blue:'#102544',green:'#2C6E9E',yellow:'#2C6E9E',teal:'#14A39B'};
   const items=FRAMEWORK_ITEMS;
-  unit.innerHTML='<div class="fw-deck" id="fwDeck"></div><p class="fw-deck-note">Tap a card to turn it over.</p>';
+  unit.innerHTML='<div class="fw-deck" id="fwDeck"></div>';
   const deck=document.getElementById('fwDeck');
   const fan=()=>{const w=deck.clientWidth||900,cw=w<700?200:240,sp=Math.min(170,(w-cw)/(items.length-1));const mid=(items.length-1)/2;return items.map((_,i)=>{const k=i-mid;return `translateX(${k*sp}px) translateY(${Math.abs(k)*16}px) rotate(${k*6}deg)`;});};
   const lay=()=>{const f=fan();deck.querySelectorAll('.fwc').forEach((d,i)=>{if(!d.classList.contains('flipped'))d.style.transform=f[i];});};
