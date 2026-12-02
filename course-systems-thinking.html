@@ -831,19 +831,19 @@ const CASES = [
   { n: 4, st: 'Broad Street brewery', d: '3 Sep', x: 'The brewery workers on Broad Street stay healthy. Why would bad air spare them?' }
 ];
 const EP = [
-  { t: '“My campaign report went out a day late on Tuesday.”', a: 0, why: 'One report, one day. If it keeps happening, it becomes a pattern worth looking into.' },
+  { t: '“My campaign report went out a day late on Tuesday.”', a: 0, why: 'This happened once, on one day. If it keeps happening, it becomes a pattern worth looking into.' },
   { t: 'Every request I send through Slack comes back asking for details the intake form would have captured.', a: 1, why: '“Every request” tells you it repeats. The channel is shaping the result.' },
-  { t: 'On my last three launches, the work stalled at the same design handoff.', a: 1, why: 'Same point, three times. That’s the system talking, not bad luck.' },
-  { t: '“The brief I got this morning was missing the target audience.”', a: 0, why: 'One brief, one moment. Worth checking whether it happens again.' }
+  { t: 'On my last three launches, the work stalled at the same design handoff.', a: 1, why: 'The work stalled at the same point three times, so something in how the work is set up is causing it.' },
+  { t: '“The brief I got this morning was missing the target audience.”', a: 0, why: 'This is about one brief on one morning. It’s worth checking whether it happens again.' }
 ];
 const EP_LABELS = ['event', 'pattern'];
 const KAF = [
   { t: 'The brief reached me two days after the planned date.', a: 0, why: 'You can check this against the timeline.' },
   { t: 'Whoever sent it late just didn’t prioritize it.', a: 1, why: 'Nothing you know confirms why. It’s an explanation you’ve filled in, and it points at a person instead of the process.' },
-  { t: 'Every campaign has to be handled case by case.', a: 2, why: 'That’s how it works today, not a law. A standard workflow could change it.' },
+  { t: 'Every campaign has to be handled case by case.', a: 2, why: 'That’s how it works today, and a standard workflow could change it.' },
   { t: 'Two stakeholders had to sign off before the brief could move.', a: 0, why: 'This is a documented requirement.' },
   { t: 'Approvals will happen on time when it really matters.', a: 1, why: 'It’s a belief about behaviour, and the late brief suggests it doesn’t hold.' },
-  { t: 'My production window can’t be extended.', a: 2, why: 'Worth questioning: is this a real constraint, or just how it’s always been done?' }
+  { t: 'My production window can’t be extended.', a: 2, why: 'It’s worth asking whether this is a real constraint or just how it has always been done.' }
 ];
 const KAF_LABELS = ['know', 'assume', 'treat as fixed'];
 const WHYS = [
@@ -851,12 +851,12 @@ const WHYS = [
   'The brief was submitted late.',
   'It needed sign-off from two stakeholders who weren’t available until the day before the deadline.',
   'Approval time wasn’t built into the project timeline. Everyone assumed it would happen informally.',
-  'There’s no standard brief-to-approval workflow. Each campaign is handled ad hoc, so the time pressure is structural, not one person’s mistake.'
+  'There’s no standard brief-to-approval workflow. Each campaign is handled ad hoc, so the time pressure comes from how the work is set up.'
 ];
 const MOVES = [
   { k:'deeper', label: 'GO DEEPER', q: 'What’s underneath what I’m seeing?', d: 'Question the framing before solving. The symptom you noticed is rarely the thing that produced it.' },
   { k:'wider', label: 'GO WIDER', q: 'How is the system around it behaving?', d: 'Effects rarely travel in a straight line. They circle back and change the conditions that produced them.' },
-  { k:'forward', label: 'THINK FORWARD', q: 'What will this set in motion?', d: 'The first-order effect is usually the one you intended. The ones after it are where the real impact lands.' }
+  { k:'forward', label: 'THINK FORWARD', q: 'What will this set in motion?', d: 'The first-order effect is usually the one you intended. The effects that follow are often bigger and harder to see.' }
 ];
 const LOOPS = {
   R: { sub: 'Some loops amplify change. They make something grow, or decline, over time.', nodes: ['My workload rises (+)', 'I rush my work (+)', 'My quality drops (+)', 'I spend more time on rework (+)'], note: '→ Back to 1: rework adds to my workload, so it rises again.' },
@@ -871,17 +871,17 @@ const LENSES = [
   ['Dependencies', 'Which bottlenecks or external blockers stall momentum?']
 ];
 const SEQ = [
-  ['What happens immediately?', 'The first-order effect. Often exactly what you intended.'],
-  ['What happens because of that?', 'The second-order effect. This is where unintended consequences begin to surface.'],
+  ['What happens immediately?', 'This is the first-order effect, and it’s often what you intended.'],
+  ['What happens because of that?', 'This is the second-order effect, where results you didn’t plan for start to show.'],
   ['Who changes their behaviour?', 'People respond to the new conditions. Their responses create new dynamics.'],
   ['Where does new pressure appear?', 'The system redistributes load. A constraint relieved in one place often tightens somewhere else.'],
-  ['What happens after that?', 'The third-order effect. A decision can solve the problem in front of you while unintentionally creating the next one.']
+  ['What happens after that?', 'This is the third-order effect. A decision can solve the problem in front of you while unintentionally creating the next one.']
 ];
 const KCS = {
   k0: { q: 'A brief reached you late, and a teammate says: “The sender just didn’t care about the deadline.” Which bucket does that belong in?', opts: ['Know', 'Assume', 'Treat as fixed'], a: 1, right: 'Correct. Nothing you know confirms why. It’s an explanation that’s been filled in, and it points at a person instead of the process.', wrong: 'Not quite. Ask whether you can check it. If you can’t, it’s an assumption.' },
   k1: { q: 'Your projects keep getting stuck at the same handoff between planning and design. Which question reflects Systems Thinking?', opts: ['Who held things up this time?', 'What is creating this pattern across my projects?', 'How can I work faster to make up the time?'], a: 1, right: 'Correct. It shifts from “How do I fix this?” to “What is creating this?”', wrong: 'Not quite. That focuses on the single event. Look for the question about the pattern.' },
   k2: { q: 'You use AI to double how many drafts you produce, but your work ships no faster because reviews pile up. What is this?', opts: ['A reinforcing loop', 'A balancing loop', 'A first-order effect'], a: 1, right: 'Correct. The downstream bottleneck pushes back and limits the original gain.', wrong: 'Not quite. The system is pushing back against the change, which is the mark of a balancing loop.' },
-  k3: { q: 'Briefs keep reaching you late. Which move is likely highest-leverage?', opts: ['Message the sender to submit earlier next time', 'Propose approval checkpoints in the campaign template', 'Set yourself a weekly reminder to chase briefs'], a: 1, right: 'Correct. It changes the process that produces late briefs, and you can propose it from where you sit.', wrong: 'Not quite. That’s a behavioural nudge. Look for the option that changes the system.' }
+  k3: { q: 'Briefs keep reaching you late. Which move is likely to make the biggest difference?', opts: ['Message the sender to submit earlier next time', 'Propose approval checkpoints in the campaign template', 'Set yourself a weekly reminder to chase briefs'], a: 1, right: 'Correct. It changes the process that produces late briefs, and you can propose it from where you sit.', wrong: 'Not quite. That’s a behavioural nudge. Look for the option that changes the system.' }
 };
 const LEVERS = ['Who has access to information','Where or how a decision gets made','An incentive driving behaviour','A constraint creating a bottleneck','A rule or process','A feedback mechanism','An assumption shaping how the system operates'];
 const FORM_URL = '#';
@@ -923,7 +923,7 @@ const L = ['Intro','Lesson 1','Lesson 2','Lesson 3','Assignment'];
 const SCREENS = [
  { id:'cover', lesson:0, title:'Welcome', next:'Start lesson 1' },
  { id:'what', lesson:1, title:'So, what is Systems Thinking?' },
- { id:'traps', lesson:1, title:'Three traps of treating symptoms' },
+ { id:'traps', lesson:1, title:'Common traps when treating symptoms' },
  { id:'story', lesson:1, title:'A lesson from 1854 London' },
  { id:'ep', lesson:1, title:'Event, or pattern?' },
  { id:'assume', lesson:1, title:'Challenge assumptions' },
@@ -931,15 +931,15 @@ const SCREENS = [
  { id:'kc1', lesson:1, title:'Knowledge check' },
  { id:'l2', lesson:1, title:'Three moves' },
  { id:'take1', lesson:1, title:'Key takeaway' },
- { id:'deeper', lesson:2, title:'From fixing symptoms to diagnosing systems' },
+ { id:'deeper', lesson:2, title:'What produces the symptom' },
  { id:'sort', lesson:2, title:'Sort the diagnosis' },
- { id:'shift', lesson:2, title:'The shift' },
+ { id:'shift', lesson:2, title:'Check your diagnosis' },
  { id:'whys', lesson:2, title:'Trace it to the root' },
  { id:'kc0', lesson:2, title:'Knowledge check' },
  { id:'takeD', lesson:2, title:'Key takeaway' },
  { id:'wider', lesson:3, title:'See the surrounding system' },
  { id:'loops', lesson:3, title:'Feedback loops' },
- { id:'lenses', lesson:3, title:'Six ways to see the system' },
+ { id:'lenses', lesson:3, title:'Lenses for looking at a system' },
  { id:'kc2', lesson:3, title:'Knowledge check' },
  { id:'take2', lesson:3, title:'Key takeaway' },
  { id:'l3', lesson:4, title:'Decisions that create the next problem' },
@@ -1119,7 +1119,7 @@ function slide(copy, stage, cls=''){ const cine = !NO_CINE.has(CUR_ID); H(`<sect
 const R = {
  cover(){
   H(`<section class="cover"><div class="in"><div class="enter"><div class="eyebrow">Self-paced module · Juliana Dos Santos</div><h1>Systems Thinking</h1>
-    <p class="lede">Ever fixed a problem, only to watch it come back a few months later? You're not imagining it. The thing grabbing your attention usually isn't the thing that needs fixing.</p>
+    <p class="lede">Ever fixed a problem, only to watch it come back a few months later? The thing that grabs your attention is often a sign of something else that needs fixing.</p>
     <p class="p">This self-paced module gives you a few practical ways to step back, see how your work connects, and find where a change will stick.</p>
     <div class="chips" style="margin:22px 0 28px"><span class="chip">4 lessons</span><span class="chip">About 15 minutes</span></div>
     <button class="btn blue" id="startBtn">${S.max > 0 ? 'Continue where you left off →' : 'Start lesson 1 →'}</button></div>
@@ -1136,14 +1136,14 @@ const R = {
       <div class="bub b1">How do I fix this?</div><div class="bub b2">What’s creating this?</div></div>`);
  },
  traps(){
-  const T = [['01','Treating symptoms','Missed deadlines, frustrated customers, overloaded teams. These are where a deeper problem becomes visible, not where it lives.',
+  const T = [['01','Treating symptoms','Missed deadlines, frustrated customers and overloaded teams are where you notice a deeper problem, but the cause usually sits somewhere else.',
      `<svg viewBox="0 0 200 180"><circle cx="100" cy="90" r="46" fill="#fff"/><rect x="90" y="54" width="20" height="72" rx="6" fill="#E0574B"/><rect x="64" y="80" width="72" height="20" rx="6" fill="#E0574B"/></svg>`],
     ['02','Optimizing one part','Making something faster in one place can create a bottleneck somewhere else. Changing one part of a system rarely affects only that part.',
      `<svg viewBox="0 0 200 180"><path d="M20 66 h60 l20 24 l20 -24 h60" stroke="#5E93BF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 114 h60 l20 -24 l20 24 h60" stroke="#5E93BF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${[0,1,2,3,4].map(k=>`<circle cx="${28+k*12}" cy="90" r="5" fill="#E0574B"/>`).join('')}<circle cx="160" cy="90" r="5" fill="#fff"/></svg>`],
-    ['03','Revisiting the same challenges','Problems return, change shape, or appear elsewhere because the underlying system dynamics remain unaddressed.',
+    ['03','Revisiting the same challenges','Problems come back, change shape or show up somewhere else, because nothing changed in the system underneath them.',
      `<svg viewBox="0 0 200 180"><path d="M138 90 a38 38 0 1 1 -12 -28" stroke="#5E93BF" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M116 50 l14 14 l-19 6" stroke="#5E93BF" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="90" r="11" fill="#E0574B"/></svg>`]];
-  slide(`<div class="eyebrow">Lesson 1 of 4</div>${hd('Three traps of','treating symptoms')}
-    <p class="lede">Without that broader view, the same problems keep coming back. It usually looks like one of these three traps. You’ve probably seen all of them.</p>`,
+  slide(`<div class="eyebrow">Lesson 1 of 4</div>${hd('Common traps when','treating symptoms')}
+    <p class="lede">Without that broader view, the same problems keep coming back. It usually looks like one of these three traps.</p>`,
    `<div class="fan" id="fan">${T.map((t,k)=>`<button class="fcard" data-k="${k}"><span class="num">${k+1}</span><div class="art">${t[3]}</div><div class="t sm">${t[1]}</div></button>`).join('')}</div><div class="movebox" id="mb" aria-live="polite"></div>`);
   return fanCtl(T.map(t=>`<b>${t[0]}</b><div class="mq">${t[1]}</div><p>${t[2]}</p>`), 'trap');
  },
@@ -1171,7 +1171,7 @@ const R = {
     const c=S.cases;
     if (!S.zoom) {
       $('#storyText').innerHTML = `<div class="eyebrow">Story time</div>${hd('A lesson from','1854 London')}
-        <p class="lede">Let’s start with a real story. It’s 170 years old, but it shows the shift from symptom to system better than any definition.</p>
+        <p class="lede">Let’s start with a real story. It’s 170 years old, and it shows how looking at the whole picture can reveal a cause that single cases hide.</p>
         ${rows([['1854','In 1854, a deadly cholera outbreak was spreading through London\'s Soho neighbourhood. The dominant explanation was that cholera spread through contaminated air. Physician <strong>John Snow</strong> suspected contaminated water might be responsible.'],
                 ['Your view','Imagine encountering the outbreak one patient at a time. One person becomes sick. Then another. Then another. <strong>Looking at each case individually, how much could you really learn about what was causing it?</strong>']])}
 `;
@@ -1193,7 +1193,7 @@ const R = {
       $('#hamp').style.opacity=1; $('#brew').style.opacity=1; cam.style.transform='scale(1)';
       dots.forEach(d=>d.classList.remove('on'));
       requestAnimationFrame(()=>dots.forEach(d=>{ d.style.animationDelay=(0.25+(+d.dataset.k)*0.05)+'s'; d.classList.add('on'); }));
-      t=setTimeout(()=>{ bx.classList.add('found'); $('#ov').innerHTML=`<div class="say">The individual cases hadn't changed. The level at which he was looking had.</div>`; },1700);
+      t=setTimeout(()=>{ bx.classList.add('found'); $('#ov').innerHTML=`<div class="say">The cases were the same. What changed was how far back he stood to look at them.</div>`; },1700);
       $('#mc').innerHTML=`<button class="pill ghost" id="rp">Replay the cases</button>`;
       $('#rp').onclick=()=>{ clearTimeout(t); S.zoom=false; S.cases=1; save(); dots.forEach(d=>d.classList.remove('on')); paint(); };
     }
@@ -1203,7 +1203,7 @@ const R = {
  ep(){
   slide(`<div class="eyebrow">Try it</div>${hd('Event, or','pattern?')}
     <p class="lede">Snow only saw the cause once he stopped looking at single cases. You can build the same habit: notice whether you’re describing one event or a pattern playing out over time.</p>
-    ${rows([['Event','An event points you to a quick fix.'],['Pattern','A pattern points you to the system.'],['How','Based only on what each statement says, sort it.']])}`,
+    ${rows([['Event','Treating something as a one-off usually leads to a quick fix.'],['Pattern','Spotting a pattern leads you to the system behind it.'],['How','Based only on what each statement says, sort it.']])}`,
    `<div class="swipe"><div class="deck" id="deck"></div><div class="swipe-btns" id="sbtn"><button class="pill ghost" data-a="0">← Event</button><button class="pill" data-a="1">Pattern →</button></div>
     <div class="piles"><div class="pile" id="p0"><b>Event</b></div><div class="pile" id="p1"><b>Pattern</b></div></div></div>`);
   const deck=$('#deck');
@@ -1242,7 +1242,7 @@ const R = {
  both(){
   slide(`<div class="eyebrow">Challenge assumptions</div>${hd('Why both','matter.')}
     <p class="lede big">You can't see a system clearly if you haven't first questioned how you're defining the problem.</p>
-    ${rows([['First Principles','sharpens the question;'],['Systems Thinking','expands the view.'],['Facilitator-led sessions','You’ll practise both on your own example in the facilitator-led sessions.']])}`,
+    ${rows([['First Principles','helps you define the question clearly.'],['Systems Thinking','helps you see more of what surrounds it.'],['Facilitator-led sessions','You’ll practise both on your own example in the facilitator-led sessions.']])}`,
    `<div class="deco" style="background:radial-gradient(90% 90% at 50% 50%,#173A5C,#07111F)"><svg viewBox="0 0 500 400" aria-hidden="true">
      <circle cx="190" cy="200" r="120" fill="#2C6E9E" fill-opacity=".22" stroke="#5E93BF" stroke-width="2" class="popin"/><circle cx="310" cy="200" r="120" fill="#A9C8E0" fill-opacity=".12" stroke="#A9C8E0" stroke-width="2" class="popin" style="animation-delay:.25s"/>
      ${[60,40,22].map((r,k)=>`<circle cx="150" cy="200" r="${r}" fill="none" stroke="#5E93BF" stroke-width="${3-k*.6}" opacity="${.5+k*.2}" class="popin" style="animation-delay:${.4+k*.1}s"/>`).join('')}<circle cx="150" cy="200" r="8" fill="#fff"/>
@@ -1260,20 +1260,20 @@ const R = {
   draw(0); quiz('k3', main, i=>draw(i===KCS.k3.a?1:0.2));
  },
  take1(){ return take(['See the system','beyond the symptom'], 'The problem that grabs your attention is rarely the one you need to solve. First Principles Thinking asks whether you\'re solving the right problem; Systems Thinking asks whether you\'re seeing enough of the system. Used together, they move you from fixing what\'s visible to understanding what\'s creating it.'); },
- takeD(){ return take(['Diagnose before','you solve'], 'Before you propose a solution, check which category your diagnosis sits in, then trace the symptom back to its structural root. Stop when you reach something systemic, a process, rule, or decision, rather than one person’s mistake. That’s where a fix will hold.'); },
+ takeD(){ return take(['Diagnose before','you solve'], 'Before you propose a solution, check which category your diagnosis sits in, then trace the symptom back to its structural root. Stop when you reach a process, rule or decision that keeps producing it. That’s where a fix will hold.'); },
  take2(){ return take(['A wider','view'], 'Go deeper to find what\'s creating the symptom, go wider to see what\'s connected to it, and think forward to see what your fix will set in motion. You won\'t always need all three. Start with one, and the others tend to follow.'); },
  take3(){ return take(['Decisions that create','the next problem'], 'Before your next significant decision, ask: what happens immediately, what happens because of that, who changes their behaviour, and where does new pressure appear? Then look for the point in the system where a change would shift the pattern, not just the symptom. The biggest move is rarely the highest-leverage one.'); },
  l2(){
   slide(`<div class="eyebrow">Coming up · Three moves</div>${hd('See the','entire system')}
-    <p class="lede">You speed up your part of the work, and three weeks later a different problem surfaces downstream. The fix worked. The system pushed back. Now we zoom out to map what's actually connected, and learn why the system often undoes your best interventions.</p>
+    <p class="lede">You speed up your part of the work, and three weeks later a different problem surfaces downstream. The fix worked, but the system pushed back. Now we zoom out to map what's connected, and learn why the system often undoes your best interventions.</p>
     ${rows([['Remember','They\'re not three separate frameworks, and they don\'t have to happen in order. Most of the time you\'ll use one deliberately and the others will follow.']])}`,
    `<div class="fan" id="fan">${MOVES.map((m,k)=>`<button class="fcard" data-k="${k}"><span class="num">${k+1}</span><div class="art">${ART[m.k]}</div><div class="t">${['Go Deeper','Go Wider','Think Forward'][k]}</div></button>`).join('')}</div>
     <div class="movebox" id="mb" aria-live="polite"></div>`);
   return fanCtl(MOVES.map(m=>`<b>${m.label}</b><div class="mq">${m.q}</div><p>${m.d}</p>`), 'move');
  },
  deeper(){
-  slide(`<div class="eyebrow">Go deeper · 1 of 3</div>${hd('From fixing symptoms','to diagnosing systems','h-md')}
-    <p class="lede">Most recurring problems at work aren't bad luck. They're the predictable output of a system that hasn't been examined. Fix the symptom without understanding what produced it, and the problem comes back, sometimes in the same form and sometimes in a different one.</p>
+  slide(`<div class="eyebrow">Go deeper · 1 of 3</div>${hd('What produces','the symptom','h-md')}
+    <p class="lede">Most problems that keep coming back at work are the predictable result of a system nobody has looked at closely. Fix the symptom without understanding what produced it, and the problem comes back, sometimes in the same form and sometimes in a different one.</p>
     ${toolTags([['filter','First Principles Thinking','what you know vs. what you’re assuming'],['layers','The 5 Whys','back to the structural root']])}
     ${banner('AI','Why this matters now','AI amplifies whatever system it operates in. A flawed process, automated at scale, produces flawed outcomes faster. Getting the diagnosis right before you accelerate execution is one of the highest-leverage moves you can make.')}`,
    `<div class="deco" style="background:linear-gradient(180deg,#EEF5F7 0%,#EEF5F7 34%,#2C6E9E 34%,#1E4F7A 70%,#050C17 100%)"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -1305,7 +1305,7 @@ const R = {
   render();
  },
  shift(){
-  slide(`<div class="eyebrow">Go deeper · First Principles Thinking</div>${hd('The','shift.')}
+  slide(`<div class="eyebrow">Go deeper · First Principles Thinking</div>${hd('Check your','diagnosis')}
     <p class="lede big">Before you propose a solution, check which category your diagnosis sits in.</p>
     ${rows([['Watch for','If it\'s an assumption or something treated as fixed,'],['Because','you\'re solving your model of the problem, not the problem.']])}`,
    `<div class="fun-wrap"><svg viewBox="0 0 500 410" id="funsvg" aria-hidden="true">
@@ -1339,7 +1339,7 @@ const R = {
   let bub=''; for(let k=0;k<18;k++){ bub+=`<circle cx="${20+((k*97)%460)}" cy="${700+((k*131)%700)}" r="${2+k%4}" fill="#D3E2EE" style="animation:bubble ${5+k%5}s linear ${(k*.6)%6}s infinite"/>`; }
   slide(`<div class="eyebrow">The 5 Whys</div>${hd('Trace it','to the root')}
     <p class="lede">Sorting tells you what’s solid. The 5 Whys tells you where the problem comes from. Take a surface symptom and keep asking “why” until you reach the structural condition producing it.</p>
-    ${rows([['Guideline','Five is a guideline, not a rule: stop when you hit something systemic (a process, rule, or decision) rather than one person’s mistake.'],['Worked example','Missed campaign handoff']])}
+    ${rows([['Guideline','Five is only a guide. Stop when you reach a process, rule or decision that keeps producing the problem.'],['Worked example','Missed campaign handoff']])}
     <div id="fix"></div>`,
    `<div class="ice" id="ice"><div class="ice-world" id="iw"><svg viewBox="0 0 500 1500" aria-hidden="true">
       <defs><linearGradient id="isky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3EEF4"/><stop offset="1" stop-color="#F7FAFC"/></linearGradient><linearGradient id="isea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C6E9E"/><stop offset=".3" stop-color="#1E4F7A"/><stop offset="1" stop-color="#050C17"/></linearGradient><linearGradient id="iberg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9C8E0" stop-opacity=".9"/><stop offset="1" stop-color="#2C6E9E" stop-opacity=".2"/></linearGradient><linearGradient id="iray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
@@ -1357,7 +1357,7 @@ const R = {
     iw.style.transform=`translateY(${-Math.max(0,y)}px)`; dp.style.height=(k/4*100)+'%';
     lab.innerHTML=`<small>${labels[k]}</small><div>${WHYS[k]}</div>`; lab.style.animation='none'; void lab.offsetWidth; lab.style.animation='';
     $('#ask').disabled=k>=4; $('#ask').textContent=k>=4?'Root reached':'↓ Ask why';
-    $('#fix').innerHTML = k>=4 ? rows([['The fix changes.','Instead of chasing people to submit earlier, you could propose adding approval checkpoints to the campaign template. One is a reminder. The other changes the system, and it’s something you can suggest from where you sit.']]).replace('class="rows"','class="rows reveal-in hl-row"') : ''; }
+    $('#fix').innerHTML = k>=4 ? rows([['The fix changes.','Instead of chasing people to submit earlier, you could propose adding approval checkpoints to the campaign template. A reminder only nudges people, while a checkpoint in the template changes the system, and you can suggest it from where you sit.']]).replace('class="rows"','class="rows reveal-in hl-row"') : ''; }
   $('#ask').onclick=()=>{ if(S.why<4){S.why++;save();paint();} }; $('#restart').onclick=()=>{ S.why=0; save(); paint(); };
   const ro=new ResizeObserver(paint); ro.observe(ice); paint(); return ()=>ro.disconnect();
  },
@@ -1365,7 +1365,7 @@ const R = {
   const nodes=[[250,200,30,'#2C6E9E'],[110,110,12],[390,95,14],[420,280,11],[95,300,12],[250,60,9],[250,345,10],[40,200,8],[465,190,8]];
   const edges=[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[1,7],[4,7],[2,8],[3,8],[1,5],[5,2],[4,6],[6,3]];
   slide(`<div class="eyebrow">Go wider · 2 of 3</div>${hd('See the','surrounding system')}
-    <p class="lede">No workplace problem exists in a vacuum. Every task, handoff, and decision sits inside a web of people, processes, tools, incentives, and dependencies. Optimize one part without seeing the rest and you don't solve the problem. You relocate it.</p>
+    <p class="lede">No workplace problem exists in a vacuum. Every task, handoff, and decision sits inside a web of people, processes, tools, incentives, and dependencies. If you improve one part without seeing the rest, the problem usually moves somewhere else.</p>
     ${rows([['The core shift','from treating isolated problems to visualizing end-to-end workflows across teams, tools, and decisions, and finding where the real friction lives.']])}`,
    `<div class="deco tall" style="background:radial-gradient(90% 90% at 50% 50%,#173A5C,#07111F)"><svg viewBox="0 0 500 400" aria-hidden="true">
       ${[160,110,60].map((r,k)=>`<circle cx="250" cy="200" r="${r}" fill="none" stroke="#1E4268" stroke-width="1.5" stroke-dasharray="${k?'0':'4 6'}"/>`).join('')}
@@ -1398,7 +1398,7 @@ const R = {
   paint();
  },
  lenses(){
-  slide(`<div class="eyebrow">The 6 system lenses</div>${hd('Six ways to','see the system')}
+  slide(`<div class="eyebrow">The 6 system lenses</div>${hd('Lenses for looking','at a system')}
     <p class="lede">Loops show how a system behaves. The six lenses help you see what it’s made of. Each lens gives you a question to ask about any cross-functional challenge, including the one you’ll bring to the facilitator-led sessions.</p>`,
    `<div class="orbit" id="ob"><div class="ring"></div><div class="ring r2"></div><div class="core">Your<br>case</div><div class="spin">
       ${LENSES.map((l,k)=>{ const a=k/6*2*Math.PI-Math.PI/2; return `<button class="planet ${S.lens.includes(k)?'seen':''}" style="left:${50+40*Math.cos(a)}%;top:${50+40*Math.sin(a)}%" data-k="${k}" aria-pressed="false"><span>${l[0]}</span></button>`; }).join('')}</div></div>
@@ -1472,9 +1472,9 @@ const R = {
  bb(){
   const pts=[[196,110],[186,98],[208,102],[178,120],[204,126],[192,88],[214,118],[172,104],[200,140],[184,136],[218,94],[166,116],[206,80],[226,130],[160,92],[232,108],[152,130],[240,150],[144,102],[262,120],[124,84],[276,146],[290,92],[96,112]];
   const order=[...pts].sort((a,b)=>((b[0]-196)**2+(b[1]-110)**2)-((a[0]-196)**2+(a[1]-110)**2));
-  slide(`<div class="eyebrow">Back to Broad Street</div>${hd('The map didn\'t just help him understand more.','It helped him see where action could matter.','h-md')}
+  slide(`<div class="eyebrow">Back to Broad Street</div>${hd('The map showed him','where acting would make a difference.','h-md')}
     <p class="lede">By mapping deaths spatially, Snow identified the Broad Street pump as a critical node. Removing access to that one pump interrupted the outbreak.</p>
-    ${rows([['Remember','<strong>Bigger is not the same as higher-leverage.</strong> Where you intervene matters more than how much effort you apply.']])}`,
+    ${rows([['Remember','<strong>A bigger change doesn’t always have a bigger effect.</strong> Where you intervene matters more than how much effort you apply.']])}`,
    `<div class="panel" style="padding:18px;background:transparent;box-shadow:none;border:0"><svg viewBox="0 0 420 220" role="img" aria-label="Map showing deaths clustered around the Broad Street pump" style="width:100%;height:auto;display:block"><g stroke="#1E4268" stroke-width="9"><line x1="0" y1="70" x2="420" y2="70"/><line x1="0" y1="160" x2="420" y2="160"/><line x1="118" y1="0" x2="118" y2="220"/><line x1="252" y1="0" x2="252" y2="220"/><line x1="348" y1="0" x2="348" y2="220"/></g>
       ${order.map((p,k)=>`<circle class="dot-a" style="animation-delay:${.3+k*.05}s" cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#EE8379"/>`).join('')}
       <circle cx="196" cy="110" r="44" fill="none" stroke="#5E93BF" stroke-width="2" stroke-dasharray="6 5" class="popin" style="animation-delay:1.7s"/><circle cx="196" cy="110" r="7" fill="#5E93BF" stroke="#fff" stroke-width="2" class="popin" style="animation-delay:1.6s"/>
@@ -1484,7 +1484,7 @@ const R = {
   const cfg = SHEET_ENDPOINT.indexOf('http') === 0 || SHEET_ENDPOINT === 'PREVIEW';
   const L = learner();
   H(`<section class="protoE">
-    <div class="pdark pfinish enter"><span class="pflag" aria-hidden="true">🏁</span><div><div class="peb">Last step</div><h2 class="ph2" style="font-size:44px;margin:6px 0">You’ve made it. <span>One thing left.</span></h2><p class="plede" style="margin:0">Submit one real friction point to bring to your next facilitator-led session.</p></div></div>
+    <div class="pdark pfinish enter"><span class="pflag" aria-hidden="true">🏁</span><div><div class="peb">Last step</div><h2 class="ph2" style="font-size:44px;margin:6px 0">You’ve reached the last step. <span>There’s one thing left to do.</span></h2><p class="plede" style="margin:0">Submit one real friction point to bring to your next facilitator-led session.</p></div></div>
     <div class="pmid">
       <div class="enter d1"><span class="pbadge"><i>!</i>Required before your next facilitator-led session</span><h2 class="ph2" style="font-size:40px;margin-top:14px">Select one real <span>workflow friction point</span></h2>
         <p class="plede">You've spent this module learning to see problems differently: beneath the surface, across the system, and forward through time. Now bring one real example to your next facilitator-led session.</p>
@@ -1506,9 +1506,9 @@ const R = {
    `<div class="chat"><div class="hd"><i></i># launch-q4-campaign<span>3 members</span></div><div class="log" id="lg"></div><div class="replies" id="rp"></div></div>`);
   const P={ me:['#2C6E9E','You'], dana:['#102544','Dana · Planning'], sam:['#5E93BF','Sam · Creative'] };
   const RP=[
-   ['I’ll stay late and make it work', [['day','Tonight'],['sam','Saved us again 🙌 launch is on track.'],['day','Two weeks later'],['dana','Heads up, next brief will be a couple of days late again.'],['verdict','Heroics fix the event and quietly reinforce the pattern. Late briefs keep coming, and you keep absorbing them.','warn']]],
-   ['Can someone tell Dana to send briefs earlier?', [['day','Later today'],['dana','Sorry, I was waiting on two sign-offs. Not much I could do 😕'],['day','Next launch'],['sam','Brief is late again…'],['verdict','It targets a person, not the system. The sign-off bottleneck is still there.','warn']]],
-   ['Can we map where briefs stall? Happy to draft an intake checklist with approval time built in.', [['day','This week'],['dana','Yes please. The sign-offs are what always slow me down.'],['day','Next launch'],['sam','First brief with the checklist landed early. Can other teams use it?'],['verdict','Highest leverage. You changed the process that produces late briefs, from where you sit.','good']]]];
+   ['I’ll stay late and make it work', [['day','Tonight'],['sam','Saved us again 🙌 launch is on track.'],['day','Two weeks later'],['dana','Heads up, next brief will be a couple of days late again.'],['verdict','Staying late saves this launch, but it keeps the pattern going. Late briefs keep coming, and you keep absorbing them.','warn']]],
+   ['Can someone tell Dana to send briefs earlier?', [['day','Later today'],['dana','Sorry, I was waiting on two sign-offs. Not much I could do 😕'],['day','Next launch'],['sam','Brief is late again…'],['verdict','This puts the focus on one person, and the sign-off bottleneck is still there.','warn']]],
+   ['Can we map where briefs stall? Happy to draft an intake checklist with approval time built in.', [['day','This week'],['dana','Yes please. The sign-offs are what always slow me down.'],['day','Next launch'],['sam','First brief with the checklist landed early. Can other teams use it?'],['verdict','This has the biggest effect. You changed the process that produces late briefs, from where you sit.','good']]]];
   const lg=$('#lg'), rp=$('#rp'); let timers=[];
   const add=html=>{ lg.insertAdjacentHTML('beforeend',html); lg.scrollTop=lg.scrollHeight; };
   const msg=(who,txt)=>`<div class="cmsg ${who==='me'?'me':''}">${who==='me'?'':`<div class="av" style="background:${P[who][0]}">${P[who][1][0]}</div>`}<div class="bd">${who==='me'?txt:`<b>${P[who][1]}</b><small>now</small><br>${txt}`}</div></div>`;
