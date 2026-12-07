@@ -832,7 +832,7 @@ h1,h2{letter-spacing:-.04em}
 <div class="app">
   <header class="bar" id="bar" hidden>
     <div class="bar-in">
-      <button class="logo" id="homeBrand" aria-label="Leading Through Change, module home"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#2C6E9E"/><path d="M20 9 L31 28 L9 28Z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><circle cx="20" cy="9" r="3.6" fill="#fff"/><circle cx="31" cy="28" r="3.6" fill="#fff"/><circle cx="9" cy="28" r="3.6" fill="#fff"/></svg><span>Leading Through Change</span></button>
+      <button class="logo" id="homeBrand" aria-label="Leading Through Change, module home"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#2C6E9E"/><path d="M10 29 C16 29 17 19 22 18 S28 13 30 12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="10" cy="29" r="3.4" fill="#2C6E9E" stroke="#fff" stroke-width="2"/><circle cx="30" cy="12" r="4.2" fill="#fff"/></svg><span>Leading Through Change</span></button>
       <div style="flex:1"></div>
       <button class="hbtn" id="homeBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</button>
       <a class="pf-exit" href="https://www.julianadossantos.ca/" aria-label="Back to Juliana Dos Santos portfolio"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="t">Portfolio</span></a>
@@ -939,10 +939,12 @@ const ART = {
   wider:`<svg viewBox="0 0 200 180"><g stroke="#A9C8E0" stroke-width="2"><line x1="100" y1="92" x2="46" y2="52"/><line x1="100" y1="92" x2="158" y2="46"/><line x1="100" y1="92" x2="150" y2="142"/><line x1="100" y1="92" x2="52" y2="140"/><line x1="46" y1="52" x2="158" y2="46" opacity=".5"/><line x1="52" y1="140" x2="150" y2="142" opacity=".5"/></g><circle cx="46" cy="52" r="10" fill="#A9C8E0"/><circle cx="158" cy="46" r="12" fill="#A9C8E0"/><circle cx="150" cy="142" r="9" fill="#A9C8E0"/><circle cx="52" cy="140" r="11" fill="#A9C8E0"/><circle cx="100" cy="92" r="26" fill="#2C6E9E"/><circle cx="100" cy="92" r="10" fill="#fff"/></svg>`,
   forward:`<svg viewBox="0 0 200 180"><g fill="none" stroke="#2C6E9E"><circle cx="100" cy="104" r="20" stroke-width="5"/><circle cx="100" cy="104" r="44" stroke-width="3" opacity=".55"/><circle cx="100" cy="104" r="68" stroke-width="2" opacity=".28"/></g><circle cx="100" cy="104" r="8" fill="#2C6E9E"/><path d="M100 22 v40" stroke="#5E93BF" stroke-width="5" stroke-linecap="round"/><path d="M88 50 l12 14 l12 -14" stroke="#5E93BF" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 };
-function markSVG(){ return `<svg class="mark" viewBox="0 0 400 400" aria-hidden="true"><defs><radialGradient id="cg" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#2C6E9E" stop-opacity=".55"/><stop offset="1" stop-color="#2C6E9E" stop-opacity="0"/></radialGradient></defs>
-  <circle cx="200" cy="215" r="190" fill="url(#cg)"/><g class="float"><polygon points="200,70 66,300 334,300" fill="#2C6E9E" fill-opacity=".14" stroke="#2C6E9E" stroke-width="7" stroke-linejoin="round"/>
-  <g stroke="#A9C8E0" stroke-width="4"><line x1="200" y1="70" x2="200" y2="225"/><line x1="66" y1="300" x2="200" y2="225"/><line x1="334" y1="300" x2="200" y2="225"/></g>
-  <circle class="node" cx="200" cy="70" r="26" fill="#2C6E9E"/><circle class="node n2" cx="66" cy="300" r="26" fill="#2C6E9E"/><circle class="node n3" cx="334" cy="300" r="26" fill="#2C6E9E"/><circle cx="200" cy="225" r="10" fill="#A9C8E0"/></g></svg>`; }
+function markSVG(){ return `<svg class="mark" viewBox="0 0 400 400" aria-hidden="true">${pathMark('cg')}</svg>`; }
+function pathMark(id){ return `<defs><radialGradient id="${id}" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#2C6E9E" stop-opacity=".55"/><stop offset="1" stop-color="#2C6E9E" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="200" cy="215" r="190" fill="url(#${id})"/><g class="float">
+  <path d="M70 300 C150 300 160 180 220 170 S300 120 330 100" fill="none" stroke="#2C6E9E" stroke-width="10" stroke-linecap="round"/>
+  <path d="M70 300 C130 320 200 280 250 240" fill="none" stroke="#A9C8E0" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16"/>
+  <circle class="node" cx="70" cy="300" r="22" fill="#fff" stroke="#2C6E9E" stroke-width="8"/><circle class="node n2" cx="200" cy="178" r="13" fill="#A9C8E0"/><circle class="node n3" cx="330" cy="100" r="30" fill="#2C6E9E"/><circle cx="330" cy="100" r="11" fill="#fff"/></g>`; }
 
 /* =================== SCREENS =================== */
 const L = ['Intro','Lesson 1','Lesson 2','Lesson 3','Lesson 4','Assignment'];
@@ -1522,8 +1524,7 @@ function kc(id){
 }
 function take(t, text){
   H(`<section class="screen stack"><div class="take enter"><div class="eyebrow">Key takeaway</div><h2>${t[0]} <span style="color:#A9C8E0">${t[1]}</span></h2><p>${text}</p>
-    <svg viewBox="0 0 400 400" aria-hidden="true"><defs><radialGradient id="tg" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#2C6E9E" stop-opacity=".6"/><stop offset="1" stop-color="#2C6E9E" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="215" r="190" fill="url(#tg)"/>
-    <g class="float"><polygon points="200,70 66,300 334,300" fill="#2C6E9E" fill-opacity=".14" stroke="#2C6E9E" stroke-width="7" stroke-linejoin="round"/><g stroke="#A9C8E0" stroke-width="4"><line x1="200" y1="70" x2="200" y2="225"/><line x1="66" y1="300" x2="200" y2="225"/><line x1="334" y1="300" x2="200" y2="225"/></g><circle cx="200" cy="70" r="26" fill="#2C6E9E"/><circle cx="66" cy="300" r="26" fill="#2C6E9E"/><circle cx="334" cy="300" r="26" fill="#2C6E9E"/><circle cx="200" cy="225" r="10" fill="#A9C8E0"/></g></svg></div></section>`);
+    <svg viewBox="0 0 400 400" aria-hidden="true">${pathMark('tg')}</svg></div></section>`);
 }
 go(S.cur || 0, false);
 </script>
