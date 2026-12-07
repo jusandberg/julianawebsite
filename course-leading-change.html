@@ -856,37 +856,37 @@ const CASES = [
   { n: 4, st: 'The rule fades', d: '1849', x: 'Many senior doctors reject his idea. His contract isn’t renewed, he leaves Vienna, and the handwashing routine lapses. Deaths in the clinic go up again.' }
 ];
 const EP = [
-  { t: '“The new project tool goes live on March 1.”', a: 0, why: 'This is the event itself, with a date. It happens whether or not people feel ready.' },
-  { t: 'Jordan keeps the old spreadsheet open in another tab, just in case.', a: 1, why: 'Holding on to the old way is part of letting go, and that takes time.' },
-  { t: '“The weekly status meeting moves from Monday to Wednesday.”', a: 0, why: 'This is a change to the schedule. How people adjust to it is the transition.' },
-  { t: 'Lena says she feels slower and less sure of herself in the new tool.', a: 1, why: 'Feeling less capable for a while is common in the middle of a transition.' }
+  { t: '“Our office lease ends on March 31, and the team goes fully remote.”', a: 0, why: 'This is the event itself, with a date. It happens whether or not people feel ready.' },
+  { t: 'Jordan still gets dressed and leaves the house at 8:00 every morning, just to keep his old routine.', a: 1, why: 'Holding on to the old routine is part of letting go, and that takes time.' },
+  { t: '“Team meetings move to video, on Tuesdays and Thursdays.”', a: 0, why: 'This is a change to how and when the team meets. How people adjust to it is the transition.' },
+  { t: 'Lena says she feels cut off and isn’t sure who to ask when she has a quick question.', a: 1, why: 'Feeling disconnected for a while is common in the middle of a transition.' },
 ];
 const EP_LABELS = ['change', 'transition'];
 const KAF = [
-  { t: 'I spent two years building that spreadsheet. It works fine.', a: 0, why: 'She’s losing something she built and is proud of. Acknowledge that work before you talk about the new tool.' },
-  { t: 'Will our clients still get the same reports?', a: 1, why: 'He doesn’t know what the change means for his client work. A clear answer settles most of this.' },
-  { t: 'When are we supposed to learn this? We’re already behind.', a: 2, why: 'The worry is time. Protected time to learn, or a lighter week, speaks to it directly.' },
-  { t: 'I used to be the person everyone asked for help. Now I’ll be the slow one.', a: 0, why: 'She may lose her standing as the go-to person. A role in the rollout can help.' },
-  { t: 'Is this the first step toward changing our roles too?', a: 1, why: 'Nobody has said what comes next, so he’s filling the gap himself. Say what you know and what you don’t.' },
-  { t: 'So we keep both up to date until March? That’s double entry.', a: 2, why: 'Running two systems side by side doubles the work. Set a clear end date for the old one.' }
+  { t: 'I’ll miss lunch with the team. That’s half the reason I like working here.', a: 0, why: 'She’s losing day-to-day time with people she likes. Acknowledge that before you talk about the benefits.' },
+  { t: 'How will promotions work if nobody sees what we do?', a: 1, why: 'He doesn’t know how his work will be noticed from home. A clear answer settles most of this.' },
+  { t: 'So I’m supposed to set up a home office on my own time?', a: 2, why: 'The worry is time and effort. A setup budget, or time during the work week to do it, speaks to it directly.' },
+  { t: 'In the office I was the one who kept everyone connected. What’s my role now?', a: 0, why: 'She may lose a role she valued. Asking her to help shape how the team stays connected can help.' },
+  { t: 'Is this the first step toward cutting the team?', a: 1, why: 'Nobody has said what comes next, so he’s filling the gap himself. Say what you know and what you don’t.' },
+  { t: 'Every quick question will turn into a video call now. When will I get my work done?', a: 2, why: 'The worry is a calendar full of meetings. Agree as a team on when to message and when to meet.' },
 ];
 const KAF_LABELS = ['loss', 'uncertainty', 'workload'];
 const WHYS = [
-  'Omar, in the team meeting: “Honestly, the spreadsheet is fine. I don’t see why we need a new tool.”',
-  'You ask what worries him. He says the new tool has too many fields and will slow him down.',
-  'You ask what slowing down would mean for him. He says he’s already behind on two client deadlines.',
-  'You ask what would make it harder. He says the training is booked during his busiest week of the month.',
-  'His real concern is time. He can’t see how to learn a new tool that month and still meet his client deadlines.'
+  'Omar, in the team meeting: “Honestly, I don’t see how this team can work remotely.”',
+  'You ask what worries him. He says he’ll lose the quick chats at people’s desks, where most problems get solved.',
+  'You ask what those chats help him with. He says he leans on Lena when a client request gets complicated.',
+  'You ask what would make that harder from home. He says he doesn’t want to book a meeting every time he needs help.',
+  'His real concern is getting quick help. He can’t see how he’ll get answers on hard client work once nobody is sitting nearby.'
 ];
 const MOVES = [
   { k:'wider', label: 'EXPLAIN THE WHY', q: 'Do people understand the reason?', d: 'People commit to a change once they can see why it matters and what it means for them.' },
   { k:'deeper', label: 'LISTEN UNDERNEATH', q: 'What sits under the pushback?', d: 'Resistance is often a reasonable concern that hasn’t been heard yet.' },
-  { k:'forward', label: 'HELP IT LAST', q: 'What will keep the new way going?', d: 'Launch day is the start. Changes fade when routines, support and follow-up stay the same.' }
+  { k:'forward', label: 'HELP IT LAST', q: 'What will keep the new way going?', d: 'The day a change starts is only the beginning. Changes fade when routines, support and follow-up stay the same.' }
 ];
 const MOVE_NAMES = ['Explain the why','Listen underneath','Help it last'];
 const LOOPS = {
-  R: { sub: 'Some loops build momentum. Each success makes the next one more likely.', nodes: ['Early wins get shared (+)', 'More people try the tool (+)', 'The tool holds more useful data (+)', 'There are more wins to share (+)'], note: '→ Back to 1: each win makes the next person more willing to try.' },
-  B: { sub: 'Other loops push back and pull people toward the old way.', nodes: ['The new tool feels slow at first (+)', 'People keep the old spreadsheet going (+)', 'The new tool has gaps in its data (+)', 'People trust the new tool less (−)'], note: '→ Back to 1: missing data makes the new tool feel even slower to use.' }
+  R: { sub: 'Some loops build momentum. Each success makes the next one more likely.', nodes: ['Early wins get shared (+)', 'More people try the new routines (+)', 'The team feels more connected (+)', 'There are more wins to share (+)'], note: '→ Back to 1: each win makes the next person more willing to try.' },
+  B: { sub: 'Other loops push back and pull people toward old habits.', nodes: ['People book a call for every question (+)', 'Calendars fill up (+)', 'There’s less time for focused work (+)', 'Remote work feels like it isn’t working (−)'], note: '→ Back to 1: the harder it feels, the more people fall back on meetings for everything.' }
 };
 const LENSES = [
   ['Why now', '“Why are we changing this, and why now?” Say what problem the change solves.'],
@@ -904,12 +904,12 @@ const SEQ = [
   ['What happens after that?', 'The change becomes normal, or it fades and people expect the next change to fade too.']
 ];
 const KCS = {
-  k1: { q: 'A teammate says: “I know we’re switching tools on Monday. I just don’t feel ready.” What is this describing?', opts: ['The change', 'The transition', 'A refusal to change'], a: 1, right: 'Correct. The switch on Monday is the change. Not feeling ready is part of the transition, the adjustment people go through.', wrong: 'Not quite. The date is the change. Look at what the person is going through.' },
-  k2: { q: 'Your team hears about a new tool through a rumour before you’ve said anything. What’s the most useful first step?', opts: ['Wait until training is ready, so you can share everything at once', 'Talk to the team now about why it’s happening, what you know and what you don’t', 'Forward the leadership announcement without comment'], a: 1, right: 'Correct. Sharing the reason early, including what you don’t know yet, keeps people from filling the gap with guesses.', wrong: 'Not quite. Waiting or forwarding a memo leaves people to guess at the reason. Look for the option where you explain it yourself.' },
-  k0: { q: 'A teammate says: “I was the go-to person for the old system. Now I’ll have to start over.” What concern sits under this?', opts: ['Loss', 'Uncertainty', 'Workload'], a: 0, right: 'Correct. They’re losing their standing as the expert. A role in the rollout, like testing or helping train others, can speak to that.', wrong: 'Not quite. Listen for what they feel they’re giving up.' },
-  k3: { q: 'Six weeks after launch, a few people still update the old spreadsheet. Which move is likely to make the biggest difference?', opts: ['Send a reminder asking everyone to use the new tool', 'Set a date to make the spreadsheet read-only, and ask the people still using it what the new tool is missing', 'Let people keep using whichever one they prefer'], a: 1, right: 'Correct. It closes the old path and finds out what’s missing, so the new way becomes the easier one.', wrong: 'Not quite. A reminder only nudges people. Look for the option that changes the setup and listens to what’s getting in the way.' }
+  k1: { q: 'A teammate says: “I know we go remote on Monday. I just don’t feel ready.” What is this describing?', opts: ['The change', 'The transition', 'A refusal to change'], a: 1, right: 'Correct. Going remote on Monday is the change. Not feeling ready is part of the transition, the adjustment people go through.', wrong: 'Not quite. The date is the change. Look at what the person is going through.' },
+  k2: { q: 'Your team hears through a rumour that the office is closing, before you’ve said anything. What’s the most useful first step?', opts: ['Wait until every detail is settled, so you can share everything at once', 'Talk to the team now about why it’s happening, what you know and what you don’t', 'Forward the leadership announcement without comment'], a: 1, right: 'Correct. Sharing the reason early, including what you don’t know yet, keeps people from filling the gap with guesses.', wrong: 'Not quite. Waiting or forwarding a memo leaves people to guess at the reason. Look for the option where you explain it yourself.' },
+  k0: { q: 'A teammate says: “In the office, everyone knew my work. From home, I’ll be invisible.” What concern sits under this?', opts: ['Loss', 'Uncertainty', 'Workload'], a: 0, right: 'Correct. They’re losing the visibility and connections they had. A clear way to share their work, and a role in keeping the team connected, can speak to that.', wrong: 'Not quite. Listen for what they feel they’re giving up.' },
+  k3: { q: 'Six weeks after going remote, a few people have gone quiet in team channels and often skip check-ins. Which move is likely to make the biggest difference?', opts: ['Send a reminder asking everyone to be more present online', 'Agree on a simple team routine, like a short daily check-in, and ask the quieter people what’s getting in the way', 'Let everyone work however suits them best'], a: 1, right: 'Correct. It makes staying in touch part of the routine and finds out what’s missing, so connecting becomes the easy thing to do.', wrong: 'Not quite. A reminder only nudges people. Look for the option that changes the routine and listens to what’s getting in the way.' }
 };
-const LEVERS = ['Using the new way yourself, where people can see it','Retiring the old option on a set date','Help that’s easy to find when people get stuck','Sharing early wins and who made them happen','Updating team goals and routines to match','A simple way to raise problems','Giving skeptics a role in the rollout'];
+const LEVERS = ['Working remotely yourself the way you’re asking the team to','Agreeing as a team on how and when to reach each other','Help that’s easy to find when people get stuck','Sharing early wins and who made them happen','Updating team goals and routines to match','A simple way to raise problems','Giving skeptics a role in shaping the new routines'];
 const FORM_URL = '#';
 const JOBAID_URL = '';
 
@@ -970,7 +970,7 @@ const SCREENS = [
  { id:'kc0', lesson:3, title:'Knowledge check' },
  { id:'takeD', lesson:3, title:'Key takeaway' },
  { id:'l3', lesson:4, title:'Help the change last' },
- { id:'seq', lesson:4, title:'Think past launch day' },
+ { id:'seq', lesson:4, title:'Think past the first week' },
  { id:'loops', lesson:4, title:'Loops that build or stall a change' },
  { id:'lev', lesson:4, title:'Where to put your effort' },
  { id:'kc3', lesson:4, title:'Knowledge check' },
@@ -1285,7 +1285,7 @@ const R = {
  take1(){ return take(['People need time','to adjust.'], 'A change happens on a date. The transition, letting go of the old way and settling into the new one, takes longer and moves at a different pace for each person. Leading change means planning for both, and the next three lessons give you a few habits to help.'); },
  take2(){ return take(['Share the reason','early.'], 'People need to understand why something is changing before they can commit to how. Answer the questions your team will ask, including what stays the same and what it means for them. Say it yourself, early, in a way that invites their concerns.'); },
  takeD(){ return take(['Listen for the','concern underneath.'], 'Pushback usually points to a real concern about loss, uncertainty or workload. Name it, ask what’s behind it, and respond to that concern. People are more open to a change once they feel heard, and their concerns often show you gaps in the plan.'); },
- take3(){ return take(['Keep going after','the launch.'], 'Before you call a change done, ask what happens when people get stuck, who might drift back to the old way, and where the extra work lands. Then put your effort where it counts most: your own example, retiring the old option, help at the right moment, and early wins people can see.'); },
+ take3(){ return take(['Keep going after','the first few weeks.'], 'Before you call a change done, ask what happens when people get stuck, who might drift back to old habits, and where the extra work lands. Then put your effort where it counts most: your own example, clear team habits for staying in touch, help at the right moment, and early wins people can see.'); },
  l2(){
   slide(`<div class="eyebrow">Coming up · Three moves</div>${hd('What you can do','as a manager')}
     <p class="lede">You don’t always decide what changes. You do have a lot of say in how your team experiences it. The next three lessons each cover one move.</p>
@@ -1321,19 +1321,19 @@ const R = {
  },
  slack(){
   slide(`<div class="eyebrow">Practise it</div>${hd('Practise it','in Slack.')}
-    <p class="lede">Leadership has decided your team will move from a shared spreadsheet to a new project tool next month. The news has already started to spread. Pick your reply, then watch the next few days play out in the channel.</p>`,
-   `<div class="chat"><div class="hd"><i></i># team-projects<span>4 members</span></div><div class="log" id="lg"></div><div class="replies" id="rp"></div></div>`);
+    <p class="lede">Leadership has decided your team will work fully remotely once the office lease ends next quarter. The news has already started to spread. Pick your reply, then watch the next few days play out in the channel.</p>`,
+   `<div class="chat"><div class="hd"><i></i># team<span>4 members</span></div><div class="log" id="lg"></div><div class="replies" id="rp"></div></div>`);
   const P={ me:['#2C6E9E','You'], jordan:['#102544','Jordan · Analyst'], lena:['#5E93BF','Lena · Coordinator'] };
   const RP=[
-   ['Yes, we’re moving to the new tool on March 1. Training details to follow.', [['day','Later today'],['jordan','ok… why though?'],['day','Two weeks later'],['lena','I’m still updating the spreadsheet too, just in case.'],['verdict','People know the date, but not the reason. Without it, they hedge and keep the old way going alongside the new one.','warn']]],
-   ['Leadership decided, not much I can do. Let’s just get through it.', [['day','Later today'],['jordan','Great, so we’re stuck with it 🙃'],['day','Next week'],['lena','Has anyone logged in yet? I haven’t.'],['verdict','Distancing yourself from the decision tells the team the change is optional, and that their concerns won’t go anywhere.','warn']]],
-   ['It’s true, and you should hear it from me. Can we take 15 minutes at standup tomorrow? I’ll share why we’re doing it, what changes and what stays, and I want to hear what worries you.', [['day','After standup'],['lena','Thanks for explaining. My worry was losing all the templates I built.'],['jordan','Could we keep the spreadsheet read-only for a month while we move things over?'],['day','Two weeks later'],['lena','Jordan and I rebuilt our templates in the new tool. Easier than I expected.'],['verdict','This has the biggest effect. The team heard the reason from you, their concerns shaped the plan, and they started using the new tool.','good']]]];
+   ['Yes, the office closes March 31 and we’ll all work from home. More details to follow.', [['day','Later today'],['jordan','ok… why though?'],['day','Two weeks later'],['lena','I’ve been looking at coworking spaces, just in case this doesn’t work out.'],['verdict','People know the date, but not the reason. Without it, they hedge and look for ways to hold on to the old setup.','warn']]],
+   ['Leadership decided, not much I can do. Let’s just get through it.', [['day','Later today'],['jordan','Great, so we’re on our own 🙃'],['day','Next week'],['lena','Has anyone figured out their home setup yet? I haven’t.'],['verdict','Distancing yourself from the decision tells the team the change is optional, and that their concerns won’t go anywhere.','warn']]],
+   ['It’s true, and you should hear it from me. Can we take 15 minutes at standup tomorrow? I’ll share why we’re doing it, what changes and what stays, and I want to hear what worries you.', [['day','After standup'],['lena','Thanks for explaining. My worry was losing touch with everyone.'],['jordan','Could we plan one in-person team day a month?'],['day','Two weeks later'],['lena','The short morning check-ins are working well. And our first team day is booked 🎉'],['verdict','This has the biggest effect. The team heard the reason from you, their concerns shaped the plan, and they started building new routines.','good']]]];
   const lg=$('#lg'), rp=$('#rp'); let timers=[];
   const add=html=>{ lg.insertAdjacentHTML('beforeend',html); lg.scrollTop=lg.scrollHeight; };
   const msg=(who,txt)=>`<div class="cmsg ${who==='me'?'me':''}">${who==='me'?'':`<div class="av" style="background:${P[who][0]}">${P[who][1][0]}</div>`}<div class="bd">${who==='me'?txt:`<b>${P[who][1]}</b><small>now</small><br>${txt}`}</div></div>`;
   function start(){ timers.forEach(clearTimeout); timers=[]; lg.innerHTML=''; rp.innerHTML='';
-    add(`<div class="daysep">Monday</div>`); add(msg('jordan','Heard a rumour we’re dropping the spreadsheet for some new tool? 👀'));
-    timers.push(setTimeout(()=>{ add(msg('lena','Wait, really? I just finished cleaning it up 😩')); rp.innerHTML=RP.map((r,k)=>`<button data-k="${k}">${r[0]}</button>`).join(''); $$('#rp button').forEach(b=>b.onclick=()=>play(+b.dataset.k)); },900)); }
+    add(`<div class="daysep">Monday</div>`); add(msg('jordan','Heard a rumour we’re losing the office? 👀'));
+    timers.push(setTimeout(()=>{ add(msg('lena','Wait, really? I just got my desk set up the way I like it 😩')); rp.innerHTML=RP.map((r,k)=>`<button data-k="${k}">${r[0]}</button>`).join(''); $$('#rp button').forEach(b=>b.onclick=()=>play(+b.dataset.k)); },900)); }
   function play(k){ rp.innerHTML=''; add(msg('me',RP[k][0])); let d=500;
     RP[k][1].forEach(step=>{ timers.push(setTimeout(()=>{ if(step[0]==='day') add(`<div class="daysep">${step[1]}</div>`);
         else if(step[0]==='verdict') add(`<div class="verdict ${step[2]}">${step[1]}</div>`);
@@ -1360,8 +1360,8 @@ const R = {
   const RB=[['🧳','Loss','#2C6E9E'],['❓','Uncertainty','#E0574B'],['⏳','Workload','#8FA6BD']];
   slide(`<div class="eyebrow">Listen underneath</div>${hd('Tag the','reactions')}
     <p class="lede">People rarely say “I’m worried about losing my expertise.” They say “the old way works fine.” Naming the concern under the words helps you respond to the right thing.</p>
-    ${rows([['Try it','Your team just heard about the move to the new project tool. Tag each message with the concern you hear underneath: <strong>loss</strong>, <strong>uncertainty</strong> or <strong>workload</strong>.']])}`,
-   `<div class="tagchat"><div class="tc-hd"><i></i># team-projects<span>4 members</span></div><div class="tc-log" id="tclog"></div><div class="tc-ft" id="tcft"></div></div>`);
+    ${rows([['Try it','Your team just heard that they’ll be working fully remotely. Tag each message with the concern you hear underneath: <strong>loss</strong>, <strong>uncertainty</strong> or <strong>workload</strong>.']])}`,
+   `<div class="tagchat"><div class="tc-hd"><i></i># team<span>4 members</span></div><div class="tc-log" id="tclog"></div><div class="tc-ft" id="tcft"></div></div>`);
   const log=$('#tclog'), ft=$('#tcft');
   const fbText=i=>{ const it=KAF[i], ok=S.kaf[i]===it.a; return ok ? '<b>✓ Right.</b> '+it.why : '<b>We’d hear “'+KAF_LABELS[it.a]+'” underneath.</b> '+it.why; };
   function render(){
@@ -1400,21 +1400,21 @@ const R = {
     iw.style.transform=`translateY(${-Math.max(0,y)}px)`; dp.style.height=(k/4*100)+'%';
     lab.innerHTML=`<small>${labels[k]}</small><div>${WHYS[k]}</div>`; lab.style.animation='none'; void lab.offsetWidth; lab.style.animation='';
     $('#ask').disabled=k>=4; $('#ask').textContent=k>=4?'Concern found':'↓ Ask what’s behind it';
-    $('#fix').innerHTML = k>=4 ? rows([['Your response changes.','Explaining the tool’s features wouldn’t have helped Omar. You could move his training to a quieter week and pair him with Lena for his first few projects. That answers his real concern, and he’s far more likely to come on board.']]).replace('class="rows"','class="rows reveal-in hl-row"') : ''; }
+    $('#fix').innerHTML = k>=4 ? rows([['Your response changes.','Listing the benefits of remote work wouldn’t have helped Omar. You could set up a team channel for quick questions and a short daily check-in with Lena for his first few weeks. That answers his real concern, and he’s far more likely to come on board.']]).replace('class="rows"','class="rows reveal-in hl-row"') : ''; }
   $('#ask').onclick=()=>{ if(S.why<4){S.why++;save();paint();} }; $('#restart').onclick=()=>{ S.why=0; save(); paint(); };
   const ro=new ResizeObserver(paint); ro.observe(ice); paint(); return ()=>ro.disconnect();
  },
  l3(){
   slide(`<div class="eyebrow">Help it last · 3 of 3</div>${hd('Help the change','last')}
-    <p class="lede">Launch day goes well. Six weeks later, half the team is back in the old spreadsheet. What happened?</p>
-    ${rows([['The idea','A change is easier to start than to keep going. Most of the work comes after the launch.']])}`,
+    <p class="lede">The first week of remote work goes well. Six weeks later, half the team has gone quiet in the channels and stopped joining check-ins. What happened?</p>
+    ${rows([['The idea','A change is easier to start than to keep going. Most of the work comes after the change starts.']])}`,
    `<div class="deco tall" style="background:transparent;box-shadow:none"><svg viewBox="0 0 500 400" aria-hidden="true"><defs><radialGradient id="spot" cx="50%" cy="80%" r="60%"><stop offset="0" stop-color="#2C6E9E" stop-opacity=".45"/><stop offset="1" stop-color="#2C6E9E" stop-opacity="0"/></radialGradient></defs><ellipse cx="250" cy="300" rx="240" ry="90" fill="url(#spot)"/><line x1="40" y1="300" x2="460" y2="300" stroke="#A9C8E0" stroke-width="3"/>
       ${[0,1,2,3,4].map(k=>`<g style="transform-box:fill-box;transform-origin:100% 100%;animation:topple .5s cubic-bezier(.5,0,.3,1.3) ${0.5+k*0.28}s both"><rect x="${80+k*72}" y="170" width="34" height="130" rx="8" fill="${k===0?'#2C6E9E':k===4?'#E0574B':'#A9C8E0'}" fill-opacity="${k===0||k===4?1:.85}"/></g>`).join('')}</svg></div>`);
  },
  seq(){
-  slide(`<div class="eyebrow">Help it last</div>${hd('Think past','launch day')}
-    <p class="lede">Most change plans stop at go-live. Keep asking <em>and then what?</em> to see where the change could stall.</p>
-    ${rows([['Example','The new tool goes live (first effect). People hit a few problems and aren’t sure who to ask (second). A couple of them quietly go back to the spreadsheet, so the data in the new tool is incomplete (third). Before long, nobody trusts it.']])}`,
+  slide(`<div class="eyebrow">Help it last</div>${hd('Think past','the first week')}
+    <p class="lede">Most change plans stop at the day the change starts. Keep asking <em>and then what?</em> to see where the change could stall.</p>
+    ${rows([['Example','The team goes remote (first effect). People hit small problems and aren’t sure who to ask (second). A few start booking a call for every question, so calendars fill up and focused work slips (third). Before long, people feel busier and more cut off than before.']])}`,
    `<div class="pond" id="pd" role="button" tabindex="0" aria-label="And then what?"><canvas id="pc"></canvas><div class="tip" id="tp">Tap the water: and then what?</div><div class="pmsg" id="pm" aria-live="polite"></div></div>
     <div class="seqdots" id="sd"></div>
     <div class="mapctl" style="justify-content:center"><button class="pill ghost" id="sr">Start over</button><button class="pill" id="atw">And then what?</button></div>`);
