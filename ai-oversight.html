@@ -218,6 +218,26 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
 @media (max-width:760px){.deck .ch.four button{min-height:64px;padding:12px 14px;font-size:15px}.deck .ch.four button>span:first-child{display:none}}
 @media (max-width:760px){.dstack{height:300px}.dcard{padding:22px}}
 
+
+/* ---------- Practice: one box, plain answer rows ---------- */
+.step{animation:fadeUp .5s ease both}
+.qz{max-width:780px}
+.qz .ch3{display:grid;gap:0}
+.qz .ch3 button{position:relative;display:flex;align-items:center;gap:12px;text-align:left;background:none;border:0;border-top:1px solid rgba(255,255,255,.14);border-radius:0;color:#fff;padding:16px 8px 16px 38px;font-size:17px;font-weight:600;line-height:1.35;animation:fadeUp .5s ease both}
+.qz .ch3 button:nth-child(2){animation-delay:.08s}
+.qz .ch3 button:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+.qz .ch3 button::before{content:"";position:absolute;left:6px;top:50%;margin-top:-9px;width:18px;height:18px;border-radius:50%;border:2px solid rgba(169,200,224,.6);transition:border-color .2s,background .2s}
+.qz .ch3 button svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--teal-l);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.qz .ch3 button small{display:block;font-weight:500;color:var(--mist);font-size:14px;margin-top:2px}
+.qz .ch3 button:hover:not(:disabled){color:var(--teal-l)}
+.qz .ch3 button:hover:not(:disabled)::before{border-color:var(--teal-l)}
+.qz .ch3 button:disabled{cursor:default}
+.qz .ch3 button.right{font-weight:700}
+.qz .ch3 button.right::before{background:var(--teal-l);border-color:var(--teal-l);box-shadow:inset 0 0 0 3px #0B1B33}
+.qz .ch3 button.wrong{opacity:.45}
+.qz .fb{border-top:0;padding-top:6px}
+
+.ch3 button.wrong,.ch3 button.right{animation:none}
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;min-height:0;gap:8px}
   .art{max-width:380px;justify-self:start;margin-top:24px}
@@ -420,19 +440,35 @@ function makeDeck(root,cfg){
  }
 }
 
-makeDeck(document.getElementById('sort'),{
- unit:'Task',swipe:true,again:'Sort again',
- fin:'The more severe and permanent a mistake would be, the closer a person should stay to the decision. Whichever level you choose, someone still owns the outcome.',
- name:k=>k==='in'?'Human-in-the-loop':'Human-on-the-loop',
- opts:[{k:'in',dir:'l',side:'In the loop',label:'Review before it runs',sub:'Human-in-the-loop',icon:IC_IN},{k:'on',dir:'r',side:'On the loop',label:'Watch and step in',sub:'Human-on-the-loop',icon:IC_ON}],
- items:[
-  {t:'AI drafts a reply to a customer who was charged twice by mistake.',a:'in',why:'The reply goes straight to a customer, so a wrong amount or the wrong tone is hard to take back. A person reviews it before it’s sent.'},
-  {t:'An automation tags new help-desk tickets and routes them to the right team.',a:'on',why:'The volume is high and a wrong route is easy to fix. Let it run and check the routing now and then.'},
-  {t:'AI ranks candidates and recommends who moves on to a final interview.',a:'in',why:'This is a judgment about people, and a missed candidate can’t be undone. A person makes the decision.'},
-  {t:'A workflow builds the weekly sales dashboard from live data.',a:'on',why:'It repeats every week and the risk is low. Spot-check it, and set an alert for numbers that look off.'},
-  {t:'AI drafts an update to the company’s leave policy for all employees.',a:'in',why:'A policy affects everyone and carries legal risk. A person approves the final wording.'},
-  {t:'A security tool blocks a login that looks suspicious and alerts IT.',a:'on',why:'Speed matters more than review here. IT looks at what happened afterwards and unblocks the person if needed.'}]
-});
+(function(){
+ const T=[
+  ['AI drafts a reply to a customer who was charged twice by mistake.','in','The reply goes straight to a customer, so a wrong amount or the wrong tone is hard to take back. A person reviews it before it’s sent.'],
+  ['An automation tags new help-desk tickets and routes them to the right team.','on','The volume is high and a wrong route is easy to fix. Let it run and check the routing now and then.'],
+  ['AI ranks candidates and recommends who moves on to a final interview.','in','This is a judgment about people, and a missed candidate can’t be undone. A person makes the decision.'],
+  ['A workflow builds the weekly sales dashboard from live data.','on','It repeats every week and the risk is low. Spot-check it, and set an alert for numbers that look off.'],
+  ['AI drafts an update to the company’s leave policy for all employees.','in','A policy affects everyone and carries legal risk. A person approves the final wording.'],
+  ['A security tool blocks a login that looks suspicious and alerts IT.','on','Speed matters more than review here. IT looks at what happened afterwards and unblocks the person if needed.']];
+ const O=[['in','Review before it runs','Human-in-the-loop',IC_IN],['on','Watch and step in','Human-on-the-loop',IC_ON]],S={in:'Human-in-the-loop',on:'Human-on-the-loop'};
+ let i=0,score=0;const el=document.getElementById('sort');el.classList.add('qz');
+ const prog=n=>`<div class="prog">${T.map((_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</div>`;
+ function draw(focus){
+  if(i>=T.length){
+   el.innerHTML=`${prog(T.length)}<div class="step"><div class="cnt">Your result</div><p class="task">You matched ${score} of ${T.length}.</p><div class="fb show"><b>The pattern to remember.</b> The more severe and permanent a mistake would be, the closer a person should stay to the decision. Whichever level you choose, someone still owns the outcome.</div><button class="nextbtn" id="qagain" type="button">Sort again</button></div>`;
+   document.getElementById('qagain').onclick=()=>{i=0;score=0;draw(true)};
+   if(focus)document.getElementById('qagain').focus({preventScroll:true});return}
+  const t=T[i];
+  el.innerHTML=`${prog(i)}<div class="step"><div class="cnt">Task ${i+1} of ${T.length}</div><p class="task" tabindex="-1">${t[0]}</p><div class="ch3">${O.map(o=>`<button type="button" data-k="${o[0]}">${o[3]}<span>${o[1]}<small>${o[2]}</small></span></button>`).join('')}</div><div class="fb" id="qfb"></div></div>`;
+  if(focus)el.querySelector('.task').focus({preventScroll:true});
+  el.querySelectorAll('.ch3 button').forEach(b=>b.onclick=()=>{
+   const ok=b.dataset.k===t[1];if(ok)score++;
+   el.querySelectorAll('.ch3 button').forEach(x=>{x.disabled=true;x.classList.add(x.dataset.k===t[1]?'right':'wrong')});
+   const fb=document.getElementById('qfb');
+   fb.innerHTML=`<b class="${ok?'yes':''}">${ok?'Yes.':'Not quite.'} ${S[t[1]]}.</b> ${t[2]}<br><button class="nextbtn" id="qnx" type="button">${i<T.length-1?'Next task':'See my result'} <span aria-hidden="true">&rarr;</span></button>`;
+   fb.classList.add('show');const nx=document.getElementById('qnx');nx.onclick=()=>{i++;draw(true)};nx.focus({preventScroll:true});
+  });
+ }
+ draw(false);
+})();
 
 /* ---------- Checkpoints appear as you scroll ---------- */
 (function(){
