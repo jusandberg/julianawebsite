@@ -276,6 +276,43 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
 @media (max-width:760px){.deck .ch.four button{min-height:64px;padding:12px 14px;font-size:15px}.deck .ch.four button>span:first-child{display:none!important}}
 @media (max-width:760px){.dstack{height:300px}.dcard{padding:22px}}
 
+
+/* ---------- Plain (no container) sections on white ---------- */
+.plain .rgrid{gap:0 44px}
+.plain .ricon{border:0;border-top:2px solid var(--rule);border-radius:0;background:none;color:var(--ink);padding:18px 0 22px}
+.plain .ricon:hover{border-top-color:var(--steel);background:none}
+.plain .ricon[aria-pressed="true"]{background:none;border-top-color:var(--teal)}
+.plain .ricon svg g{stroke:url(#igl)}
+.plain .ricon .n{color:var(--steel)}
+.plain .ricon[aria-pressed="true"] .n{color:var(--teal)}
+.plain .ricon small{color:#2A2A2A}
+.plain .rdetail{border-top:0;margin-top:14px;padding:26px 0 0}
+.plain .rdetail h3{color:var(--ink)}
+.plain .rdetail h3 span{color:var(--steel)}
+.plain .rdetail .what,.plain .rdetail .side p{color:#2A2A2A}
+.plain .rdetail .k{color:var(--teal)}
+.plain .rdetail .side a{color:var(--steel)}
+.plain .prog i{background:var(--rule)}
+.plain .prog i.on{background:linear-gradient(90deg,var(--navy),var(--steel),var(--teal))}
+.plain .cnt{color:var(--steel)}
+.plain .task{color:var(--ink)}
+.plain .blame{color:var(--ink);border-left-color:#D93025}
+.plain .blame small{color:#D93025}
+.plain .ch3{gap:0}
+.plain .ch3 button{position:relative;background:none;border:0;border-top:1px solid var(--rule);border-radius:0;color:var(--ink);padding:16px 8px 16px 38px;min-height:0}
+.plain .ch3 button:last-child{border-bottom:1px solid var(--rule)}
+.plain .ch3 button::before{content:"";position:absolute;left:6px;top:19px;width:18px;height:18px;border-radius:50%;border:2px solid #B8C2CC;transition:border-color .2s,background .2s}
+.plain .ch3 button:hover:not(:disabled){background:none;color:var(--navy)}
+.plain .ch3 button:hover:not(:disabled)::before{border-color:var(--steel)}
+.plain .ch3 button.right{background:none;color:var(--ink);font-weight:700}
+.plain .ch3 button.right::before{background:var(--teal);border-color:var(--teal);box-shadow:inset 0 0 0 3px #fff}
+.plain .ch3 button.wrong{opacity:.45}
+.plain .fb{border-top:0;color:#2A2A2A;padding-top:6px}
+.plain .fb b{color:var(--ink)}
+.plain .fb .yes{color:#0E7F77}
+.plain .nextbtn{background:var(--navy);color:#fff}
+@media (max-width:760px){.plain .rgrid{gap:0}}
+
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;min-height:0;gap:8px}
   .art{max-width:380px;justify-self:start;margin-top:24px}
@@ -388,7 +425,7 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
   <section class="s" id="rules-sec" aria-labelledby="h-rules"><span class="stop" aria-hidden="true">2</span>
     <h2 id="h-rules">The four rules</h2>
     <p class="sub">Choose a rule to see what it means and how it shows up at work.</p>
-    <div class="body stage">
+    <div class="body plain">
       <div class="rgrid" id="rules" role="group" aria-label="The four rules"></div>
       <div id="rdetail" aria-live="polite"></div>
     </div>
@@ -412,7 +449,7 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
   <section class="s" id="own-sec" aria-labelledby="h-own1"><span class="stop" aria-hidden="true">5</span>
     <h2 id="h-own1">You own what you send, <span class="gr">however it was made</span></h2>
     <p class="sub">“The AI got it wrong” is the newest way to look outward for blame. “I’m not technical” is a fixed-mindset story that keeps you from learning. Both take power away from you. Ownership sounds the same with AI as without it: here’s the part I can influence, and here’s what I’ll do differently next time.</p>
-    <div class="body stage"><div class="own" id="own" aria-live="polite"></div></div>
+    <div class="body plain"><div class="own" id="own" aria-live="polite"></div></div>
   </section>
 
   <section class="s" aria-labelledby="h-lim"><span class="stop" aria-hidden="true">6</span>
@@ -509,7 +546,7 @@ const R=[
   '<circle pathLength="1" cx="20" cy="20" r="12"/><path pathLength="1" d="M29 29l11 11"/><path pathLength="1" d="M14 20l4 4 8-8"/>',
   '<path pathLength="1" d="M6 10h24a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H16l-6 6v-6H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/><path pathLength="1" d="M38 18h4a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-2v6l-6-6h-8"/><path pathLength="1" d="M10 19h16M10 23h10"/>',
   '<path pathLength="1" d="M6 42h36"/><path pathLength="1" d="M10 42V32M18 42V26M26 42V30M34 42V20"/><path pathLength="1" d="M8 26L20 16l8 6L42 8"/><path pathLength="1" d="M34 8h8v8"/>'];
- const defs='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="igd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9C8E0"/><stop offset="1" stop-color="#3FD0C8"/></linearGradient></defs></svg>';
+ const defs='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="igd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9C8E0"/><stop offset="1" stop-color="#3FD0C8"/></linearGradient><linearGradient id="igl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2C6E9E"/><stop offset="1" stop-color="#14A39B"/></linearGradient></defs></svg>';
  box.innerHTML=defs+NAME.map((n,i)=>`<button type="button" class="ricon" data-i="${i}" aria-pressed="false" style="--k:${i}"><svg viewBox="0 0 48 48" aria-hidden="true"><g>${IC[i]}</g></svg><span><span class="n">Rule ${i+1}</span><b>${n}</b><small>${ONE[i]}</small></span></button>`).join('');
  function show(i){
   box.querySelectorAll('.ricon').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
