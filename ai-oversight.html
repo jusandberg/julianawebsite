@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human-in-the-loop or human-on-the-loop | Juliana Dos Santos</title>
+<meta name="description" content="A short lesson by Juliana Dos Santos on deciding how closely people should oversee AI and automated work: human-in-the-loop or human-on-the-loop.">
+<meta property="og:title" content="Human-in-the-loop or human-on-the-loop | Juliana Dos Santos">
+<meta property="og:description" content="A short lesson on deciding how closely people should oversee AI and automated work.">
+<meta property="og:image" content="https://julianadossantos.ca/og-image.png">
+<link rel="icon" href="./favicon.svg?v=3" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111111; --muted:#5E5E5E; --rule:#E4E7EB; --tint:#F3F5F7;
+  --navy:#102544; --navy-d:#0B1B33; --steel:#2C6E9E; --teal:#14A39B; --teal-l:#3FD0C8; --mist:#A9C8E0;
+  --wrap:1160px; --gut:clamp(18px,4vw,48px);
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:8px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{margin:0;letter-spacing:-.025em}
+p{margin:0}
+
+/* ---------- Cover ---------- */
+.cover{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 120% at 85% 60%,#1E4F7A 0%,#0B1B33 45%,#050C17 100%)}
+.cover::before,.stage::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(169,200,224,.16) 1px,transparent 1.2px);background-size:22px 22px;-webkit-mask-image:radial-gradient(75% 65% at 70% 45%,#000 20%,transparent 100%);mask-image:radial-gradient(75% 65% at 70% 45%,#000 20%,transparent 100%);pointer-events:none}
+.cover>.wrap{position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:16px;color:#fff}
+.brand .mark{width:30px;height:30px;background:#fff;border-radius:50%}
+.back{font-size:15px;font-weight:600;text-decoration:none;padding:8px 16px;border-radius:999px;background:#fff;color:var(--navy);transition:transform .2s;white-space:nowrap}
+.back:hover{transform:translateY(-1px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(76vh,680px);padding:clamp(20px,4vw,48px) 0 clamp(48px,7vw,88px)}
+.eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mist)}
+.hero h1{margin-top:14px;font-size:clamp(42px,5.6vw,78px);line-height:.98;font-weight:800;letter-spacing:-.045em}
+.hero h1 span{color:var(--mist)}
+.hero .kick{margin-top:16px;font-size:clamp(18px,1.6vw,21px);font-weight:700;color:var(--teal-l);letter-spacing:-.01em}
+.hero .lede{margin-top:18px;font-size:clamp(18px,1.5vw,20px);line-height:1.5;color:#E3EBF2;max-width:44ch}
+.chips2{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 28px}
+.chips2 span{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);border-radius:999px;padding:9px 15px;font-size:14.5px;font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--steel);color:#fff;text-decoration:none;font-weight:700;font-size:15.5px;padding:14px 24px;border-radius:999px;box-shadow:0 18px 40px -16px rgba(44,110,158,.9);transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}
+.art{width:100%;max-width:520px;justify-self:center}
+.art svg{width:100%;height:auto;display:block;overflow:visible}
+.art .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s cubic-bezier(.6,0,.2,1) .3s forwards}
+.art .d2{animation-delay:1s}
+.art .fade{opacity:0;animation:fade .6s ease 1.6s forwards}
+.art .node{animation:nodePulse 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.art .glow{filter:drop-shadow(0 0 16px rgba(63,208,200,.5))}
+.art text{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:15px;fill:#E3EBF2}
+.art text.sm{font-size:13px;font-weight:600;fill:var(--mist)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+@keyframes nodePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+
+/* ---------- Stages (dark panels) ---------- */
+.stage{position:relative;overflow:hidden;border-radius:34px;color:#fff;padding:clamp(22px,3.6vw,44px);background:radial-gradient(120% 90% at 75% -10%,#235A82 0%,#102544 42%,#07111F 100%);box-shadow:0 40px 80px -30px rgba(7,17,31,.75),0 0 0 1px rgba(169,200,224,.08) inset}
+.stage>*{position:relative;z-index:1}
+.stage h2 span{color:var(--mist)}
+
+/* ---------- Sections on a rail ---------- */
+.railwrap{position:relative;padding-left:64px}
+.railwrap::before{content:"";position:absolute;left:17px;top:96px;bottom:40px;width:4px;border-radius:2px;background:var(--rule)}
+.railfill{position:absolute;left:17px;top:96px;width:4px;height:0;border-radius:2px;background:linear-gradient(180deg,var(--navy),var(--teal));transition:height .25s linear}
+section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
+.stop{position:absolute;left:-64px;top:calc(clamp(64px,8vw,96px) - 2px);width:38px;height:38px;border-radius:50%;background:#fff;border:3px solid var(--rule);display:grid;place-items:center;font-size:14px;font-weight:800;color:#A7AFB8;transition:background .4s,border-color .4s,color .4s,transform .4s;z-index:1}
+.s.in .stop{background:var(--navy);border-color:var(--navy);color:#fff;transform:scale(1.06)}
+.s.in:nth-of-type(n+4) .stop{background:var(--teal);border-color:var(--teal)}
+.s>h2{font-size:clamp(36px,4.6vw,60px);line-height:1;font-weight:800;letter-spacing:-.035em}
+.s .sub{margin-top:10px;color:var(--muted);font-size:17px;max-width:62ch}
+.body{margin-top:26px}
+.reveal .s > :not(.stop){opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.reveal .s > .body{transition-delay:.12s}
+.reveal .s.in > :not(.stop){opacity:1;transform:none}
+
+/* ---------- 1. Compare ---------- */
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.seg button{border:0;background:none;color:#fff;border-radius:999px;padding:10px 20px;font-size:15px;font-weight:700;min-height:44px}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--navy-d)}
+.flow{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-top:140px;margin:10px 0 6px}
+.ftrack{position:absolute;left:16.66%;right:16.66%;top:166px;height:4px;border-radius:2px;background:rgba(255,255,255,.14)}
+.ftrack::before{content:"";position:absolute;inset:0;border-radius:2px;background:linear-gradient(90deg,var(--mist),var(--steel),var(--teal-l));opacity:.7}
+.fdot{position:absolute;top:50%;left:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--teal-l);box-shadow:0 0 0 5px rgba(63,208,200,.22),0 0 22px rgba(63,208,200,.8)}
+.flow[data-mode="in"] .fdot{animation:runIn 4.2s cubic-bezier(.5,0,.4,1) infinite}
+.flow[data-mode="on"] .fdot{animation:runOn 2.6s linear infinite}
+@keyframes runIn{0%{left:0;opacity:0}6%{opacity:1}40%{left:50%}68%{left:50%}94%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes runOn{0%{left:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:100%;opacity:0}}
+.fn{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:0 6px}
+.fn .ic{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#0B1B33;border:3px solid var(--mist);box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+.fn .ic svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.fn b{font-size:15.5px;font-weight:700;line-height:1.25}
+.fn small{display:block;font-size:13.5px;font-weight:500;color:rgba(255,255,255,.65);margin-top:2px}
+.fn.m{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.fn.m .ic{border-color:var(--teal-l)}
+.fn.m .ic::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--teal-l);opacity:0}
+.flow[data-mode="in"] .fn.m .ic::after{animation:gate 4.2s ease-out infinite}
+@keyframes gate{0%,38%{opacity:0;transform:scale(.9)}46%{opacity:.9}66%{opacity:0;transform:scale(1.25)}100%{opacity:0}}
+.fn.m .wire{position:absolute;left:50%;top:100%;margin:3px 0 0 -1px;width:0;height:0;border-left:2px dashed rgba(169,200,224,.7);transition:height .7s cubic-bezier(.2,.8,.2,1)}
+.flow[data-mode="on"] .fn.m{transform:translateY(-96px)}
+.flow[data-mode="on"] .fn.m>b{position:absolute;left:0;right:0;bottom:calc(100% + 10px)}
+.flow[data-mode="on"] .fn.m .wire{height:64px}
+.only-in,.only-on{display:none}
+.flow[data-mode="in"] .only-in,.flow[data-mode="on"] .only-on{display:block}
+.flow[data-mode="in"] svg.only-in,.flow[data-mode="on"] svg.only-on{display:block}
+
+.cmp{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) minmax(0,1fr);column-gap:28px;margin-top:30px}
+.cmp>div{padding:16px 0;border-top:1px solid rgba(255,255,255,.12);transition:opacity .35s}
+.cmp .hd{border-top:0;padding:0 0 14px}
+.cmp .hd button{background:none;border:0;padding:0;text-align:left;color:#fff}
+.cmp .hd small{display:block;color:var(--teal-l);font-size:13px;font-weight:700;letter-spacing:.12em}
+.cmp .hd b{display:block;font-size:clamp(20px,2vw,24px);font-weight:800;letter-spacing:-.01em}
+.cmp .f{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mist)}
+.cmp .v strong{display:block;font-size:18px;margin-bottom:2px}
+.cmp .v span{color:rgba(255,255,255,.75);font-size:16px}
+.cmp[data-mode="in"] .b,.cmp[data-mode="on"] .a{opacity:.38}
+
+/* ---------- 2. Practice ---------- */
+.sort{max-width:780px}
+.prog{display:flex;gap:6px;margin-bottom:22px}
+.prog i{flex:1;height:5px;border-radius:5px;background:rgba(255,255,255,.15);transition:background .4s}
+.prog i.on{background:linear-gradient(90deg,var(--mist),var(--teal-l))}
+.cnt{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);margin-bottom:8px}
+.task{font-size:clamp(21px,2.4vw,28px);font-weight:750;line-height:1.28;letter-spacing:-.015em;margin:0 0 22px;min-height:2.6em}
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ch button{min-height:72px;padding:14px 18px;border-radius:18px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-weight:700;font-size:16.5px;text-align:left;line-height:1.25;display:flex;gap:14px;align-items:center;transition:border-color .2s,background .2s}
+.ch button svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--teal-l)}
+.ch button small{display:block;font-weight:500;color:var(--mist);font-size:14px;margin-top:2px}
+.ch button:hover:not(:disabled){border-color:var(--teal-l);background:rgba(63,208,200,.1)}
+.ch button:disabled{cursor:default}
+.ch button.right{border-color:var(--teal-l);background:rgba(20,163,155,.32)}
+.ch button.wrong{opacity:.45}
+.fb{margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.88);display:none}
+.fb.show{display:block}
+.fb b{color:#fff}
+.fb .yes{color:var(--teal-l)}
+.nextbtn{margin-top:18px;border:0;border-radius:999px;padding:13px 26px;background:#fff;color:var(--navy-d);font-weight:700;font-size:15.5px;display:inline-flex;align-items:center;gap:8px}
+.nextbtn:hover{transform:translateY(-1px)}
+.score{font-size:clamp(44px,6vw,72px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.score span{color:var(--mist)}
+
+/* ---------- 3. When to use each ---------- */
+.when{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.wcard{border:1.5px solid var(--rule);border-radius:24px;padding:clamp(20px,2.6vw,30px);position:relative;overflow:hidden}
+.wcard::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--navy)}
+.wcard.on::before{background:var(--teal)}
+.wcard .k{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+.wcard.on .k{color:var(--teal)}
+.wcard h3{font-size:clamp(22px,2.2vw,28px);font-weight:800;margin:8px 0 10px;line-height:1.15}
+.wcard p{color:#2A2A2A}
+.wcard ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.wcard li{font-size:14px;font-weight:600;padding:7px 13px;border-radius:999px;background:var(--tint)}
+
+/* ---------- 4. Keep in mind ---------- */
+.mind{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mcard{border:1.5px solid var(--rule);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:border-color .25s,transform .25s}
+.mcard:hover{border-color:var(--navy);transform:translateY(-3px)}
+.mcard .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(135deg,var(--navy),var(--steel),var(--teal))}
+.mcard h3{font-size:20px;font-weight:800;line-height:1.2}
+.mcard p{font-size:16px;color:#2A2A2A}
+
+/* ---------- 5. Your own task ---------- */
+.check{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,36px);align-items:start}
+.qs{border:1.5px solid var(--rule);border-radius:24px;padding:6px 22px}
+.q{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:15px 0}
+.q+.q{border-top:1px solid var(--rule)}
+.q p{font-size:16px;font-weight:600;line-height:1.38}
+.yn{display:inline-flex;background:var(--tint);border-radius:999px;padding:3px;flex:none}
+.yn button{background:none;border:0;padding:8px 16px;font-size:14px;font-weight:650;border-radius:999px;min-height:40px}
+.yn button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.result{position:sticky;top:20px;border-radius:26px;padding:26px}
+.result h3{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mist)}
+.meter{display:flex;gap:5px;margin-top:14px}
+.meter i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.15);transition:background .3s}
+.meter i.y{background:var(--teal-l)}
+.meter i.n{background:#fff}
+.verdict{margin-top:18px;min-height:150px}
+.verdict b{display:block;font-size:clamp(24px,2.4vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.verdict p{margin-top:10px;font-size:15.5px;color:rgba(255,255,255,.85)}
+.verdict p.own{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);color:#fff}
+.verdict .fadein{animation:fade .5s ease both}
+
+/* ---------- Close ---------- */
+.close{margin:clamp(72px,9vw,112px) 0 56px}
+.close .stage{padding:clamp(28px,5vw,60px)}
+.close h2{font-size:clamp(30px,4vw,50px);line-height:1.05;font-weight:800;max-width:18ch;letter-spacing:-.035em}
+.btns{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.btn{text-decoration:none;font-weight:700;font-size:16px;padding:13px 24px;border-radius:999px}
+.btn.solid{background:#fff;color:var(--navy-d)}
+.btn.line{border:1px solid rgba(255,255,255,.35);color:#fff}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:0;gap:8px}
+  .art{max-width:380px;justify-self:start;margin-top:24px}
+  .check{grid-template-columns:1fr}
+  .result{position:static}
+  .mind{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .railwrap{padding-left:46px}
+  .railwrap::before,.railfill{left:11px}
+  .stop{left:-46px;width:30px;height:30px;font-size:13px}
+  .stage{border-radius:24px}
+  .cmp{grid-template-columns:minmax(0,1fr)}
+  .cmp .hd,.cmp>div:first-child{display:none}
+  .cmp[data-mode="in"] .b,.cmp[data-mode="on"] .a{display:none}
+  .cmp .f{border-top:1px solid rgba(255,255,255,.12);padding-bottom:2px}
+  .cmp .v{border-top:0;padding-top:2px}
+  .when{grid-template-columns:1fr}
+  .ch{grid-template-columns:1fr}
+  .fn b{font-size:14px}
+  .fn small{font-size:12.5px}
+  .fn .ic{width:50px;height:50px}
+  .flow{padding-top:176px}
+  .ftrack{top:199px}
+  .flow[data-mode="on"] .fn.m .wire{height:67px}
+  .flow[data-mode="on"] .fn.m>b{left:-60%;right:-60%}
+  .q{flex-direction:column;align-items:flex-start;gap:10px}
+}
+@media (max-width:640px){.hero h1{font-size:clamp(38px,10.5vw,54px)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .art .draw{stroke-dashoffset:0}.art .fade{opacity:1}
+  .fdot{display:none}
+}
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html#home" aria-label="Juliana Dos Santos portfolio home"><svg class="mark" viewBox="0 0 78 78" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#102544"/><stop offset=".5" stop-color="#2C6E9E"/><stop offset="1" stop-color="#14A39B"/></linearGradient></defs><circle cx="39" cy="39" r="29" fill="none" stroke="url(#bg1)" stroke-width="5" stroke-linecap="round" stroke-dasharray="150 34" transform="rotate(-42 39 39)"/><text x="39" y="50" fill="#1A1A1C" font-family="Inter,Arial,sans-serif" font-size="31" font-weight="800" text-anchor="middle">J</text><circle cx="66" cy="13" r="4.5" fill="#14A39B"/></svg><span>Juliana Dos Santos</span></a>
+    <a class="back" href="index.html#work">Back to my work</a>
+  </header>
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Microlearning · Juliana Dos Santos</span>
+      <h1>Human-in-the-loop or <span>human-on-the-loop</span></h1>
+      <p class="kick">How closely should a person oversee AI work?</p>
+      <p class="lede">When a team hands work to AI or an automation, someone still decides how involved a person stays. This short lesson compares the two most common levels of oversight and gives managers practice choosing between them.</p>
+      <div class="chips2"><span>AI enablement</span><span>For managers</span><span>5 min</span></div>
+      <a class="cta" href="#compare">Start the lesson <span aria-hidden="true">&darr;</span></a>
+    </div>
+    <div class="art"><svg viewBox="0 0 460 330" aria-hidden="true">
+      <defs><linearGradient id="loopg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9C8E0"/><stop offset=".55" stop-color="#2C6E9E"/><stop offset="1" stop-color="#3FD0C8"/></linearGradient></defs>
+      <path id="loop" pathLength="1" class="draw" d="M230,110 C340,110 410,150 410,205 C410,260 340,300 230,300 C120,300 50,260 50,205 C50,150 120,110 230,110 Z" fill="none" stroke="url(#loopg)" stroke-width="9" stroke-linecap="round"/>
+      <circle r="9" fill="#3FD0C8" class="glow"><animateMotion dur="5s" repeatCount="indefinite" begin="1.8s"><mpath href="#loop"/></animateMotion></circle>
+      <g class="fade">
+        <path d="M230,52 L230,96" stroke="#A9C8E0" stroke-width="2.5" stroke-dasharray="5 6" fill="none"/>
+        <circle class="node" cx="230" cy="36" r="16" fill="#0B1B33" stroke="#A9C8E0" stroke-width="4"/>
+        <text x="258" y="34">On the loop</text><text class="sm" x="258" y="52">watches, steps in</text>
+        <circle class="node glow" cx="50" cy="205" r="16" fill="#3FD0C8" stroke="#3FD0C8" stroke-width="4" style="animation-delay:1.2s"/>
+        <text x="80" y="200">In the loop</text><text class="sm" x="80" y="218">approves first</text>
+      </g>
+    </svg></div>
+  </div>
+</div>
+</div>
+
+<div class="wrap">
+<main class="railwrap" id="rail">
+  <span class="railfill" id="railfill" aria-hidden="true"></span>
+
+  <section class="s" id="compare" aria-labelledby="h-compare"><span class="stop" aria-hidden="true">1</span>
+    <h2 id="h-compare">Compare</h2>
+    <p class="sub">Both frameworks keep a person responsible for AI work. They differ in when that person gets involved.</p>
+    <div class="body stage">
+      <div class="seg" role="group" aria-label="Show framework"><button type="button" aria-pressed="true" data-k="in">In the loop</button><button type="button" aria-pressed="false" data-k="on">On the loop</button></div>
+      <div class="flow" id="flow" data-mode="in" aria-hidden="true">
+        <div class="ftrack"><i class="fdot"></i></div>
+        <div class="fn"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><b>AI does the work<small>drafts, sorts or decides</small></b></div>
+        <div class="fn m"><span class="ic"><span class="wire"></span><svg class="only-in" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><svg class="only-on" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><b><span class="only-in">A person approves it<small>nothing moves until they say yes</small></span><span class="only-on">A person watches<small>and steps in when something looks off</small></span></b></div>
+        <div class="fn"><span class="ic"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span><b>The result goes out<small>to a customer, a system or a team</small></b></div>
+      </div>
+      <div class="cmp" id="cmp" data-mode="in"></div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="h-practice"><span class="stop" aria-hidden="true">2</span>
+    <h2 id="h-practice">Practice</h2>
+    <p class="sub">For each task, decide whether a person should approve the work before it happens, or watch it run and step in when something looks off.</p>
+    <div class="body stage"><div class="sort" id="sort" aria-live="polite"></div></div>
+  </section>
+
+  <section class="s" aria-labelledby="h-when"><span class="stop" aria-hidden="true">3</span>
+    <h2 id="h-when">When to use each</h2>
+    <p class="sub">The more serious and permanent a mistake would be, the closer a person should stay to the decision.</p>
+    <div class="body when">
+      <div class="wcard"><div class="k">Human-in-the-loop</div><h3>When one mistake would cost a lot</h3><p>Choose this when a single error would be severe or hard to reverse, or when the work calls for ethical judgment about people.</p><ul><li>Healthcare</li><li>Hiring and pay</li><li>Legal and finance</li><li>Critical infrastructure</li></ul></div>
+      <div class="wcard on"><div class="k">Human-on-the-loop</div><h3>When speed and volume matter most</h3><p>Choose this when the work runs at high volume, errors are easy to fix, and waiting for a person would break the workflow.</p><ul><li>Spam filtering</li><li>Ticket routing</li><li>Manufacturing lines</li><li>Security threat blocking</li></ul></div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="h-mind"><span class="stop" aria-hidden="true">4</span>
+    <h2 id="h-mind">Keep in mind</h2>
+    <div class="body mind">
+      <div class="mcard"><span class="n">1</span><h3>There is a third level</h3><p>With human-out-of-the-loop, a task runs fully automated and no one watches it. Deciding how close people stay is a leadership decision in its own right.</p></div>
+      <div class="mcard"><span class="n">2</span><h3>Reviewers need time and authority</h3><p>When reviews pile up, people start approving without checking. Oversight works when the reviewer has the time, the information and the authority to say no.</p></div>
+      <div class="mcard"><span class="n">3</span><h3>Every task needs a named owner</h3><p>“Someone reviews it” leaves too much open. Name the person accountable for the result, because the team that hands work to AI still owns what it produces.</p></div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="h-own"><span class="stop" aria-hidden="true">5</span>
+    <h2 id="h-own">Your own task</h2>
+    <p class="sub">Think of one AI or automated task your team already uses, and answer these four questions about it.</p>
+    <div class="body check">
+      <div class="qs" id="qs"></div>
+      <div class="result stage" aria-live="polite"><h3>Suggested oversight</h3><div class="meter" id="meter"></div><div class="verdict" id="verdict"></div></div>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="stage">
+      <h2>Would you like to talk about <span>AI enablement for your team?</span></h2>
+      <div class="btns">
+        <a class="btn solid" href="index.html#contact">Message me</a>
+        <a class="btn line" href="ai-craft-framework.html">See the AI Craft Framework</a>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
+<script>
+/* ---------- 1. Compare ---------- */
+(function(){
+ const rows=[
+  ['Role of the human','Active gatekeeper.','Reviews and approves each decision before it runs.','Supervisor.','Monitors performance as it happens and steps in for exceptions.'],
+  ['System autonomy','Low.','The system can’t finish a task without a person’s input.','High.','The system runs tasks from start to finish on its own.'],
+  ['Speed and scale','Slower.','Review time limits how much work can move through.','Faster.','Runs at machine speed and scales easily to large volumes.'],
+  ['Catching errors','Before they happen.','Mistakes are caught before they reach the real world.','After they start.','Alerts and kill switches stop errors already under way.']];
+ const cmp=document.getElementById('cmp'),flow=document.getElementById('flow'),seg=document.querySelectorAll('.seg button');
+ cmp.innerHTML='<div class="hd"></div><div class="hd a"><button type="button" data-k="in"><small>HITL</small><b>Human-in-the-loop</b></button></div><div class="hd b"><button type="button" data-k="on"><small>HOTL</small><b>Human-on-the-loop</b></button></div>'+
+  rows.map(r=>`<div class="f">${r[0]}</div><div class="v a"><strong>${r[1]}</strong><span>${r[2]}</span></div><div class="v b"><strong>${r[3]}</strong><span>${r[4]}</span></div>`).join('');
+ function set(k){
+  flow.dataset.mode=k;cmp.dataset.mode=k;
+  seg.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ }
+ seg.forEach(b=>b.addEventListener('click',()=>set(b.dataset.k)));
+ cmp.querySelectorAll('.hd button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.k)));
+})();
+
+/* ---------- 2. Practice ---------- */
+(function(){
+ const T=[
+  ['AI drafts a reply to a customer who was charged twice by mistake.','in','The reply goes straight to a customer, so a wrong amount or the wrong tone is hard to take back. A person reviews it before it’s sent.'],
+  ['An automation tags new help-desk tickets and routes them to the right team.','on','The volume is high and a wrong route is easy to fix. Let it run and check the routing now and then.'],
+  ['AI ranks candidates and recommends who moves on to a final interview.','in','This is a judgment about people, and a missed candidate can’t be undone. A person makes the decision.'],
+  ['A workflow builds the weekly sales dashboard from live data.','on','It repeats every week and the risk is low. Spot-check it, and set an alert for numbers that look off.'],
+  ['AI drafts an update to the company’s leave policy for all employees.','in','A policy affects everyone and carries legal risk. A person approves the final wording.'],
+  ['A security tool blocks a login that looks suspicious and alerts IT.','on','Speed matters more than review here. IT looks at what happened afterwards and unblocks the person if needed.']];
+ const L={in:'Review before it runs',on:'Watch and step in'},S={in:'Human-in-the-loop',on:'Human-on-the-loop'};
+ const IC={in:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>',on:'<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'};
+ let i=0,score=0;const el=document.getElementById('sort');
+ const prog=n=>`<div class="prog">${T.map((_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</div>`;
+ function draw(focus){
+  if(i>=T.length){
+   el.innerHTML=`${prog(T.length)}<div class="cnt">Your result</div><p class="score">${score}<span> of ${T.length}</span></p><div class="fb show"><b>The pattern to remember.</b> The more severe and permanent a mistake would be, the closer a person should stay to the decision. Whichever level you choose, someone still owns the outcome.</div><button class="nextbtn" id="again" type="button">Sort again</button>`;
+   document.getElementById('again').onclick=()=>{i=0;score=0;draw(true)};
+   if(focus)document.getElementById('again').focus();return}
+  const t=T[i];
+  el.innerHTML=`${prog(i)}<div class="cnt">Task ${i+1} of ${T.length}</div><p class="task" tabindex="-1">${t[0]}</p><div class="ch">${['in','on'].map(k=>`<button type="button" data-k="${k}">${IC[k]}<span>${L[k]}<small>${S[k]}</small></span></button>`).join('')}</div><div class="fb" id="fb"></div>`;
+  if(focus)el.querySelector('.task').focus({preventScroll:true});
+  el.querySelectorAll('.ch button').forEach(b=>b.onclick=()=>{
+   const ok=b.dataset.k===t[1];if(ok)score++;
+   el.querySelectorAll('.ch button').forEach(x=>{x.disabled=true;x.classList.add(x.dataset.k===t[1]?'right':'wrong')});
+   const fb=document.getElementById('fb');
+   fb.innerHTML=`<b class="${ok?'yes':''}">${ok?'Yes.':'Not quite.'} ${S[t[1]]}.</b> ${t[2]}<br><button class="nextbtn" id="nx" type="button">${i<T.length-1?'Next task':'See my result'} <span aria-hidden="true">&rarr;</span></button>`;
+   fb.classList.add('show');
+   const nx=document.getElementById('nx');nx.onclick=()=>{i++;draw(true)};nx.focus({preventScroll:true});
+  });
+ }
+ draw(false);
+})();
+
+/* ---------- 5. Your own task ---------- */
+(function(){
+ const Q=[
+  'Would a mistake reach a customer, client or the public before anyone sees it?',
+  'Would a mistake be hard or expensive to undo?',
+  'Does the task involve a judgment about people, money or safety?',
+  'Does the work happen at a speed or volume people couldn’t review one by one?'];
+ const A=Array(Q.length).fill(null);
+ const qs=document.getElementById('qs'),meter=document.getElementById('meter'),v=document.getElementById('verdict');
+ qs.innerHTML=Q.map((q,n)=>`<div class="q"><p id="q${n}">${q}</p><div class="yn" role="group" aria-labelledby="q${n}"><button type="button" data-n="${n}" data-a="y" aria-pressed="false">Yes</button><button type="button" data-n="${n}" data-a="n" aria-pressed="false">No</button></div></div>`).join('');
+ function render(){
+  meter.innerHTML=A.map(a=>`<i class="${a||''}"></i>`).join('');
+  if(A.includes(null)){v.innerHTML='';return}
+  let h,p;
+  if(A[0]==='y'||A[1]==='y'||A[2]==='y'){
+   h='Keep a person in the loop';
+   p='A mistake here would be costly or hard to reverse. Have someone review and approve the work before it goes out, and give them enough time to check it properly.';
+   if(A[3]==='y')p+=' Because the volume is high, look for ways to review only the riskiest items, such as anything above a set amount or anything going to a client.';
+  }else if(A[3]==='y'){
+   h='Put a person on the loop';
+   p='Errors are easy to fix and the volume is too high for one-by-one review. Let the task run, set alerts for anything unusual, and agree on who can pause it.';
+  }else{
+   h='Either level can work';
+   p='The risk is low and the volume is manageable. Many teams start in the loop while they build trust in the results, then move to on the loop.';
+  }
+  v.innerHTML=`<div class="fadein"><b>${h}</b><p>${p}</p><p class="own">Whichever level you choose, write down the name of the person who owns the result.</p></div>`;
+ }
+ qs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;A[n]=b.dataset.a;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+ render();
+})();
+
+/* ---------- Checkpoints appear as you scroll ---------- */
+(function(){
+ const secs=[...document.querySelectorAll('section.s')],fill=document.getElementById('railfill'),rail=document.getElementById('rail');
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window)){secs.forEach(x=>x.classList.add('in'));fill.style.height='calc(100% - 136px)';return}
+ document.body.classList.add('reveal');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -18% 0px'});
+ secs.forEach(x=>io.observe(x));
+ const upd=()=>{const r=rail.getBoundingClientRect();const max=r.height-136;fill.style.height=Math.max(0,Math.min(max,innerHeight*0.7-r.top-96))+'px'};
+ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+})();
+</script>
+</body>
+</html>
