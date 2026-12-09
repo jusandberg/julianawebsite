@@ -125,7 +125,7 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
 
 /* ---------- Rules with icons ---------- */
 .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.ricon{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;text-align:left;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;border-radius:20px;padding:18px 20px;transition:background .25s,border-color .25s,transform .25s;opacity:0;transform:translateY(16px)}
+.ricon{cursor:default;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;text-align:left;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;border-radius:20px;padding:18px 20px;transition:background .25s,border-color .25s,transform .25s;opacity:0;transform:translateY(16px)}
 .rgrid.in .ricon{opacity:1;transform:none;transition:opacity .6s ease calc(var(--k) * 110ms),transform .6s cubic-bezier(.2,.8,.2,1) calc(var(--k) * 110ms),background .25s,border-color .25s}
 .ricon:hover{border-color:rgba(63,208,200,.6)}
 .ricon[aria-pressed="true"]{background:rgba(255,255,255,.1);border-color:var(--teal-l)}
@@ -313,6 +313,29 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
 .plain .nextbtn{background:var(--navy);color:#fff}
 @media (max-width:760px){.plain .rgrid{gap:0}}
 
+
+/* ---------- Cue pill ---------- */
+.cue{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:15px;font-weight:600;margin-bottom:18px;transition:opacity .4s}
+.cue i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font-style:normal;animation:cuePulse 1.6s ease-in-out infinite}
+.cue.ok{opacity:.6}
+.cue.ok i{animation:none;background:var(--teal)}
+@keyframes cuePulse{50%{transform:scale(1.12)}}
+.vwrap:not(.touched) .zone .rim{animation:rimGlow 2.4s ease-in-out 2.2s infinite}
+@keyframes rimGlow{50%{stroke:rgba(63,208,200,.9);stroke-width:3}}
+
+/* ---------- Practice: one box, plain answer rows ---------- */
+.qz{max-width:780px}
+.qz .ch3{gap:0}
+.qz .ch3 button{position:relative;background:none;border:0;border-top:1px solid rgba(255,255,255,.14);border-radius:0;color:#fff;padding:16px 8px 16px 38px;min-height:0;font-weight:600}
+.qz .ch3 button:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+.qz .ch3 button::before{content:"";position:absolute;left:6px;top:19px;width:18px;height:18px;border-radius:50%;border:2px solid rgba(169,200,224,.6);transition:border-color .2s,background .2s}
+.qz .ch3 button:hover:not(:disabled){background:none;color:var(--teal-l)}
+.qz .ch3 button:hover:not(:disabled)::before{border-color:var(--teal-l)}
+.qz .ch3 button.right{background:none;font-weight:700}
+.qz .ch3 button.right::before{background:var(--teal-l);border-color:var(--teal-l);box-shadow:inset 0 0 0 3px #0B1B33}
+.qz .ch3 button.wrong{opacity:.45}
+.qz .fb{border-top:0;padding-top:6px}
+
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;min-height:0;gap:8px}
   .art{max-width:380px;justify-self:start;margin-top:24px}
@@ -381,7 +404,7 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
   <section class="s" id="ci-sec" aria-labelledby="h-ci"><span class="stop" aria-hidden="true">1</span>
     <h2 id="h-ci">What <span class="gr">co-intelligence</span> means</h2>
     <p class="sub">Wharton professor Ethan Mollick calls it <a href="https://www.gsb.stanford.edu/insights/co-intelligence-ai-masterclass-ethan-mollick" target="_blank" rel="noopener">co-intelligence</a>: people and AI working together, each bringing what they do best. His four rules show how.</p>
-    <div class="body stage"><div class="vwrap" id="vwrap" data-sel="2">
+    <div class="body stage"><div class="cue" id="vcue"><i aria-hidden="true">✋</i><span>Tap each part of the diagram</span></div><div class="vwrap" id="vwrap" data-sel="2">
       <svg class="vz vd" viewBox="0 0 900 420" role="group" aria-label="Co-intelligence diagram">
         <defs>
           <radialGradient id="vl" cx=".4" cy=".4" r=".7"><stop offset="0" stop-color="#2C6E9E" stop-opacity=".85"/><stop offset="1" stop-color="#2C6E9E" stop-opacity=".3"/></radialGradient>
@@ -424,10 +447,8 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
 
   <section class="s" id="rules-sec" aria-labelledby="h-rules"><span class="stop" aria-hidden="true">2</span>
     <h2 id="h-rules">The four rules</h2>
-    <p class="sub">Choose a rule to see what it means and how it shows up at work.</p>
     <div class="body plain">
-      <div class="rgrid" id="rules" role="group" aria-label="The four rules"></div>
-      <div id="rdetail" aria-live="polite"></div>
+      <div class="rgrid" id="rules"></div>
     </div>
   </section>
 
@@ -502,8 +523,9 @@ const R=[
 (function(){
  const Z=[['People bring context, judgment and care.','You know the situation, the people and what matters. AI doesn’t.'],['AI brings speed, scale and pattern-finding.','It can draft, summarize and spot patterns across far more information than you could alone.'],['Co-intelligence','is the overlap: people and AI working together, each doing what they do best, with you owning the result.']];
  const w=document.getElementById('vwrap'),say=document.getElementById('vsay');
- const pick=z=>{w.dataset.sel=z;say.innerHTML=`<span><b>${Z[z][0]}</b> ${Z[z][1]}</span>`};
- w.querySelectorAll('.zone').forEach(g=>{const go=e=>{e.stopPropagation();pick(+g.dataset.z)};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}})});
+ const seen=new Set(),cue=document.getElementById('vcue');
+ const pick=(z,user)=>{w.dataset.sel=z;say.innerHTML=`<span><b>${Z[z][0]}</b> ${Z[z][1]}</span>`;if(user){w.classList.add('touched');seen.add(z);if(seen.size===3)cue.classList.add('ok')}};
+ w.querySelectorAll('.zone').forEach(g=>{const go=e=>{e.stopPropagation();pick(+g.dataset.z,true)};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}})});
  pick(2);
  const meet=()=>{w.classList.add('met');setTimeout(()=>w.classList.add('ready'),1800)};
  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();meet()}},{threshold:.35});io.observe(w)}else{w.classList.add('met','ready')}
@@ -539,7 +561,7 @@ const R=[
 
 /* ---------- 1. Rules with icons ---------- */
 (function(){
- const box=document.getElementById('rules'),det=document.getElementById('rdetail');
+ const box=document.getElementById('rules');
  const ONE=['Try it on everyday tasks, within approved tools, to learn what it’s good and bad at.','Check facts and sources, question what it gives you, and apply your own judgment. That’s what makes the work yours.','Give it a role, context and a clear task, the way you would brief a colleague.','The tools keep improving, so keep learning and adapting. A growth mindset matters more than any one skill.'];
  const NAME=['Always invite AI to the table','Be the human in the loop','Treat AI like a person','Assume this is the worst AI you will ever use'];
  const IC=['<path pathLength="1" d="M6 22h36M10 22v16M38 22v16"/><circle pathLength="1" cx="16" cy="12" r="4"/><path pathLength="1" d="M10 22c0-4 3-6 6-6s6 2 6 6"/><rect pathLength="1" x="27" y="9" width="10" height="9" rx="2"/><path pathLength="1" d="M30 18v4M34 18v4M32 5v4"/>',
@@ -547,14 +569,7 @@ const R=[
   '<path pathLength="1" d="M6 10h24a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H16l-6 6v-6H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/><path pathLength="1" d="M38 18h4a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-2v6l-6-6h-8"/><path pathLength="1" d="M10 19h16M10 23h10"/>',
   '<path pathLength="1" d="M6 42h36"/><path pathLength="1" d="M10 42V32M18 42V26M26 42V30M34 42V20"/><path pathLength="1" d="M8 26L20 16l8 6L42 8"/><path pathLength="1" d="M34 8h8v8"/>'];
  const defs='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="igd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9C8E0"/><stop offset="1" stop-color="#3FD0C8"/></linearGradient><linearGradient id="igl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2C6E9E"/><stop offset="1" stop-color="#14A39B"/></linearGradient></defs></svg>';
- box.innerHTML=defs+NAME.map((n,i)=>`<button type="button" class="ricon" data-i="${i}" aria-pressed="false" style="--k:${i}"><svg viewBox="0 0 48 48" aria-hidden="true"><g>${IC[i]}</g></svg><span><span class="n">Rule ${i+1}</span><b>${n}</b><small>${ONE[i]}</small></span></button>`).join('');
- function show(i){
-  box.querySelectorAll('.ricon').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
-  const r=R[i];
-  det.innerHTML=`<div class="rdetail"><div><div class="k">Rule ${i+1}</div><h3>${r.w}</h3><p class="what">${r.what}</p></div><div class="side"><div><div class="k">At work</div><p>${r.work}</p></div><div><div class="k">Try this</div><p>${r.tryit}${r.link?' '+r.link:''}</p></div></div></div>`;
- }
- box.addEventListener('click',e=>{const b=e.target.closest('.ricon');if(b)show(+b.dataset.i)});
- show(0);
+ box.innerHTML=defs+NAME.map((n,i)=>`<div class="ricon" style="--k:${i}"><svg viewBox="0 0 48 48" aria-hidden="true"><g>${IC[i]}</g></svg><span><span class="n">Rule ${i+1}</span><b>${n}</b><small>${ONE[i]}</small></span></div>`).join('');
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();box.classList.add('in')}},{threshold:.3});io.observe(box)}else box.classList.add('in');
 })();
 
@@ -638,23 +653,35 @@ function makeDeck(root,cfg){
  }
 }
 
-/* ---------- 2. Practice (deck) ---------- */
+/* ---------- 2. Practice ---------- */
 (function(){
- const short=['Invite AI to the table','Be the human in the loop','Give it a role','Assume it gets better'];
- const num=k=>`<span style="flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--mist);font-size:13px;font-weight:800">${k}</span>`;
- makeDeck(document.getElementById('sort'),{
-  unit:'Moment',swipe:false,again:'Try again',
-  fin:'The rules work together. Bring AI into more of your work, give it the context it needs, check what it gives back, and keep trying as the tools improve.',
-  name:k=>`Rule ${+k+1}: ${R[+k].n}`,
-  opts:short.map((t,k)=>({k:String(k),dir:'u',label:t,sub:`Rule ${k+1}`,icon:num(k+1)})),
-  items:[
-   {t:'A colleague says AI is only good for emails, so they never try it for anything else.',a:'0',why:'They are guessing where AI helps without testing it. Trying it on more of their work is how they’ll find out.'},
-   {t:'An AI summary of a research report includes a statistic you can’t find anywhere in the report.',a:'1',why:'AI can make up details that sound right. Check the source before the number goes any further.'},
-   {t:'You ask AI to “write a welcome message” and get something bland that could be for anyone.',a:'2',why:'The request gave AI nothing to work with. Tell it who is writing, who the message is for and what tone you want.'},
-   {t:'Last year AI couldn’t build a usable project plan, so your team stopped trying.',a:'3',why:'The tools have improved since then. Try the same task again before ruling it out.'},
-   {t:'A manager pastes AI-written feedback into an employee’s review without reading it closely.',a:'1',why:'The manager is still responsible for what the review says. Feedback about a person needs their judgment.'},
-   {t:'You want honest feedback on a budget proposal from the point of view of a skeptical finance leader.',a:'2',why:'Asking AI to take on that role will get you sharper questions than a general request for feedback.'}]
- });
+ const short=['Always invite AI to the table','Be the human in the loop','Treat AI like a person','Assume this is the worst AI you will ever use'];
+ const T=[
+  ['A colleague says AI is only good for emails, so they never try it for anything else.',0,'They are guessing where AI helps without testing it. Trying it on more of their work is how they’ll find out.'],
+  ['An AI summary of a research report includes a statistic you can’t find anywhere in the report.',1,'AI can make up details that sound right. Check the source before the number goes any further.'],
+  ['You ask AI to “write a welcome message” and get something bland that could be for anyone.',2,'The request gave AI nothing to work with. Tell it who is writing, who the message is for and what tone you want.'],
+  ['Last year AI couldn’t build a usable project plan, so your team stopped trying.',3,'The tools have improved since then. Try the same task again before ruling it out.'],
+  ['A manager pastes AI-written feedback into an employee’s review without reading it closely.',1,'The manager is still responsible for what the review says. Feedback about a person needs their judgment.'],
+  ['You want honest feedback on a budget proposal from the point of view of a skeptical finance leader.',2,'Asking AI to take on that role will get you sharper questions than a general request for feedback.']];
+ let i=0,score=0;const el=document.getElementById('sort');el.classList.add('qz');
+ const prog=n=>`<div class="prog">${T.map((_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</div>`;
+ function draw(focus){
+  if(i>=T.length){
+   el.innerHTML=`${prog(T.length)}<div class="step"><div class="cnt">Your result</div><p class="task">You matched ${score} of ${T.length}.</p><div class="fb show"><b>The rules work together.</b> Bring AI into more of your work, give it the context it needs, check what it gives back, and keep trying as the tools improve.</div><button class="nextbtn" id="qagain" type="button">Try again</button></div>`;
+   document.getElementById('qagain').onclick=()=>{i=0;score=0;draw(true)};
+   if(focus)document.getElementById('qagain').focus({preventScroll:true});return}
+  const t=T[i];
+  el.innerHTML=`${prog(i)}<div class="step"><div class="cnt">Moment ${i+1} of ${T.length}</div><p class="task" tabindex="-1">${t[0]}</p><div class="ch3">${short.map((o,k)=>`<button type="button" data-k="${k}">${o}</button>`).join('')}</div><div class="fb" id="qfb"></div></div>`;
+  if(focus)el.querySelector('.task').focus({preventScroll:true});
+  el.querySelectorAll('.ch3 button').forEach(b=>b.onclick=()=>{
+   const ok=+b.dataset.k===t[1];if(ok)score++;
+   el.querySelectorAll('.ch3 button').forEach(x=>{x.disabled=true;x.classList.add(+x.dataset.k===t[1]?'right':'wrong')});
+   const fb=document.getElementById('qfb');
+   fb.innerHTML=`<b class="${ok?'yes':''}">${ok?'Yes.':'Not quite.'} Rule ${t[1]+1}.</b> ${t[2]}<br><button class="nextbtn" id="qnx" type="button">${i<T.length-1?'Next moment':'See my result'} <span aria-hidden="true">&rarr;</span></button>`;
+   fb.classList.add('show');const nx=document.getElementById('qnx');nx.onclick=()=>{i++;draw(true)};nx.focus({preventScroll:true});
+  });
+ }
+ draw(false);
 })();
 
 /* ---------- Checkpoints appear as you scroll ---------- */
