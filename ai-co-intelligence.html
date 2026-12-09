@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mollick’s four rules of co-intelligence | Juliana Dos Santos</title>
-<meta name="description" content="A short lesson by Juliana Dos Santos on Ethan Mollick’s four rules for working with AI, from his book Co-Intelligence.">
-<meta property="og:title" content="Mollick’s four rules of co-intelligence | Juliana Dos Santos">
-<meta property="og:description" content="A short lesson on Ethan Mollick’s four rules for working with AI.">
+<title>Leading with AI | Juliana Dos Santos</title>
+<meta name="description" content="A short lesson by Juliana Dos Santos on owning AI-assisted work and Ethan Mollick’s four rules of co-intelligence.">
+<meta property="og:title" content="Leading with AI | Juliana Dos Santos">
+<meta property="og:description" content="A short lesson on owning AI-assisted work and Ethan Mollick’s four rules of co-intelligence.">
 <meta property="og:image" content="https://julianadossantos.ca/og-image.png">
 <link rel="icon" href="./favicon.svg?v=3" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,6 +73,7 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
 .stop{position:absolute;left:-64px;top:calc(clamp(64px,8vw,96px) - 2px);width:38px;height:38px;border-radius:50%;background:#fff;border:3px solid var(--rule);display:grid;place-items:center;font-size:14px;font-weight:800;color:#A7AFB8;transition:background .4s,border-color .4s,color .4s,transform .4s;z-index:1}
 .s.in .stop{background:var(--navy);border-color:var(--navy);color:#fff;transform:scale(1.06)}
 .s.in:nth-of-type(n+4) .stop{background:var(--teal);border-color:var(--teal)}
+.s>h2 .gr{color:var(--steel)}
 .s>h2{font-size:clamp(36px,4.6vw,60px);line-height:1;font-weight:800;letter-spacing:-.035em}
 .s .sub{margin-top:10px;color:var(--muted);font-size:17px;max-width:62ch}
 .body{margin-top:26px}
@@ -80,60 +81,49 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
 .reveal .s > .body{transition-delay:.12s}
 .reveal .s.in > :not(.stop){opacity:1;transform:none}
 
-/* ---------- 0. Co-intelligence venn ---------- */
-.venn{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:center}
-.venn svg{width:100%;height:auto;display:block;overflow:visible}
-.venn .cA,.venn .cB{transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .4s;transform-box:fill-box;transform-origin:center;cursor:pointer}
-.venn .cA{transform:translateX(-70px)}.venn .cB{transform:translateX(70px)}
-.venn.met .cA,.venn.met .cB{transform:none}
-.venn .lens{opacity:0;transition:opacity .7s ease .9s;cursor:pointer}
-.venn.met .lens{opacity:1}
-.venn .lring{fill:none;stroke:var(--teal-l);stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
-.venn.met .lring{animation:lpulse 1.4s ease-out 1.5s 1}
-@keyframes lpulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.3)}}
-.venn svg text{font-family:Inter,system-ui,sans-serif;font-weight:800;fill:#fff;pointer-events:none}
-.venn .ic{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.venn.met[data-sel="a"] .cB,.venn.met[data-sel="a"] .lens,.venn.met[data-sel="b"] .cA,.venn.met[data-sel="b"] .lens{opacity:.35}
-.venn.met[data-sel="ab"] .cA,.venn.met[data-sel="ab"] .cB{opacity:.85}
-.venn.ready .lens{transition-delay:0s}
-.vpick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
-.vpick button{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:9px 16px;font-size:14.5px;font-weight:700;min-height:40px}
-.vpick button[aria-pressed="true"]{background:#fff;color:var(--navy-d);border-color:#fff}
-.vtext .k{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-l);margin-bottom:6px}
-.vtext h3{font-size:clamp(24px,2.6vw,32px);font-weight:800;line-height:1.1;letter-spacing:-.03em}
-.vtext h3 span{color:var(--mist)}
-.vtext p{margin-top:10px;color:rgba(255,255,255,.85)}
-.vtext>div{animation:fade .45s ease both}
-@media (max-width:860px){.venn{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.venn .cA,.venn .cB{transform:none}.venn .lens{opacity:1}}
-/* ---------- 1. The four rules ---------- */
-.fan{position:relative;height:330px;perspective:1400px}
-.fcard{position:absolute;left:50%;bottom:6px;width:200px;height:270px;margin-left:-100px;border:0;padding:0;background:none;color:inherit;text-align:left;transform-origin:50% 130%;transform:translateY(40px) rotate(0deg);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s ease;transition-delay:calc(var(--k) * 90ms)}
-.fan.dealt .fcard{opacity:1;transform:translateX(var(--x)) rotate(var(--r))}
-.fan.dealt .fcard:hover{transform:translateX(var(--x)) translateY(-10px) rotate(var(--r))}
-.fan.dealt .fcard.on{transform:translateX(var(--x)) translateY(-24px) rotate(0deg);z-index:5;transition-delay:0s}
-.fcard .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.fcard.on .in{transform:rotateY(180deg)}
-.fface{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 26px 50px -22px rgba(0,0,0,.75)}
-.fface.fr{background:linear-gradient(160deg,#235A82,#0B1B33 70%);border:1px solid rgba(169,200,224,.28);color:#fff}
-.fface.bk{background:#fff;color:var(--ink);transform:rotateY(180deg)}
-.fface .no{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;border:2px solid var(--mist)}
-.fface.bk .no{background:var(--teal);border-color:var(--teal);color:#fff}
-.fface b{font-size:19px;font-weight:750;line-height:1.25}
-.fface.bk p{font-size:16.5px;font-weight:600;line-height:1.35;color:var(--navy)}
-.fface.bk small{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
-.fcard:focus-visible{outline:none}
-.fcard:focus-visible .fface{outline:3px solid var(--teal-l);outline-offset:3px}
-.rdetail{margin-top:22px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:clamp(20px,4vw,48px);animation:fade .45s ease both}
-.rdetail h3{font-size:clamp(26px,2.8vw,36px);font-weight:800;line-height:1.08;letter-spacing:-.03em}
-.rdetail h3 span{color:var(--mist)}
-.rdetail .what{margin-top:12px;color:rgba(255,255,255,.85);max-width:52ch}
-.rdetail .k{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-l);margin-bottom:6px}
-.rdetail .side{display:grid;gap:18px;align-content:start}
-.rdetail .side p{color:rgba(255,255,255,.88);font-size:16px}
-.rdetail .side a{color:#fff;font-weight:700}
+/* ---------- 1. Ownership ---------- */
+.own{max-width:780px}
+.step{animation:fadeUp .5s ease both}
+.blame{font-size:clamp(20px,2.4vw,26px);font-weight:750;line-height:1.3;letter-spacing:-.01em;margin:0 0 20px;padding-left:18px;border-left:3px solid #F28B82}
+.blame small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F28B82;margin-bottom:6px}
+.ch3{display:grid;gap:10px}
+.ch3 button{min-height:56px;padding:13px 18px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-weight:600;text-align:left;line-height:1.35;font-size:17px;transition:border-color .2s,background .2s,opacity .3s;animation:fadeUp .5s ease both}
+.ch3 button:nth-child(2){animation-delay:.08s}.ch3 button:nth-child(3){animation-delay:.16s}
+.ch3 button:hover:not(:disabled){border-color:var(--teal-l);background:rgba(63,208,200,.1)}
+.ch3 button.right{border-color:var(--teal-l);background:rgba(20,163,155,.32)}
+.ch3 button.wrong{opacity:.45}
+.ch3 button:disabled{cursor:default}
 
-/* ---------- 2. Practice ---------- */
+/* ---------- 2. Four rules ---------- */
+.s .sub a{color:var(--steel);font-weight:600;text-underline-offset:3px}
+.vz{display:block;width:100%;max-width:900px;height:auto;margin:0 auto;overflow:visible}
+.vz.vm{display:none;max-width:380px}
+@media (max-width:640px){.vz.vd{display:none}.vz.vm{display:block}}
+.vz text{font-family:Inter,system-ui,sans-serif;pointer-events:none}
+.vz .zone{cursor:pointer;transition:opacity .35s ease}
+.vz .zone:focus{outline:none}
+.vz .zone:focus-visible .rim{stroke:var(--teal-l);stroke-width:3}
+.vz .zl,.vz .zr{transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .35s ease}
+.vd .zl{transform:translateX(-70px)}.vd .zr{transform:translateX(70px)}
+.vm .zl{transform:translateY(-55px)}.vm .zr{transform:translateY(55px)}
+.vz .zo{opacity:0;transition:opacity .7s ease .9s}
+.vwrap.met .zl,.vwrap.met .zr{transform:none}
+.vwrap.met .zo{opacity:1}
+.vwrap.ready .zo{transition-delay:0s}
+.vwrap.met[data-sel="0"] .zr,.vwrap.met[data-sel="0"] .zo,.vwrap.met[data-sel="1"] .zl,.vwrap.met[data-sel="1"] .zo{opacity:.45}
+.vsay{max-width:760px;margin:20px auto 0;text-align:center;color:#E3EBF2;min-height:3.2em}
+.vsay b{color:var(--teal-l)}
+.vsay>span{display:inline-block;animation:fade .45s ease both}
+.r4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 48px;max-width:1000px;margin-top:34px}
+.r4>div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start}
+.r4 svg{width:56px;height:56px}
+.r4 .n{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);margin-bottom:4px}
+.r4 h3{margin:0 0 4px;font-size:21px;font-weight:800;line-height:1.25;letter-spacing:-.015em}
+.r4 p{margin:0;color:#2A2A2A}
+.r4 .on .n{color:var(--teal)}
+@media (max-width:760px){.r4{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Shared activity pieces ---------- */
 .sort{max-width:780px}
 .prog{display:flex;gap:6px;margin-bottom:22px}
 .prog i{flex:1;height:5px;border-radius:5px;background:rgba(255,255,255,.15);transition:background .4s}
@@ -184,12 +174,6 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
 .pout{margin-top:16px;color:rgba(255,255,255,.88);font-size:15.5px;min-height:3em}
 .pout b{color:var(--teal-l)}
 
-/* ---------- 4. Keep in mind ---------- */
-.mind{margin:22px 0 0;padding-left:22px;display:grid;gap:14px;max-width:820px;color:#2A2A2A}
-.mind li{padding-left:4px}
-.mind li::marker{color:var(--teal)}
-.mind li b{color:var(--ink)}
-
 /* ---------- 5. Your own task ---------- */
 .callout{margin-top:22px;padding:18px 24px;border-radius:18px;background:linear-gradient(90deg,rgba(44,110,158,.12),rgba(20,163,155,.16));display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
 .callout b{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);flex:none}
@@ -212,38 +196,6 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
 .hero .eyebrow,.hero .kick,.hero .lede,.hero .chips2,.hero .cta{opacity:0;animation:fadeUp .7s ease forwards}
 .hero .eyebrow{animation-delay:.05s}.hero .kick{animation-delay:.75s}.hero .lede{animation-delay:.9s}.hero .chips2{animation-delay:1.05s}.hero .cta{animation-delay:1.2s}
 
-/* ---------- Sort deck ---------- */
-.deck{max-width:780px}
-.dstack{position:relative;height:250px;margin:4px 0 30px;touch-action:pan-y}
-.dcard{position:absolute;inset:0;background:#fff;color:var(--ink);border-radius:22px;padding:24px 28px;display:flex;flex-direction:column;justify-content:center;gap:10px;box-shadow:0 30px 60px -24px rgba(0,0,0,.65);transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s ease;will-change:transform;user-select:none;-webkit-user-select:none}
-.dcard .cnt{color:var(--steel);margin:0}
-.dcard p.t{font-size:clamp(20px,2.3vw,26px);font-weight:750;line-height:1.28;letter-spacing:-.015em}
-.dcard.cur{z-index:3}
-.deck.swipe .dcard.cur{cursor:grab}
-.dcard.dragging{transition:none;cursor:grabbing}
-.dcard.b1{z-index:2;transform:translateY(14px) scale(.95);opacity:.92}
-.dcard.b2{z-index:1;transform:translateY(28px) scale(.9);opacity:.7}
-.dcard.hid{z-index:0;transform:translateY(28px) scale(.9);opacity:0}
-.dcard.gone{pointer-events:none;opacity:0}
-.dcard.gone.l{transform:translateX(-125%) rotate(-14deg)}
-.dcard.gone.r{transform:translateX(125%) rotate(14deg)}
-.dcard.gone.u{transform:translateY(-40%) scale(.92)}
-.dcard .side{position:absolute;top:18px;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;opacity:0;pointer-events:none}
-.dcard .side.l{left:18px;background:var(--navy)}
-.dcard .side.r{right:18px;background:var(--teal)}
-.dcard.fin{background:linear-gradient(140deg,#fff 40%,#E3F4F2)}
-.dcard.fin .score{color:var(--navy);font-size:clamp(40px,5vw,60px)}
-.dcard.fin .score span{color:var(--steel)}
-.dcard.fin p.m{color:#2A2A2A;font-size:16px;max-width:60ch}
-.dcard.fin .nextbtn{align-self:flex-start;margin-top:6px;background:var(--navy);color:#fff}
-.deck.swipe .dcard.cur.nudge{animation:nudge 1.6s ease .6s 1}
-@keyframes nudge{0%,100%{transform:none}25%{transform:translateX(-22px) rotate(-2deg)}55%{transform:translateX(22px) rotate(2deg)}80%{transform:none}}
-.deck .ch.done{display:none}
-.deck .fb{min-height:0}
-.deck .ch.four{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (max-width:760px){.deck .ch.four button{min-height:64px;padding:12px 14px;font-size:15px}.deck .ch.four button>span:first-child{display:none!important}}
-@media (max-width:760px){.dstack{height:300px}.dcard{padding:22px}}
-
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;min-height:0;gap:8px}
   .art{max-width:380px;justify-self:start;margin-top:24px}
@@ -254,11 +206,6 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
   .stop{left:-46px;width:30px;height:30px;font-size:13px}
   .stage{border-radius:24px}
   .ch{grid-template-columns:1fr}
-  .fan{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;perspective:1000px}
-  .fcard{position:relative;left:auto;bottom:auto;margin:0;width:auto;height:200px;transform:translateY(20px)!important}
-  .fan.dealt .fcard,.fan.dealt .fcard:hover,.fan.dealt .fcard.on{transform:none!important}
-  .fface{padding:16px}.fface b{font-size:16.5px}.fface.bk p{font-size:15px}
-  .rdetail{grid-template-columns:1fr}
   .build{grid-template-columns:1fr}
 }
 @media (max-width:640px){.hero h1{font-size:clamp(38px,10.5vw,54px)}}
@@ -279,11 +226,11 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
   <div class="hero">
     <div>
       <span class="eyebrow">Microlearning · Juliana Dos Santos</span>
-      <h1>Mollick’s four rules of <span>co-intelligence</span></h1>
-      <p class="kick">How to work alongside AI day to day</p>
-      <p class="lede">In his book <i>Co-Intelligence</i>, Wharton professor Ethan Mollick sets out four rules for working with AI. This short lesson walks through each rule, gives you practice spotting when to use them, and lets you try the third rule on a real prompt.</p>
-      <div class="chips2"><span>AI enablement</span><span>For everyone</span><span>6 min</span></div>
-      <a class="cta" href="#ci-sec">Start the lesson <span aria-hidden="true">&darr;</span></a>
+      <h1>Leading <span>with AI</span></h1>
+      <p class="kick">Owning AI-assisted work, and Mollick’s four rules of co‑intelligence</p>
+      <p class="lede">When AI helps with your work, the result is still yours. This short lesson practises the language of ownership, walks through Ethan Mollick’s four rules for working with AI, and lets you try the third rule on a real prompt.</p>
+      <div class="chips2"><span>AI enablement</span><span>For leaders</span><span>6 min</span></div>
+      <a class="cta" href="#own-sec">Start the lesson <span aria-hidden="true">&darr;</span></a>
     </div>
     <div class="art"><svg viewBox="0 0 460 360" aria-hidden="true">
       <defs><linearGradient id="cig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9C8E0"/><stop offset=".55" stop-color="#2C6E9E"/><stop offset="1" stop-color="#3FD0C8"/></linearGradient></defs>
@@ -309,51 +256,63 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
 <main class="railwrap" id="rail">
   <span class="railfill" id="railfill" aria-hidden="true"></span>
 
-  <section class="s" id="ci-sec" aria-labelledby="h-ci"><span class="stop" aria-hidden="true">1</span>
-    <h2 id="h-ci">Co-intelligence</h2>
-    <p class="sub">Mollick uses the word for people and AI working together, with each side bringing something the other doesn’t have.</p>
-    <div class="body stage">
-      <div class="venn" id="venn" data-sel="ab">
-        <svg viewBox="0 0 600 360" role="group" aria-label="People and AI overlap">
-          <defs>
-            <clipPath id="clipA"><circle cx="225" cy="180" r="150"/></clipPath>
-            <radialGradient id="gA" cx="35%" cy="35%"><stop offset="0" stop-color="#2C6E9E" stop-opacity=".95"/><stop offset="1" stop-color="#2C6E9E" stop-opacity=".55"/></radialGradient>
-            <radialGradient id="gB" cx="65%" cy="35%"><stop offset="0" stop-color="#14A39B" stop-opacity=".9"/><stop offset="1" stop-color="#14A39B" stop-opacity=".5"/></radialGradient>
-          </defs>
-          <g class="cA" data-k="a"><circle cx="225" cy="180" r="150" fill="url(#gA)" stroke="#A9C8E0" stroke-opacity=".5" stroke-width="2"/>
-            <circle class="ic" cx="150" cy="150" r="17"/><path class="ic" d="M120,212c0-17 13.4-30 30-30s30 13 30 30"/>
-            <text x="150" y="262" font-size="30" text-anchor="middle">People</text></g>
-          <g class="cB" data-k="b"><circle cx="375" cy="180" r="150" fill="url(#gB)" stroke="#3FD0C8" stroke-opacity=".5" stroke-width="2"/>
-            <rect class="ic" x="425" y="137" width="50" height="50" rx="9"/><path class="ic" d="M438,137v-10M462,137v-10M438,197v-10M462,197v-10M425,150h-10M425,174h-10M485,150h-10M485,174h-10"/><circle class="ic" cx="450" cy="162" r="7"/>
-            <text x="450" y="262" font-size="30" text-anchor="middle">AI</text></g>
-          <g class="lens" data-k="ab"><circle cx="375" cy="180" r="150" clip-path="url(#clipA)" fill="#3FD0C8" fill-opacity=".85"/>
-            <circle class="ic" cx="288" cy="180" r="15" style="stroke:#0B1B33"/><circle class="ic" cx="312" cy="180" r="15" style="stroke:#0B1B33"/></g>
-          <circle class="lring" cx="300" cy="180" r="70"/>
-        </svg>
-        <div>
-          <div class="vpick" role="group" aria-label="Show"><button type="button" data-k="a" aria-pressed="false">People</button><button type="button" data-k="ab" aria-pressed="true">Together</button><button type="button" data-k="b" aria-pressed="false">AI</button></div>
-          <div class="vtext" id="vtext" aria-live="polite"></div>
-        </div>
-      </div>
-    </div>
+  <section class="s" id="own-sec" aria-labelledby="h-own1"><span class="stop" aria-hidden="true">1</span>
+    <h2 id="h-own1">You own what you send, <span class="gr">however it was made</span></h2>
+    <p class="sub">“The AI got it wrong” is the newest way to look outward for blame. “I’m not technical” is a fixed-mindset story that keeps you from learning. Both take power away from you. Ownership sounds the same with AI as without it: here’s the part I can influence, and here’s what I’ll do differently next time.</p>
+    <div class="body stage"><div class="own" id="own" aria-live="polite"></div></div>
   </section>
 
   <section class="s" id="rules-sec" aria-labelledby="h-rules"><span class="stop" aria-hidden="true">2</span>
-    <h2 id="h-rules">The four rules</h2>
-    <p class="sub">Choose a rule to see what it means and how it shows up at work.</p>
-    <div class="body stage">
-      <div class="fan" id="rules" role="group" aria-label="The four rules"></div>
-      <div id="rdetail" aria-live="polite"></div>
+    <h2 id="h-rules">Four rules for <span class="gr">working with AI</span></h2>
+    <p class="sub">Wharton professor Ethan Mollick calls it <a href="https://www.gsb.stanford.edu/insights/co-intelligence-ai-masterclass-ethan-mollick" target="_blank" rel="noopener">co-intelligence</a>: people and AI working together, each bringing what they do best. His four rules show how. The second one is the accountability rule.</p>
+    <div class="body stage"><div class="vwrap" id="vwrap" data-sel="2">
+      <svg class="vz vd" viewBox="0 0 900 420" role="group" aria-label="Co-intelligence diagram">
+        <defs>
+          <radialGradient id="vl" cx=".4" cy=".4" r=".7"><stop offset="0" stop-color="#2C6E9E" stop-opacity=".85"/><stop offset="1" stop-color="#2C6E9E" stop-opacity=".3"/></radialGradient>
+          <radialGradient id="vr" cx=".6" cy=".4" r=".7"><stop offset="0" stop-color="#14A39B" stop-opacity=".8"/><stop offset="1" stop-color="#14A39B" stop-opacity=".28"/></radialGradient>
+          <linearGradient id="vc" x1="0" x2="1"><stop offset="0" stop-color="#A9C8E0"/><stop offset="1" stop-color="#3FD0C8"/></linearGradient>
+          <clipPath id="cl"><circle cx="330" cy="210" r="190"/></clipPath>
+        </defs>
+        <g class="zone zl" tabindex="0" role="button" data-z="0" aria-label="What people bring"><circle class="rim" cx="330" cy="210" r="190" fill="url(#vl)" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+          <g transform="translate(250,115)" fill="#A9C8E0"><circle cx="0" cy="0" r="22"/><path d="M-38 70c0-26 17-42 38-42s38 16 38 42z"/></g>
+          <text x="250" y="235" text-anchor="middle" fill="#fff" font-size="26" font-weight="800">People bring</text>
+          <text x="250" y="266" text-anchor="middle" fill="#D6E4EF" font-size="20">context, judgment</text>
+          <text x="250" y="292" text-anchor="middle" fill="#D6E4EF" font-size="20">and care</text></g>
+        <g class="zone zr" tabindex="0" role="button" data-z="1" aria-label="What AI brings"><circle class="rim" cx="570" cy="210" r="190" fill="url(#vr)" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+          <g transform="translate(650,110)" fill="none" stroke="#A9F0EA" stroke-width="3" stroke-linejoin="round"><path d="M-30 0l15-26h30l15 26-15 26h-30z"/><circle cx="0" cy="0" r="6" fill="#A9F0EA"/><path d="M0 0h18M-6 -6l-10 -10M-6 6l-10 10"/></g>
+          <text x="650" y="235" text-anchor="middle" fill="#fff" font-size="26" font-weight="800">AI brings</text>
+          <text x="650" y="266" text-anchor="middle" fill="#D6E4EF" font-size="20">speed, scale and</text>
+          <text x="650" y="292" text-anchor="middle" fill="#D6E4EF" font-size="20">pattern-finding</text></g>
+        <g class="zone zo" tabindex="0" role="button" data-z="2" aria-label="Co-intelligence"><circle cx="570" cy="210" r="190" clip-path="url(#cl)" fill="rgba(63,208,200,.22)"/>
+          <g transform="translate(450,175)"><circle r="34" fill="#0B1B33" stroke="url(#vc)" stroke-width="3"/><path d="M-12 -4a8 8 0 0 1 12-10 8 8 0 0 1 12 10M-12 -4c-6 4-4 14 4 14h16c8 0 10-10 4-14M0 -14v26" fill="none" stroke="url(#vc)" stroke-width="2.6" stroke-linecap="round"/></g>
+          <text x="450" y="250" text-anchor="middle" fill="#3FD0C8" font-size="17" font-weight="800" letter-spacing="2">CO-INTELLIGENCE</text></g>
+      </svg>
+      <svg class="vz vm" viewBox="0 0 400 640" role="group" aria-label="Co-intelligence diagram">
+        <defs><radialGradient id="vlm" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#2C6E9E" stop-opacity=".85"/><stop offset="1" stop-color="#2C6E9E" stop-opacity=".3"/></radialGradient><radialGradient id="vrm" cx=".5" cy=".6" r=".7"><stop offset="0" stop-color="#14A39B" stop-opacity=".8"/><stop offset="1" stop-color="#14A39B" stop-opacity=".28"/></radialGradient><linearGradient id="vcm" x1="0" x2="1"><stop offset="0" stop-color="#A9C8E0"/><stop offset="1" stop-color="#3FD0C8"/></linearGradient><clipPath id="clm"><circle cx="200" cy="215" r="185"/></clipPath></defs>
+        <g class="zone zl" tabindex="0" role="button" data-z="0" aria-label="What people bring"><circle class="rim" cx="200" cy="215" r="185" fill="url(#vlm)" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+          <g transform="translate(200,78)" fill="#A9C8E0"><circle cx="0" cy="0" r="20"/><path d="M-34 64c0-24 15-38 34-38s34 14 34 38z"/></g>
+          <text x="200" y="182" text-anchor="middle" fill="#fff" font-size="28" font-weight="800">People bring</text>
+          <text x="200" y="214" text-anchor="middle" fill="#D6E4EF" font-size="22">context, judgment and care</text></g>
+        <g class="zone zr" tabindex="0" role="button" data-z="1" aria-label="What AI brings"><circle class="rim" cx="200" cy="425" r="185" fill="url(#vrm)" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+          <text x="200" y="440" text-anchor="middle" fill="#fff" font-size="28" font-weight="800">AI brings</text>
+          <text x="200" y="472" text-anchor="middle" fill="#D6E4EF" font-size="22">speed, scale and</text>
+          <text x="200" y="500" text-anchor="middle" fill="#D6E4EF" font-size="22">pattern-finding</text>
+          <g transform="translate(200,555)" fill="none" stroke="#A9F0EA" stroke-width="3" stroke-linejoin="round"><path d="M-26 0l13-22h26l13 22-13 22h-26z"/><circle cx="0" cy="0" r="5" fill="#A9F0EA"/></g></g>
+        <g class="zone zo" tabindex="0" role="button" data-z="2" aria-label="Co-intelligence"><circle cx="200" cy="425" r="185" clip-path="url(#clm)" fill="rgba(63,208,200,.22)"/>
+          <g transform="translate(200,298)"><circle r="26" fill="#0B1B33" stroke="url(#vcm)" stroke-width="3"/><path d="M-9 -3a6 6 0 0 1 9-8 6 6 0 0 1 9 8M-9 -3c-5 3-3 11 3 11h12c6 0 8-8 3-11M0 -11v20" fill="none" stroke="url(#vcm)" stroke-width="2.4" stroke-linecap="round"/></g>
+          <text x="200" y="350" text-anchor="middle" fill="#3FD0C8" font-size="18" font-weight="800" letter-spacing="2">CO-INTELLIGENCE</text></g>
+      </svg>
+      <div class="vsay" id="vsay" aria-live="polite"></div>
+    </div></div>
+    <div class="r4">
+      <div><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2C6E9E"/><stop offset="1" stop-color="#14A39B"/></linearGradient></defs><g fill="none" stroke="url(#ig)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22h36M10 22v16M38 22v16"/><circle cx="16" cy="12" r="4"/><path d="M10 22c0-4 3-6 6-6s6 2 6 6"/><rect x="27" y="9" width="10" height="9" rx="2"/><path d="M30 18v4M34 18v4M32 5v4"/></g></svg><div><div class="n">Rule 1</div><h3>Always invite AI to the table</h3><p>Try it on everyday tasks, within approved tools, to learn what it’s good and bad at.</p></div></div>
+      <div class="on"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="url(#ig)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="12"/><path d="M29 29l11 11"/><path d="M14 20l4 4 8-8"/></g></svg><div><div class="n">Rule 2 · Accountability</div><h3>Be the human in the loop</h3><p>Check facts and sources, question what it gives you, and apply your own judgment. That’s what makes the work yours.</p></div></div>
+      <div><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="url(#ig)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10h24a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H16l-6 6v-6H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/><path d="M38 18h4a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-2v6l-6-6h-8"/><path d="M10 19h16M10 23h10"/></g></svg><div><div class="n">Rule 3</div><h3>Treat AI like a person</h3><p>Give it a role, context and a clear task, the way you would brief a colleague.</p></div></div>
+      <div><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="url(#ig)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h36"/><path d="M10 42V32M18 42V26M26 42V30M34 42V20"/><path d="M8 26L20 16l8 6L42 8"/><path d="M34 8h8v8"/></g></svg><div><div class="n">Rule 4</div><h3>Assume this is the worst AI you will ever use</h3><p>The tools keep improving, so keep learning and adapting. A growth mindset matters more than any one skill.</p></div></div>
     </div>
   </section>
 
-  <section class="s" aria-labelledby="h-practice"><span class="stop" aria-hidden="true">3</span>
-    <h2 id="h-practice">Practice</h2>
-    <p class="sub">For each moment at work, decide which rule would help most.</p>
-    <div class="body stage"><div class="sort" id="sort"></div></div>
-  </section>
-
-  <section class="s" aria-labelledby="h-role"><span class="stop" aria-hidden="true">4</span>
+  <section class="s" aria-labelledby="h-role"><span class="stop" aria-hidden="true">3</span>
     <h2 id="h-role">Give AI a role</h2>
     <p class="sub">The third rule in action. Start with a short request, then add details and watch the prompt change.</p>
     <div class="body build">
@@ -362,18 +321,9 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
     </div>
   </section>
 
-  <section class="s" aria-labelledby="h-mind"><span class="stop" aria-hidden="true">5</span>
-    <h2 id="h-mind">Keep in mind</h2>
-    <ul class="mind">
-      <li><b>The tools have changed since the book.</b> Mollick wrote these rules in 2024, and AI has improved a lot since then. The fourth rule expects that, which is why the rules still hold up.</li>
-      <li><b>Inviting AI in has limits.</b> Follow your company’s policy on which tools and data you can use, and keep confidential and personal information out of tools that aren’t approved.</li>
-      <li><b>Treating AI like a person is a technique.</b> It helps you write clearer requests. AI has no feelings or real understanding of you, and it can sound sure of something that is wrong.</li>
-    </ul>
-  </section>
-
-  <section class="s" aria-labelledby="h-own"><span class="stop" aria-hidden="true">6</span>
+  <section class="s" aria-labelledby="h-own"><span class="stop" aria-hidden="true">4</span>
     <h2 id="h-own">Your own task</h2>
-    <div class="callout"><b>Take action</b><span>Pick one task you do every week, try it with AI using all four rules, and note what you would keep.</span></div>
+    <div class="callout"><b>Take action</b><span>The next time AI helps with your work, read the output as if you wrote it yourself, because you own it either way.</span></div>
   </section>
 
   <section class="close">
@@ -389,52 +339,52 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
 </div>
 
 <script>
-const R=[
- {n:'Always invite AI to the table',w:'Always invite AI <span>to the table</span>',
-  what:'Try AI on everything you can, as long as it’s legal and allowed at work. AI is strong at some tasks and weak at others in ways nobody can predict, and the only way to learn where it helps you is to use it.',
-  work:'Before you start a task, ask AI for a first draft, a list of ideas or a critique of your plan.',
-  tryit:'Pick a task you would never think to give AI, try it, and note what happened.'},
- {n:'Be the human in the loop',w:'Be the human <span>in the loop</span>',
-  what:'AI makes mistakes and can state wrong facts with full confidence. Stay involved, check its work, and bring your own judgment. Keep building your own expertise so you can tell when it’s wrong.',
-  work:'Check names, numbers and sources before you share anything AI helped write.',
-  tryit:'Ask AI which parts of its answer you should double-check, then check them.',
-  link:'<a href="ai-oversight.html">See the AI oversight lesson</a> for how closely to stay involved.'},
- {n:'Treat AI like a person, but tell it what kind of person it is',w:'Treat AI like a person, <span>and give it a role</span>',
-  what:'AI works better when you talk to it the way you would brief a colleague. Tell it who it should be, who the work is for and what good looks like. Without that, you get generic answers.',
-  work:'Start a request with a role, such as “You are an experienced facilitator who designs workshops for new managers.”',
-  tryit:'Use the prompt builder in section 4 to see what each detail adds.'},
- {n:'Assume this is the worst AI you will ever use',w:'This is the worst AI <span>you will ever use</span>',
-  what:'AI tools keep getting better. Something that fails today may work in a few months, so stay curious and avoid writing a tool off after one try.',
-  work:'Keep a short list of tasks AI couldn’t do well, and test them again every few months.',
-  tryit:'Find something AI got wrong for you last year and try it again with today’s tools.'}];
-
-/* ---------- 0. Co-intelligence venn ---------- */
+/* ---------- Headline words rise in ---------- */
 (function(){
- const v=document.getElementById('venn'),t=document.getElementById('vtext');
- const D={a:['People','What people <span>bring</span>','Context, judgment and values. You know the situation, the people involved and what a good result looks like, and you are accountable for the outcome.'],
-  b:['AI','What AI <span>brings</span>','Speed and volume. It can draft, summarize, compare options and spot patterns across far more material than one person could read.'],
-  ab:['Together','Where the work <span>happens</span>','Co-intelligence is the overlap, where each side covers what the other does poorly. The four rules below are Mollick’s advice for working in that space.']};
- function pick(k){v.dataset.sel=k;v.querySelectorAll('.vpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const d=D[k];t.innerHTML=`<div><div class="k">${d[0]}</div><h3>${d[1]}</h3><p>${d[2]}</p></div>`}
- v.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b&&b!==v)pick(b.dataset.k)});
- pick('ab');
- if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();v.classList.add('met');setTimeout(()=>v.classList.add('ready'),1800)}},{threshold:.4});io.observe(v)}else v.classList.add('met');
+ const h=document.querySelector('.hero h1');if(!h)return;
+ h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').trim());
+ let i=0;const out=[];
+ h.childNodes.forEach(n=>{const g=n.nodeType===1;(n.textContent.trim().split(/\s+/)).filter(Boolean).forEach(w=>out.push(`<span class="w${g?' g':''}" style="--i:${i++}" aria-hidden="true">${w}</span>`))});
+ h.innerHTML=out.join(' ');
 })();
 
-/* ---------- 1. Rules (card fan) ---------- */
-const BACK=['Use AI on everything you can, so you learn where it helps.','Check its work and keep your own judgment in charge.','Brief it like a colleague, with a role and context.','Expect the tools to keep getting better.'];
+/* ---------- 1. Ownership ---------- */
 (function(){
- const box=document.getElementById('rules'),det=document.getElementById('rdetail');
- const X=[-285,-95,95,285],Rot=[-9,-3,3,9];
- box.innerHTML=R.map((r,i)=>`<button type="button" class="fcard" data-i="${i}" aria-pressed="false" style="--x:${X[i]}px;--r:${Rot[i]}deg;--k:${i}"><span class="in"><span class="fface fr"><span class="no">${i+1}</span><b>${r.n}</b></span><span class="fface bk"><small>Rule ${i+1}</small><p>${BACK[i]}</p><span class="no">${i+1}</span></span></span></button>`).join('');
- let cur=-1;
- function show(i){
-  cur=i;box.querySelectorAll('.fcard').forEach(b=>{const on=+b.dataset.i===i;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-  const r=R[i];
-  det.innerHTML=`<div class="rdetail"><div><div class="k">Rule ${i+1}</div><h3>${r.w}</h3><p class="what">${r.what}</p></div><div class="side"><div><div class="k">At work</div><p>${r.work}</p></div><div><div class="k">Try this</div><p>${r.tryit}${r.link?' '+r.link:''}</p></div></div></div>`;
+ const T=[
+  ['The tool pulled the wrong numbers.',['AI tools just aren’t reliable yet.','I didn’t check the numbers before I shared them. Next time I’ll spot-check against the source.','Someone should have told me the data was off.'],1,'It names the part you control, checking before you share, and gives a next step.'],
+  ['I’m not technical, so AI isn’t for me.',['I haven’t learned this yet. I’ll try one small task with it this week.','Our team doesn’t have time for new tools.','I’ll wait until someone trains me properly.'],0,'“Yet” turns a fixed-mindset story into a growth one, and a small first step gives you agency.'],
+  ['The summary missed the key decision, but that’s what the AI gave me.',['AI summaries always miss things.','I didn’t have time to read the whole thread.','I sent it without reading it closely. I’ll review summaries before they go out.'],2,'The tool made the summary, but sending it was your choice. Owning that is what builds trust.'],
+  ['AI drafted that email, so the tone isn’t really on me.',['The prompt was the problem, not me.','I sent it, so the tone is mine. I’ll read anything AI drafts as if I wrote it.','Nobody complained, so it’s fine.'],1,'Whatever helped you write it, your name is on it.']];
+ let i=0,score=0;const el=document.getElementById('own');
+ const prog=n=>`<div class="prog">${T.map((_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</div>`;
+ function draw(focus){
+  if(i>=T.length){
+   el.innerHTML=`${prog(T.length)}<div class="step"><div class="cnt">Your result</div><p class="task">You picked ownership ${score} of ${T.length} times.</p><div class="fb show"><b>Remember:</b> delegating work to AI doesn’t delegate accountability. You own what you send, however it was made.</div><button class="nextbtn" id="again" type="button">Try again</button></div>`;
+   document.getElementById('again').onclick=()=>{i=0;score=0;draw(true)};
+   if(focus)document.getElementById('again').focus({preventScroll:true});return}
+  const t=T[i];
+  el.innerHTML=`${prog(i)}<div class="step"><div class="cnt">Statement ${i+1} of ${T.length}</div><p class="blame" tabindex="-1"><small>You hear</small>“${t[0]}”</p><div class="ch3">${t[1].map((o,k)=>`<button type="button" data-k="${k}">“${o}”</button>`).join('')}</div><div class="fb" id="ofb"></div></div>`;
+  if(focus)el.querySelector('.blame').focus({preventScroll:true});
+  el.querySelectorAll('.ch3 button').forEach(b=>b.onclick=()=>{
+   const ok=+b.dataset.k===t[2];if(ok)score++;
+   el.querySelectorAll('.ch3 button').forEach(x=>{x.disabled=true;x.classList.add(+x.dataset.k===t[2]?'right':'wrong')});
+   const fb=document.getElementById('ofb');
+   fb.innerHTML=`<b class="${ok?'yes':''}">${ok?'Yes, that’s ownership.':'Not quite. The highlighted one shows ownership.'}</b> ${t[3]}<br><button class="nextbtn" id="onx" type="button">${i<T.length-1?'Next statement':'See result'} <span aria-hidden="true">&rarr;</span></button>`;
+   fb.classList.add('show');const nx=document.getElementById('onx');nx.onclick=()=>{i++;draw(true)};nx.focus({preventScroll:true});
+  });
  }
- box.addEventListener('click',e=>{const b=e.target.closest('.fcard');if(b)show(+b.dataset.i)});
- const deal=()=>{box.classList.add('dealt');setTimeout(()=>{if(cur<0)show(0)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:900)};
- if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();deal()}},{threshold:.35});io.observe(box)}else deal();
+ draw(false);
+})();
+
+/* ---------- 2. Co-intelligence diagram ---------- */
+(function(){
+ const Z=[['People bring context, judgment and care.','You know the situation, the people and what matters. AI doesn’t.'],['AI brings speed, scale and pattern-finding.','It can draft, summarize and spot patterns across far more information than you could alone.'],['Co-intelligence','is the overlap: people and AI working together, each doing what they do best, with you owning the result.']];
+ const w=document.getElementById('vwrap'),say=document.getElementById('vsay');
+ const pick=z=>{w.dataset.sel=z;say.innerHTML=`<span><b>${Z[z][0]}</b> ${Z[z][1]}</span>`};
+ w.querySelectorAll('.zone').forEach(g=>{const go=e=>{e.stopPropagation();pick(+g.dataset.z)};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}})});
+ pick(2);
+ const meet=()=>{w.classList.add('met');setTimeout(()=>w.classList.add('ready'),1800)};
+ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();meet()}},{threshold:.35});io.observe(w)}else{w.classList.add('met','ready')}
 })();
 
 /* ---------- 3. Give AI a role ---------- */
@@ -463,77 +413,6 @@ const BACK=['Use AI on everything you can, so you learn where it helps.','Check 
  }
  parts.addEventListener('click',e=>{const b=e.target.closest('.part');if(!b)return;const i=+b.dataset.i,k=P[i].k;on[k]=!on[k];b.setAttribute('aria-pressed',on[k]);render(on[k]?i:null)});
  render(null);
-})();
-
-/* ---------- Headline words rise in ---------- */
-(function(){
- const h=document.querySelector('.hero h1');if(!h)return;
- h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').trim());
- let i=0;const out=[];
- h.childNodes.forEach(n=>{const g=n.nodeType===1;(n.textContent.trim().split(/\s+/)).filter(Boolean).forEach(w=>out.push(`<span class="w${g?' g':''}" style="--i:${i++}" aria-hidden="true">${w}</span>`))});
- h.innerHTML=out.join(' ');
-})();
-
-/* ---------- Sort deck (swipe or tap) ---------- */
-function makeDeck(root,cfg){
- const N=cfg.items.length,swipe=!!cfg.swipe;
- const opt=k=>cfg.opts.find(o=>o.k===k);
- root.classList.add('deck');if(swipe)root.classList.add('swipe');
- const sides=swipe?cfg.opts.map(o=>`<span class="side ${o.dir}">${o.side}</span>`).join(''):'';
- root.innerHTML=`<div class="prog">${cfg.items.map(()=>'<i></i>').join('')}</div><div class="dstack">${cfg.items.map((it,i)=>`<div class="dcard" data-i="${i}">${sides}<div class="cnt">${cfg.unit} ${i+1} of ${N}</div><p class="t">${it.t}</p></div>`).join('')}<div class="dcard fin" data-i="${N}"><div class="cnt">Your result</div><p class="score"><b class="sc">0</b><span> of ${N}</span></p><p class="m">${cfg.fin}</p><button type="button" class="nextbtn again">${cfg.again}</button></div></div><div class="ch">${cfg.opts.map(o=>`<button type="button" data-k="${o.k}">${o.icon||''}<span>${o.label}<small>${o.sub}</small></span></button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
- const cards=[...root.querySelectorAll('.dcard')],prog=[...root.querySelectorAll('.prog i')],ch=root.querySelector('.ch'),fb=root.querySelector('.fb');
- let idx=0,score=0,busy=false;const dir=[];
- function layout(){
-  cards.forEach((c,i)=>{c.className='dcard'+(i===N?' fin':'')+(i<idx?' gone '+dir[i]:i===idx?' cur':i===idx+1?' b1':i===idx+2?' b2':' hid');c.style.transform='';c.querySelectorAll('.side').forEach(s=>s.style.opacity='')});
-  prog.forEach((p,i)=>p.classList.toggle('on',i<idx));
-  ch.classList.toggle('done',idx>=N);
-  cards.forEach((c,i)=>c.toggleAttribute('inert',i!==idx));
- }
- function answer(k){
-  if(busy||idx>=N)return;busy=true;
-  const it=cfg.items[idx],ok=k===it.a;if(ok)score++;
-  dir[idx]=opt(k).dir;
-  fb.innerHTML=`<b class="${ok?'yes':''}">${ok?'Yes.':'Not quite.'} ${cfg.name(it.a)}.</b> ${it.why}`;fb.classList.add('show');
-  idx++;if(idx===N)root.querySelector('.sc').textContent=score;
-  layout();setTimeout(()=>{busy=false;if(idx===N)root.querySelector('.again').focus({preventScroll:true})},460);
- }
- ch.addEventListener('click',e=>{const b=e.target.closest('button');if(b)answer(b.dataset.k)});
- root.querySelector('.again').addEventListener('click',()=>{idx=0;score=0;dir.length=0;fb.classList.remove('show');fb.innerHTML='';layout();ch.querySelector('button').focus({preventScroll:true})});
- if(swipe){
-  const L=cfg.opts.find(o=>o.dir==='l'),Rt=cfg.opts.find(o=>o.dir==='r');
-  let card=null,x0=0,dx=0,raf=0;
-  const paint=()=>{raf=0;if(!card)return;card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;card.querySelector('.side.l').style.opacity=Math.min(1,Math.max(0,-dx/90));card.querySelector('.side.r').style.opacity=Math.min(1,Math.max(0,dx/90))};
-  root.querySelector('.dstack').addEventListener('pointerdown',e=>{const c=e.target.closest('.dcard.cur');if(!c||busy||c.classList.contains('fin'))return;card=c;x0=e.clientX;dx=0;c.classList.add('dragging');c.classList.remove('nudge');c.setPointerCapture(e.pointerId)});
-  root.addEventListener('pointermove',e=>{if(!card)return;dx=e.clientX-x0;if(!raf)raf=requestAnimationFrame(paint)});
-  const end=()=>{if(!card)return;const c=card;card=null;c.classList.remove('dragging');if(dx<-90)answer(L.k);else if(dx>90)answer(Rt.k);else{c.style.transform='';c.querySelectorAll('.side').forEach(s=>s.style.opacity='')}};
-  root.addEventListener('pointerup',end);root.addEventListener('pointercancel',end);
-  root.addEventListener('keydown',e=>{if(e.target.closest('.ch')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();answer(e.key==='ArrowLeft'?L.k:Rt.k)}});
- }
- const fit=()=>{const st=root.querySelector('.dstack');let h=0;cards.forEach(c=>{const pad=parseFloat(getComputedStyle(c).paddingTop)*2;let ch=pad;[...c.children].forEach(x=>{if(!x.classList.contains('side'))ch+=x.offsetHeight+10});h=Math.max(h,ch)});st.style.height=Math.max(230,Math.ceil(h))+'px'};
- if(cfg.opts.length>2)ch.classList.add('four');
- layout();fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
- if(swipe&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();const c=root.querySelector('.dcard.cur');if(c&&idx===0)c.classList.add('nudge')}},{threshold:.6});io.observe(root.querySelector('.dstack'));
- }
-}
-
-/* ---------- 2. Practice (deck) ---------- */
-(function(){
- const short=['Invite AI to the table','Be the human in the loop','Give it a role','Assume it gets better'];
- const num=k=>`<span style="flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--mist);font-size:13px;font-weight:800">${k}</span>`;
- makeDeck(document.getElementById('sort'),{
-  unit:'Moment',swipe:false,again:'Try again',
-  fin:'The rules work together. Bring AI into more of your work, give it the context it needs, check what it gives back, and keep trying as the tools improve.',
-  name:k=>`Rule ${+k+1}: ${R[+k].n}`,
-  opts:short.map((t,k)=>({k:String(k),dir:'u',label:t,sub:`Rule ${k+1}`,icon:num(k+1)})),
-  items:[
-   {t:'A colleague says AI is only good for emails, so they never try it for anything else.',a:'0',why:'They are guessing where AI helps without testing it. Trying it on more of their work is how they’ll find out.'},
-   {t:'An AI summary of a research report includes a statistic you can’t find anywhere in the report.',a:'1',why:'AI can make up details that sound right. Check the source before the number goes any further.'},
-   {t:'You ask AI to “write a welcome message” and get something bland that could be for anyone.',a:'2',why:'The request gave AI nothing to work with. Tell it who is writing, who the message is for and what tone you want.'},
-   {t:'Last year AI couldn’t build a usable project plan, so your team stopped trying.',a:'3',why:'The tools have improved since then. Try the same task again before ruling it out.'},
-   {t:'A manager pastes AI-written feedback into an employee’s review without reading it closely.',a:'1',why:'The manager is still responsible for what the review says. Feedback about a person needs their judgment.'},
-   {t:'You want honest feedback on a budget proposal from the point of view of a skeptical finance leader.',a:'2',why:'Asking AI to take on that role will get you sharper questions than a general request for feedback.'}]
- });
 })();
 
 /* ---------- Checkpoints appear as you scroll ---------- */
