@@ -39,7 +39,7 @@ p{margin:0}
 .back:hover{transform:translateY(-1px)}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(76vh,680px);padding:clamp(20px,4vw,48px) 0 clamp(48px,7vw,88px)}
 .eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mist)}
-.hero h1{margin-top:14px;font-size:clamp(42px,5.6vw,78px);line-height:.98;font-weight:800;letter-spacing:-.045em}
+.hero h1{margin-top:14px;font-size:clamp(38px,4.6vw,64px);line-height:.98;font-weight:800;letter-spacing:-.045em}
 .hero h1 span{color:var(--mist)}
 .hero .kick{margin-top:16px;font-size:clamp(18px,1.6vw,21px);font-weight:700;color:var(--teal-l);letter-spacing:-.01em}
 .hero .lede{margin-top:18px;font-size:clamp(18px,1.5vw,20px);line-height:1.5;color:#E3EBF2;max-width:44ch}
@@ -178,6 +178,46 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
 .btn.solid{background:#fff;color:var(--navy-d)}
 .btn.line{border:1px solid rgba(255,255,255,.35);color:#fff}
 
+/* ---------- Motion (hero) ---------- */
+.hero h1 .w{display:inline-block;white-space:nowrap;color:#fff;opacity:0;animation:wordUp .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i) * 90ms + 150ms)}
+.hero h1 .w.g{color:var(--mist)}
+@keyframes wordUp{from{opacity:0;transform:translateY(.45em) rotate(2deg);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero .eyebrow,.hero .kick,.hero .lede,.hero .chips2,.hero .cta{opacity:0;animation:fadeUp .7s ease forwards}
+.hero .eyebrow{animation-delay:.05s}.hero .kick{animation-delay:.75s}.hero .lede{animation-delay:.9s}.hero .chips2{animation-delay:1.05s}.hero .cta{animation-delay:1.2s}
+
+/* ---------- Sort deck ---------- */
+.deck{max-width:780px}
+.dstack{position:relative;height:250px;margin:4px 0 30px;touch-action:pan-y}
+.dcard{position:absolute;inset:0;background:#fff;color:var(--ink);border-radius:22px;padding:24px 28px;display:flex;flex-direction:column;justify-content:center;gap:10px;box-shadow:0 30px 60px -24px rgba(0,0,0,.65);transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s ease;will-change:transform;user-select:none;-webkit-user-select:none}
+.dcard .cnt{color:var(--steel);margin:0}
+.dcard p.t{font-size:clamp(20px,2.3vw,26px);font-weight:750;line-height:1.28;letter-spacing:-.015em}
+.dcard.cur{z-index:3}
+.deck.swipe .dcard.cur{cursor:grab}
+.dcard.dragging{transition:none;cursor:grabbing}
+.dcard.b1{z-index:2;transform:translateY(14px) scale(.95);opacity:.92}
+.dcard.b2{z-index:1;transform:translateY(28px) scale(.9);opacity:.7}
+.dcard.hid{z-index:0;transform:translateY(28px) scale(.9);opacity:0}
+.dcard.gone{pointer-events:none;opacity:0}
+.dcard.gone.l{transform:translateX(-125%) rotate(-14deg)}
+.dcard.gone.r{transform:translateX(125%) rotate(14deg)}
+.dcard.gone.u{transform:translateY(-40%) scale(.92)}
+.dcard .side{position:absolute;top:18px;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;opacity:0;pointer-events:none}
+.dcard .side.l{left:18px;background:var(--navy)}
+.dcard .side.r{right:18px;background:var(--teal)}
+.dcard.fin{background:linear-gradient(140deg,#fff 40%,#E3F4F2)}
+.dcard.fin .score{color:var(--navy);font-size:clamp(40px,5vw,60px)}
+.dcard.fin .score span{color:var(--steel)}
+.dcard.fin p.m{color:#2A2A2A;font-size:16px;max-width:60ch}
+.dcard.fin .nextbtn{align-self:flex-start;margin-top:6px;background:var(--navy);color:#fff}
+.deck.swipe .dcard.cur.nudge{animation:nudge 1.6s ease .6s 1}
+@keyframes nudge{0%,100%{transform:none}25%{transform:translateX(-22px) rotate(-2deg)}55%{transform:translateX(22px) rotate(2deg)}80%{transform:none}}
+.deck .ch.done{display:none}
+.deck .fb{min-height:0}
+.deck .ch.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.deck .ch.four button{min-height:64px;padding:12px 14px;font-size:15px}.deck .ch.four button>span:first-child{display:none}}
+@media (max-width:760px){.dstack{height:300px}.dcard{padding:22px}}
+
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;min-height:0;gap:8px}
   .art{max-width:380px;justify-self:start;margin-top:24px}
@@ -201,8 +241,9 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
   .flow[data-mode="on"] .fn.m .wire{height:67px}
   .flow[data-mode="on"] .fn.m>b{left:-60%;right:-60%}
 }
-@media (max-width:640px){.hero h1{font-size:clamp(38px,10.5vw,54px)}}
+@media (max-width:640px){.hero h1{font-size:clamp(30px,8.6vw,46px)}}
 @media (prefers-reduced-motion:reduce){
+  .hero h1 .w,.hero .eyebrow,.hero .kick,.hero .lede,.hero .chips2,.hero .cta{opacity:1!important;transform:none!important;filter:none!important}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .art .draw{stroke-dashoffset:0}.art .fade{opacity:1}
   .fdot{display:none}
@@ -263,7 +304,7 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
   <section class="s" aria-labelledby="h-practice"><span class="stop" aria-hidden="true">2</span>
     <h2 id="h-practice">Practice</h2>
     <p class="sub">For each task, decide whether a person should approve the work before it happens, or watch it run and step in when something looks off.</p>
-    <div class="body stage"><div class="sort" id="sort" aria-live="polite"></div></div>
+    <div class="body stage"><div class="sort" id="sort"></div></div>
   </section>
 
   <section class="s" aria-labelledby="h-when"><span class="stop" aria-hidden="true">3</span>
@@ -326,37 +367,72 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
 })();
 
 /* ---------- 2. Practice ---------- */
+const IC_IN='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>',IC_ON='<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+/* ---------- Headline words rise in ---------- */
 (function(){
- const T=[
-  ['AI drafts a reply to a customer who was charged twice by mistake.','in','The reply goes straight to a customer, so a wrong amount or the wrong tone is hard to take back. A person reviews it before it’s sent.'],
-  ['An automation tags new help-desk tickets and routes them to the right team.','on','The volume is high and a wrong route is easy to fix. Let it run and check the routing now and then.'],
-  ['AI ranks candidates and recommends who moves on to a final interview.','in','This is a judgment about people, and a missed candidate can’t be undone. A person makes the decision.'],
-  ['A workflow builds the weekly sales dashboard from live data.','on','It repeats every week and the risk is low. Spot-check it, and set an alert for numbers that look off.'],
-  ['AI drafts an update to the company’s leave policy for all employees.','in','A policy affects everyone and carries legal risk. A person approves the final wording.'],
-  ['A security tool blocks a login that looks suspicious and alerts IT.','on','Speed matters more than review here. IT looks at what happened afterwards and unblocks the person if needed.']];
- const L={in:'Review before it runs',on:'Watch and step in'},S={in:'Human-in-the-loop',on:'Human-on-the-loop'};
- const IC={in:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>',on:'<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'};
- let i=0,score=0;const el=document.getElementById('sort');
- const prog=n=>`<div class="prog">${T.map((_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</div>`;
- function draw(focus){
-  if(i>=T.length){
-   el.innerHTML=`${prog(T.length)}<div class="cnt">Your result</div><p class="score">${score}<span> of ${T.length}</span></p><div class="fb show"><b>The pattern to remember.</b> The more severe and permanent a mistake would be, the closer a person should stay to the decision. Whichever level you choose, someone still owns the outcome.</div><button class="nextbtn" id="again" type="button">Sort again</button>`;
-   document.getElementById('again').onclick=()=>{i=0;score=0;draw(true)};
-   if(focus)document.getElementById('again').focus();return}
-  const t=T[i];
-  el.innerHTML=`${prog(i)}<div class="cnt">Task ${i+1} of ${T.length}</div><p class="task" tabindex="-1">${t[0]}</p><div class="ch">${['in','on'].map(k=>`<button type="button" data-k="${k}">${IC[k]}<span>${L[k]}<small>${S[k]}</small></span></button>`).join('')}</div><div class="fb" id="fb"></div>`;
-  if(focus)el.querySelector('.task').focus({preventScroll:true});
-  el.querySelectorAll('.ch button').forEach(b=>b.onclick=()=>{
-   const ok=b.dataset.k===t[1];if(ok)score++;
-   el.querySelectorAll('.ch button').forEach(x=>{x.disabled=true;x.classList.add(x.dataset.k===t[1]?'right':'wrong')});
-   const fb=document.getElementById('fb');
-   fb.innerHTML=`<b class="${ok?'yes':''}">${ok?'Yes.':'Not quite.'} ${S[t[1]]}.</b> ${t[2]}<br><button class="nextbtn" id="nx" type="button">${i<T.length-1?'Next task':'See my result'} <span aria-hidden="true">&rarr;</span></button>`;
-   fb.classList.add('show');
-   const nx=document.getElementById('nx');nx.onclick=()=>{i++;draw(true)};nx.focus({preventScroll:true});
-  });
- }
- draw(false);
+ const h=document.querySelector('.hero h1');if(!h)return;
+ h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').trim());
+ let i=0;const out=[];
+ h.childNodes.forEach(n=>{const g=n.nodeType===1;(n.textContent.trim().split(/\s+/)).filter(Boolean).forEach(w=>out.push(`<span class="w${g?' g':''}" style="--i:${i++}" aria-hidden="true">${w}</span>`))});
+ h.innerHTML=out.join(' ');
 })();
+
+/* ---------- Sort deck (swipe or tap) ---------- */
+function makeDeck(root,cfg){
+ const N=cfg.items.length,swipe=!!cfg.swipe;
+ const opt=k=>cfg.opts.find(o=>o.k===k);
+ root.classList.add('deck');if(swipe)root.classList.add('swipe');
+ const sides=swipe?cfg.opts.map(o=>`<span class="side ${o.dir}">${o.side}</span>`).join(''):'';
+ root.innerHTML=`<div class="prog">${cfg.items.map(()=>'<i></i>').join('')}</div><div class="dstack">${cfg.items.map((it,i)=>`<div class="dcard" data-i="${i}">${sides}<div class="cnt">${cfg.unit} ${i+1} of ${N}</div><p class="t">${it.t}</p></div>`).join('')}<div class="dcard fin" data-i="${N}"><div class="cnt">Your result</div><p class="score"><b class="sc">0</b><span> of ${N}</span></p><p class="m">${cfg.fin}</p><button type="button" class="nextbtn again">${cfg.again}</button></div></div><div class="ch">${cfg.opts.map(o=>`<button type="button" data-k="${o.k}">${o.icon||''}<span>${o.label}<small>${o.sub}</small></span></button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
+ const cards=[...root.querySelectorAll('.dcard')],prog=[...root.querySelectorAll('.prog i')],ch=root.querySelector('.ch'),fb=root.querySelector('.fb');
+ let idx=0,score=0,busy=false;const dir=[];
+ function layout(){
+  cards.forEach((c,i)=>{c.className='dcard'+(i===N?' fin':'')+(i<idx?' gone '+dir[i]:i===idx?' cur':i===idx+1?' b1':i===idx+2?' b2':' hid');c.style.transform='';c.querySelectorAll('.side').forEach(s=>s.style.opacity='')});
+  prog.forEach((p,i)=>p.classList.toggle('on',i<idx));
+  ch.classList.toggle('done',idx>=N);
+  cards.forEach((c,i)=>c.toggleAttribute('inert',i!==idx));
+ }
+ function answer(k){
+  if(busy||idx>=N)return;busy=true;
+  const it=cfg.items[idx],ok=k===it.a;if(ok)score++;
+  dir[idx]=opt(k).dir;
+  fb.innerHTML=`<b class="${ok?'yes':''}">${ok?'Yes.':'Not quite.'} ${cfg.name(it.a)}.</b> ${it.why}`;fb.classList.add('show');
+  idx++;if(idx===N)root.querySelector('.sc').textContent=score;
+  layout();setTimeout(()=>{busy=false;if(idx===N)root.querySelector('.again').focus({preventScroll:true})},460);
+ }
+ ch.addEventListener('click',e=>{const b=e.target.closest('button');if(b)answer(b.dataset.k)});
+ root.querySelector('.again').addEventListener('click',()=>{idx=0;score=0;dir.length=0;fb.classList.remove('show');fb.innerHTML='';layout();ch.querySelector('button').focus({preventScroll:true})});
+ if(swipe){
+  const L=cfg.opts.find(o=>o.dir==='l'),Rt=cfg.opts.find(o=>o.dir==='r');
+  let card=null,x0=0,dx=0,raf=0;
+  const paint=()=>{raf=0;if(!card)return;card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;card.querySelector('.side.l').style.opacity=Math.min(1,Math.max(0,-dx/90));card.querySelector('.side.r').style.opacity=Math.min(1,Math.max(0,dx/90))};
+  root.querySelector('.dstack').addEventListener('pointerdown',e=>{const c=e.target.closest('.dcard.cur');if(!c||busy||c.classList.contains('fin'))return;card=c;x0=e.clientX;dx=0;c.classList.add('dragging');c.classList.remove('nudge');c.setPointerCapture(e.pointerId)});
+  root.addEventListener('pointermove',e=>{if(!card)return;dx=e.clientX-x0;if(!raf)raf=requestAnimationFrame(paint)});
+  const end=()=>{if(!card)return;const c=card;card=null;c.classList.remove('dragging');if(dx<-90)answer(L.k);else if(dx>90)answer(Rt.k);else{c.style.transform='';c.querySelectorAll('.side').forEach(s=>s.style.opacity='')}};
+  root.addEventListener('pointerup',end);root.addEventListener('pointercancel',end);
+  root.addEventListener('keydown',e=>{if(e.target.closest('.ch')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();answer(e.key==='ArrowLeft'?L.k:Rt.k)}});
+ }
+ const fit=()=>{const st=root.querySelector('.dstack');let h=0;cards.forEach(c=>{const pad=parseFloat(getComputedStyle(c).paddingTop)*2;let ch=pad;[...c.children].forEach(x=>{if(!x.classList.contains('side'))ch+=x.offsetHeight+10});h=Math.max(h,ch)});st.style.height=Math.max(230,Math.ceil(h))+'px'};
+ if(cfg.opts.length>2)ch.classList.add('four');
+ layout();fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+ if(swipe&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();const c=root.querySelector('.dcard.cur');if(c&&idx===0)c.classList.add('nudge')}},{threshold:.6});io.observe(root.querySelector('.dstack'));
+ }
+}
+
+makeDeck(document.getElementById('sort'),{
+ unit:'Task',swipe:true,again:'Sort again',
+ fin:'The more severe and permanent a mistake would be, the closer a person should stay to the decision. Whichever level you choose, someone still owns the outcome.',
+ name:k=>k==='in'?'Human-in-the-loop':'Human-on-the-loop',
+ opts:[{k:'in',dir:'l',side:'In the loop',label:'Review before it runs',sub:'Human-in-the-loop',icon:IC_IN},{k:'on',dir:'r',side:'On the loop',label:'Watch and step in',sub:'Human-on-the-loop',icon:IC_ON}],
+ items:[
+  {t:'AI drafts a reply to a customer who was charged twice by mistake.',a:'in',why:'The reply goes straight to a customer, so a wrong amount or the wrong tone is hard to take back. A person reviews it before it’s sent.'},
+  {t:'An automation tags new help-desk tickets and routes them to the right team.',a:'on',why:'The volume is high and a wrong route is easy to fix. Let it run and check the routing now and then.'},
+  {t:'AI ranks candidates and recommends who moves on to a final interview.',a:'in',why:'This is a judgment about people, and a missed candidate can’t be undone. A person makes the decision.'},
+  {t:'A workflow builds the weekly sales dashboard from live data.',a:'on',why:'It repeats every week and the risk is low. Spot-check it, and set an alert for numbers that look off.'},
+  {t:'AI drafts an update to the company’s leave policy for all employees.',a:'in',why:'A policy affects everyone and carries legal risk. A person approves the final wording.'},
+  {t:'A security tool blocks a login that looks suspicious and alerts IT.',a:'on',why:'Speed matters more than review here. IT looks at what happened afterwards and unblocks the person if needed.'}]
+});
 
 /* ---------- Checkpoints appear as you scroll ---------- */
 (function(){
