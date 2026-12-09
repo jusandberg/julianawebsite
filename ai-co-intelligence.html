@@ -80,6 +80,32 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
 .reveal .s > .body{transition-delay:.12s}
 .reveal .s.in > :not(.stop){opacity:1;transform:none}
 
+/* ---------- 0. Co-intelligence venn ---------- */
+.venn{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:center}
+.venn svg{width:100%;height:auto;display:block;overflow:visible}
+.venn .cA,.venn .cB{transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .4s;transform-box:fill-box;transform-origin:center;cursor:pointer}
+.venn .cA{transform:translateX(-70px)}.venn .cB{transform:translateX(70px)}
+.venn.met .cA,.venn.met .cB{transform:none}
+.venn .lens{opacity:0;transition:opacity .7s ease .9s;cursor:pointer}
+.venn.met .lens{opacity:1}
+.venn .lring{fill:none;stroke:var(--teal-l);stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
+.venn.met .lring{animation:lpulse 1.4s ease-out 1.5s 1}
+@keyframes lpulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.3)}}
+.venn svg text{font-family:Inter,system-ui,sans-serif;font-weight:800;fill:#fff;pointer-events:none}
+.venn .ic{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.venn.met[data-sel="a"] .cB,.venn.met[data-sel="a"] .lens,.venn.met[data-sel="b"] .cA,.venn.met[data-sel="b"] .lens{opacity:.35}
+.venn.met[data-sel="ab"] .cA,.venn.met[data-sel="ab"] .cB{opacity:.85}
+.venn.ready .lens{transition-delay:0s}
+.vpick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.vpick button{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:9px 16px;font-size:14.5px;font-weight:700;min-height:40px}
+.vpick button[aria-pressed="true"]{background:#fff;color:var(--navy-d);border-color:#fff}
+.vtext .k{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-l);margin-bottom:6px}
+.vtext h3{font-size:clamp(24px,2.6vw,32px);font-weight:800;line-height:1.1;letter-spacing:-.03em}
+.vtext h3 span{color:var(--mist)}
+.vtext p{margin-top:10px;color:rgba(255,255,255,.85)}
+.vtext>div{animation:fade .45s ease both}
+@media (max-width:860px){.venn{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.venn .cA,.venn .cB{transform:none}.venn .lens{opacity:1}}
 /* ---------- 1. The four rules ---------- */
 .fan{position:relative;height:330px;perspective:1400px}
 .fcard{position:absolute;left:50%;bottom:6px;width:200px;height:270px;margin-left:-100px;border:0;padding:0;background:none;color:inherit;text-align:left;transform-origin:50% 130%;transform:translateY(40px) rotate(0deg);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s ease;transition-delay:calc(var(--k) * 90ms)}
@@ -257,7 +283,7 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
       <p class="kick">How to work alongside AI day to day</p>
       <p class="lede">In his book <i>Co-Intelligence</i>, Wharton professor Ethan Mollick sets out four rules for working with AI. This short lesson walks through each rule, gives you practice spotting when to use them, and lets you try the third rule on a real prompt.</p>
       <div class="chips2"><span>AI enablement</span><span>For everyone</span><span>6 min</span></div>
-      <a class="cta" href="#rules-sec">Start the lesson <span aria-hidden="true">&darr;</span></a>
+      <a class="cta" href="#ci-sec">Start the lesson <span aria-hidden="true">&darr;</span></a>
     </div>
     <div class="art"><svg viewBox="0 0 460 360" aria-hidden="true">
       <defs><linearGradient id="cig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9C8E0"/><stop offset=".55" stop-color="#2C6E9E"/><stop offset="1" stop-color="#3FD0C8"/></linearGradient></defs>
@@ -283,7 +309,36 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
 <main class="railwrap" id="rail">
   <span class="railfill" id="railfill" aria-hidden="true"></span>
 
-  <section class="s" id="rules-sec" aria-labelledby="h-rules"><span class="stop" aria-hidden="true">1</span>
+  <section class="s" id="ci-sec" aria-labelledby="h-ci"><span class="stop" aria-hidden="true">1</span>
+    <h2 id="h-ci">Co-intelligence</h2>
+    <p class="sub">Mollick uses the word for people and AI working together, with each side bringing something the other doesn’t have.</p>
+    <div class="body stage">
+      <div class="venn" id="venn" data-sel="ab">
+        <svg viewBox="0 0 600 360" role="group" aria-label="People and AI overlap">
+          <defs>
+            <clipPath id="clipA"><circle cx="225" cy="180" r="150"/></clipPath>
+            <radialGradient id="gA" cx="35%" cy="35%"><stop offset="0" stop-color="#2C6E9E" stop-opacity=".95"/><stop offset="1" stop-color="#2C6E9E" stop-opacity=".55"/></radialGradient>
+            <radialGradient id="gB" cx="65%" cy="35%"><stop offset="0" stop-color="#14A39B" stop-opacity=".9"/><stop offset="1" stop-color="#14A39B" stop-opacity=".5"/></radialGradient>
+          </defs>
+          <g class="cA" data-k="a"><circle cx="225" cy="180" r="150" fill="url(#gA)" stroke="#A9C8E0" stroke-opacity=".5" stroke-width="2"/>
+            <circle class="ic" cx="150" cy="150" r="17"/><path class="ic" d="M120,212c0-17 13.4-30 30-30s30 13 30 30"/>
+            <text x="150" y="262" font-size="30" text-anchor="middle">People</text></g>
+          <g class="cB" data-k="b"><circle cx="375" cy="180" r="150" fill="url(#gB)" stroke="#3FD0C8" stroke-opacity=".5" stroke-width="2"/>
+            <rect class="ic" x="425" y="137" width="50" height="50" rx="9"/><path class="ic" d="M438,137v-10M462,137v-10M438,197v-10M462,197v-10M425,150h-10M425,174h-10M485,150h-10M485,174h-10"/><circle class="ic" cx="450" cy="162" r="7"/>
+            <text x="450" y="262" font-size="30" text-anchor="middle">AI</text></g>
+          <g class="lens" data-k="ab"><circle cx="375" cy="180" r="150" clip-path="url(#clipA)" fill="#3FD0C8" fill-opacity=".85"/>
+            <circle class="ic" cx="288" cy="180" r="15" style="stroke:#0B1B33"/><circle class="ic" cx="312" cy="180" r="15" style="stroke:#0B1B33"/></g>
+          <circle class="lring" cx="300" cy="180" r="70"/>
+        </svg>
+        <div>
+          <div class="vpick" role="group" aria-label="Show"><button type="button" data-k="a" aria-pressed="false">People</button><button type="button" data-k="ab" aria-pressed="true">Together</button><button type="button" data-k="b" aria-pressed="false">AI</button></div>
+          <div class="vtext" id="vtext" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="rules-sec" aria-labelledby="h-rules"><span class="stop" aria-hidden="true">2</span>
     <h2 id="h-rules">The four rules</h2>
     <p class="sub">Choose a rule to see what it means and how it shows up at work.</p>
     <div class="body stage">
@@ -292,13 +347,13 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
     </div>
   </section>
 
-  <section class="s" aria-labelledby="h-practice"><span class="stop" aria-hidden="true">2</span>
+  <section class="s" aria-labelledby="h-practice"><span class="stop" aria-hidden="true">3</span>
     <h2 id="h-practice">Practice</h2>
     <p class="sub">For each moment at work, decide which rule would help most.</p>
     <div class="body stage"><div class="sort" id="sort"></div></div>
   </section>
 
-  <section class="s" aria-labelledby="h-role"><span class="stop" aria-hidden="true">3</span>
+  <section class="s" aria-labelledby="h-role"><span class="stop" aria-hidden="true">4</span>
     <h2 id="h-role">Give AI a role</h2>
     <p class="sub">The third rule in action. Start with a short request, then add details and watch the prompt change.</p>
     <div class="body build">
@@ -307,7 +362,7 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
     </div>
   </section>
 
-  <section class="s" aria-labelledby="h-mind"><span class="stop" aria-hidden="true">4</span>
+  <section class="s" aria-labelledby="h-mind"><span class="stop" aria-hidden="true">5</span>
     <h2 id="h-mind">Keep in mind</h2>
     <ul class="mind">
       <li><b>The tools have changed since the book.</b> Mollick wrote these rules in 2024, and AI has improved a lot since then. The fourth rule expects that, which is why the rules still hold up.</li>
@@ -316,7 +371,7 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
     </ul>
   </section>
 
-  <section class="s" aria-labelledby="h-own"><span class="stop" aria-hidden="true">5</span>
+  <section class="s" aria-labelledby="h-own"><span class="stop" aria-hidden="true">6</span>
     <h2 id="h-own">Your own task</h2>
     <div class="callout"><b>Take action</b><span>Pick one task you do every week, try it with AI using all four rules, and note what you would keep.</span></div>
   </section>
@@ -347,11 +402,23 @@ const R=[
  {n:'Treat AI like a person, but tell it what kind of person it is',w:'Treat AI like a person, <span>and give it a role</span>',
   what:'AI works better when you talk to it the way you would brief a colleague. Tell it who it should be, who the work is for and what good looks like. Without that, you get generic answers.',
   work:'Start a request with a role, such as “You are an experienced facilitator who designs workshops for new managers.”',
-  tryit:'Use the prompt builder in section 3 to see what each detail adds.'},
+  tryit:'Use the prompt builder in section 4 to see what each detail adds.'},
  {n:'Assume this is the worst AI you will ever use',w:'This is the worst AI <span>you will ever use</span>',
   what:'AI tools keep getting better. Something that fails today may work in a few months, so stay curious and avoid writing a tool off after one try.',
   work:'Keep a short list of tasks AI couldn’t do well, and test them again every few months.',
   tryit:'Find something AI got wrong for you last year and try it again with today’s tools.'}];
+
+/* ---------- 0. Co-intelligence venn ---------- */
+(function(){
+ const v=document.getElementById('venn'),t=document.getElementById('vtext');
+ const D={a:['People','What people <span>bring</span>','Context, judgment and values. You know the situation, the people involved and what a good result looks like, and you are accountable for the outcome.'],
+  b:['AI','What AI <span>brings</span>','Speed and volume. It can draft, summarize, compare options and spot patterns across far more material than one person could read.'],
+  ab:['Together','Where the work <span>happens</span>','Co-intelligence is the overlap, where each side covers what the other does poorly. The four rules below are Mollick’s advice for working in that space.']};
+ function pick(k){v.dataset.sel=k;v.querySelectorAll('.vpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const d=D[k];t.innerHTML=`<div><div class="k">${d[0]}</div><h3>${d[1]}</h3><p>${d[2]}</p></div>`}
+ v.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b&&b!==v)pick(b.dataset.k)});
+ pick('ab');
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();v.classList.add('met');setTimeout(()=>v.classList.add('ready'),1800)}},{threshold:.4});io.observe(v)}else v.classList.add('met');
+})();
 
 /* ---------- 1. Rules (card fan) ---------- */
 const BACK=['Use AI on everything you can, so you learn where it helps.','Check its work and keep your own judgment in charge.','Brief it like a colleague, with a role and context.','Expect the tools to keep getting better.'];
