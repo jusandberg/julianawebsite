@@ -400,6 +400,7 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .art .draw{stroke-dashoffset:0}.art .fade{opacity:1}
 }
+.back{white-space:nowrap}.back .pf-sm{display:none}@media(max-width:480px){.back .pf-lg{display:none}.back .pf-sm{display:inline}}
 </style>
 </head>
 <body>
@@ -407,7 +408,7 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
 <div class="wrap">
   <header class="top">
     <a class="brand" href="index.html#home" aria-label="Juliana Dos Santos portfolio home"><svg class="mark" viewBox="0 0 78 78" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#102544"/><stop offset=".5" stop-color="#2C6E9E"/><stop offset="1" stop-color="#14A39B"/></linearGradient></defs><circle cx="39" cy="39" r="29" fill="none" stroke="url(#bg1)" stroke-width="5" stroke-linecap="round" stroke-dasharray="150 34" transform="rotate(-42 39 39)"/><text x="39" y="50" fill="#1A1A1C" font-family="Inter,Arial,sans-serif" font-size="31" font-weight="800" text-anchor="middle">J</text><circle cx="66" cy="13" r="4.5" fill="#14A39B"/></svg><span>Juliana Dos Santos</span></a>
-    <a class="back" href="index.html#work">Back to my work</a>
+    <a class="back" href="index.html#work"><span class="pf-lg">See my full portfolio</span><span class="pf-sm">Full portfolio</span></a>
   </header>
   <div class="hero">
     <div>
@@ -525,6 +526,7 @@ section.s{padding:clamp(64px,8vw,96px) 0 0;position:relative}
       <h2>Would you like to talk about <span>AI enablement for your team?</span></h2>
       <div class="btns">
         <a class="btn solid" href="index.html#contact">Message me</a>
+        <a class="btn line" href="index.html#work">See my full portfolio</a>
         <a class="btn line" href="ai-oversight.html">See the AI oversight lesson</a>
       </div>
     </div>
