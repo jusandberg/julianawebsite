@@ -1088,7 +1088,7 @@ footer{background:transparent}
         <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
         <div class="card-meta">StackAdapt · July 2024 to present</div>
         <h3>Senior Program Manager (L&D), Leadership Development</h3>
-        <p>Designing and developing StackAdapt's leadership programs for every level: Individual Contributor pathways, People Managers, VPs, and onboarding. 125+ new managers developed, with 84% of their managers seeing people skills grow. AI fluency, adoption and governance are built into every program.</p>
+        <p>Designing and developing StackAdapt's leadership programs for every level: Individual Contributor pathways, People Managers, VPs, and onboarding. 125+ new managers developed, with 84% of their managers seeing people skills grow. Programs are delivered globally, including APAC, with AI fluency, adoption and governance built into every one.</p>
         <div class="card-tags"><span class="card-tag">Leadership Dev</span><span class="card-tag">AI Enablement</span><span class="card-tag">Facilitation</span></div>
       </div>
       <div class="card">
@@ -1104,7 +1104,7 @@ footer{background:transparent}
         <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
         <div class="card-meta">Shopify · Mar 2023 to Feb 2024</div>
         <h3>L&D Program Manager</h3>
-        <p>Redesigned onboarding around performance results for 500+ employees, cutting ramp time from 9 months to 4 and lifting performance by 20%.</p>
+        <p>Led a team of 5 to redesign onboarding around performance results for 500+ employees, cutting ramp time from 9 months to 4 and lifting performance by 20%.</p>
         <div class="card-tags"><span class="card-tag">Onboarding</span><span class="card-tag">Curriculum</span><span class="card-tag">Performance</span></div>
       </div>
       <div class="card">
@@ -1112,7 +1112,7 @@ footer{background:transparent}
         <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
         <div class="card-meta">Shopify · Oct 2021 to Mar 2023</div>
         <h3>Program Manager, QA, Education & Resources</h3>
-        <p>Built QA training frameworks and 25+ feedback loops with leaders, assessing 1,000+ interactions and contributing to a 70% increase in leaders’ coaching skills.</p>
+        <p>Led a QA team of 8, built training frameworks and 25+ feedback loops with leaders, and assessed 1,000+ interactions, contributing to a 70% increase in leaders’ coaching skills.</p>
         <div class="card-tags"><span class="card-tag">QA Training</span><span class="card-tag">Coaching</span><span class="card-tag">Assessment</span></div>
       </div>
       <div class="card">
@@ -1454,7 +1454,7 @@ function openWorkSample(index){
 function buildWorkSamples(){
  const unit=document.getElementById('workSampleUnit');
  if(!unit) return;
- unit.innerHTML='<div class="ws-grid">'+WORK_SAMPLE_ITEMS.map(item=>`<a class="ws-card c-${item.color}" href="${item.href}" target="_blank" rel="noopener">${item.cover?`<span class="ws-cover ws-art" aria-hidden="true">${item.cover}<span class="ws-arc"></span></span>`:`<span class="ws-cover" aria-hidden="true"><span class="ws-orb"></span><span class="ws-ring"></span><span class="ws-time">${item.time}</span><span class="ws-hook">${item.hook}</span></span>`}<span class="ws-body"><span class="ws-meta">${item.cat}</span><span class="ws-name">${item.name}</span><span class="ws-desc">${item.desc}</span><span class="ws-go">${item.action} <span class="arr" aria-hidden="true">&rarr;</span></span></span></a>`).join('')+'</div>';
+ unit.innerHTML='<div class="ws-grid">'+WORK_SAMPLE_ITEMS.map(item=>`<a class="ws-card c-${item.color}" href="${item.href}">${item.cover?`<span class="ws-cover ws-art" aria-hidden="true">${item.cover}<span class="ws-arc"></span></span>`:`<span class="ws-cover" aria-hidden="true"><span class="ws-orb"></span><span class="ws-ring"></span><span class="ws-time">${item.time}</span><span class="ws-hook">${item.hook}</span></span>`}<span class="ws-body"><span class="ws-meta">${item.cat}</span><span class="ws-name">${item.name}</span><span class="ws-desc">${item.desc}</span><span class="ws-go">${item.action} <span class="arr" aria-hidden="true">&rarr;</span></span></span></a>`).join('')+'</div>';
 }
 const BOOKSHELF_BOOKS=[
  {author:'Cammy Bean',title:'The Accidental Instructional Designer',color:'blue',desc:'Full of tools and advice for people who came into instructional design from somewhere else. It\'s practical and fun to read.'},
