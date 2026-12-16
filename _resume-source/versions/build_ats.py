@@ -2,7 +2,7 @@
 import html, sys
 D = {
  'name':'Juliana Dos Santos',
- 'contact':'Ottawa, ON, Canada | ju.sandberg@gmail.com | (613) 558-0683 | julianadossantos.ca',
+ 'contact':'Ottawa, ON | ju.sandberg@gmail.com | (613) 558-0683 | julianadossantos.ca | linkedin.com/in/julianadossantos2019',
  'title':'Senior Talent Development Leader',
  'summary':'Talent development leader in high-growth tech who designs talent and growth programs and builds the AI tools behind them. As a certified coach, I help leaders from ICs to VPs guide their teams through change, including AI transformation, with clear governance and accountability that strengthen organizational effectiveness.',
  'highlights':['Cut new-hire ramp time from 9 months to 4',
@@ -14,13 +14,13 @@ D = {
            ('AI design and automation','agentic workflows (Claude Code, reusable skills), AI agents and practice simulations, custom GPTs, ChatGPT, Claude, Gemini'),
            ('Data and measurement','learning analytics, survey design, feedback systems, measurement strategy'),
            ('Executive partnership','needs diagnosis, stakeholder alignment, influence without authority'),
-           ('Tools and delivery','Articulate 360 (Rise, Storyline), LMS platforms, SCORM, blended learning, cohort programs')],
+           ('Tools and delivery','Articulate 360 (Rise, Storyline), Skilljar, Tettra, Vyond, Descript, LMS platforms, SCORM, blended learning, cohort programs')],
  'jobs':[
   ('Senior Program Manager (L&D), Leadership Development','StackAdapt','Jul 2024 – Present',[
     'Lead leadership development for every level, from individual contributors to vice presidents.',
-    'Own the leadership development strategy and partner with senior leaders to find development gaps and set priorities that match business needs.',
+    'Own the leadership development strategy, delivered globally including APAC, and partner with senior leaders to find development gaps and set priorities.',
     'Co-design learning experiences with the L&D team across career pathways, People Team programs, and leadership development.',
-    'Built AI fluency, adoption and governance into every program I run, and use ChatGPT, Claude and Gemini to design, prototype and build those programs faster.',
+    'Built AI fluency, adoption and governance into every program I run, with 98% completion of the first AI learning programs, and use ChatGPT, Claude and Gemini to build programs faster.',
     'Lead the monthly People Team town hall for 70+ people, including preparing the senior leadership OKRs, priorities and culture activities.',
     'Delivered the Emerging Leaders Program to 125+ graduates. 84% of their managers saw growth in people skills such as feedback and emotional intelligence, and participants rated the program 95% for value of time spent, with 97% likely to recommend it.']),
   ('Revenue Onboarding Program Manager (L&D)','Shopify','Feb 2024 – Jul 2024',[
@@ -29,11 +29,12 @@ D = {
     'Agreed onboarding priorities with revenue leaders and partner teams, balancing the new-hire experience with business requirements.',
     'Built metrics and new-hire feedback loops so changes to onboarding were based on data.']),
   ('L&D Program Manager','Shopify','Mar 2023 – Feb 2024',[
+    'Led a team of 5 in L&D and gained sign-off across departments for organization-wide changes to onboarding.',
     'Reduced onboarding ramp time from 9 months to 4 months through a redesigned development system.',
     'Improved employee performance metrics by 20% across programs impacting 500+ employees.',
-    'Found the skill gaps slowing new hires down and rebuilt the curriculum and digital learning around them.',
-    'Gained sign-off across departments for organization-wide changes to onboarding.']),
+    'Found the skill gaps slowing new hires down and rebuilt the curriculum and digital learning around them.']),
   ('Program Manager, QA, Education & Resources','Shopify','Oct 2021 – Mar 2023',[
+    'Led a team of 8 in quality assurance, setting quality standards and coaching the team.',
     'Turned quality data into coaching, assessing 1,000+ interactions and contributing to a 70% increase in leaders’ coaching skills.',
     'Set up 25+ feedback loops with leaders so quality findings reached the people who could act on them.',
     'Published monthly, quarterly and annual reports that shaped operational and development priorities.',
@@ -51,7 +52,7 @@ D = {
           'CAPM®, Project Management Institute',
           'Data Analytics Certificate, Juno College',
           'UX Design Certificate, Juno College'],
- 'education':['Bachelor’s Degree, Linguistics and Literature, Unioeste, Brazil, 2006',
+ 'education':['Bachelor of Education, Linguistics and Literature, Unioeste, Brazil, 2006',
               'Social Services Worker Diploma, Algonquin College, 2013'],
  'languages':'English, Portuguese',
  'work':'julianadossantos.ca: New Managers program case study, AI Craft Framework, AI oversight lesson, Co-intelligence at work',
