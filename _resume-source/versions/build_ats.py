@@ -2,7 +2,7 @@
 import html, sys
 D = {
  'name':'Juliana Dos Santos',
- 'contact':'Ottawa, ON, Canada | ju.sandberg@gmail.com | (613) 558-0683 | julianadossantos.ca',
+ 'contact':'Ottawa, ON | ju.sandberg@gmail.com | (613) 558-0683 | julianadossantos.ca | linkedin.com/in/julianadossantos2019',
  'title':'Senior Talent Development Leader',
  'summary':'Talent development leader in high-growth tech who designs talent and growth programs and builds the AI tools behind them. As a certified coach, I help leaders from ICs to VPs guide their teams through change, including AI transformation, with clear governance and accountability that strengthen organizational effectiveness.',
  'highlights':['Cut new-hire ramp time from 9 months to 4',
